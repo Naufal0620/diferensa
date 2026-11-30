@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { HeyzineViewer } from '../components/HeyzineViewer';
+import { QuickCheckQuiz } from '../components/QuickCheckQuiz';
 import { KONTEN_FORMAT_OPTIONS } from '../data/extendedContent';
 import type { KontenPlanInput, NavRoute, SavedKontenPlan } from '../types/diferensa';
 import { generateKontenPlan } from '../utils/diferensaEngine';
@@ -24,6 +25,8 @@ interface DiferensiasiKontenPageProps {
   onSavePlan: (plan: SavedKontenPlan) => void;
   onDeletePlan: (planId: string) => void;
   onNavigate: (route: NavRoute) => void;
+  isCompleted?: boolean;
+  onToggleComplete?: (moduleId: string) => void;
 }
 
 const OPTION_ICONS = [FileText, ImageIcon, Video, Headphones, SlidersHorizontal];
@@ -43,7 +46,10 @@ export function DiferensiasiKontenPage({
   onSavePlan,
   onDeletePlan,
   onNavigate,
+  isCompleted = false,
+  onToggleComplete = () => {},
 }: DiferensiasiKontenPageProps) {
+  const [showFlipbook, setShowFlipbook] = useState(false);
   const [selectedFormatIndex, setSelectedFormatIndex] = useState(0);
   const [form, setForm] = useState<KontenPlanInput>(INITIAL_INPUT);
   const [errorMsg, setErrorMsg] = useState('');
@@ -118,11 +124,11 @@ export function DiferensiasiKontenPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => onNavigate('pustaka-flipbook')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+            onClick={() => setShowFlipbook(!showFlipbook)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-xs font-bold text-blue-900 cursor-pointer shadow-xs"
           >
             <BookOpen className="w-3.5 h-3.5 text-blue-900" />
-            <span>Buka E-Modul Flipbook</span>
+            <span>{showFlipbook ? 'Tutup E-Modul Flipbook' : 'Buka E-Modul Flipbook 3D'}</span>
           </button>
           <button
             type="button"
@@ -147,6 +153,34 @@ export function DiferensiasiKontenPage({
           </button>
         </div>
       </div>
+
+      {/* Integrated Flipbook Viewer Accordion */}
+      {showFlipbook && (
+        <section className="rounded-2xl bg-white border border-blue-200 p-4 sm:p-6 shadow-sm space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+                E-Modul Digital: Diferensiasi Konten
+              </h2>
+              <p className="text-xs text-slate-500">
+                Buku panduan resmi format Flipbook 3D interaktif yang dapat dibaca per lembar.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowFlipbook(false)}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Tutup Pembaca
+            </button>
+          </div>
+          <HeyzineViewer
+            url="https://heyzine.com/flip-book/37107af0c8.html"
+            title="E-Modul Diferensiasi Konten"
+            height="560px"
+          />
+        </section>
+      )}
 
       {/* Hero Explanation Card */}
       <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
@@ -507,6 +541,22 @@ export function DiferensiasiKontenPage({
           </div>
         </section>
       </div>
+
+      {/* Quick Check Formative Quiz for Content Pillar */}
+      <QuickCheckQuiz
+        moduleId="mod-konten"
+        moduleTitle="Pilar 01 · Diferensiasi Konten"
+        question="Ibu Ratna ingin menerapkan diferensiasi konten pada materi ekosistem. Tindakan manakah yang paling mencerminkan prinsip diferensiasi konten yang adil?"
+        options={[
+          "Memberikan topik yang sama dengan pilihan akses bahan ajar: teks bertingkat, diagram visual, dan video penjelasan pendek.",
+          "Menurunkan tujuan pembelajaran bagi murid yang lambat membaca agar cukup menyebutkan 1 nama hewan saja.",
+          "Memberikan buku bacaan yang berbeda tema kepada setiap murid tanpa mengaitkannya dengan kompetensi dasar."
+        ]}
+        correctIndex={0}
+        explanation="Diferensiasi konten menjaga tujuan belajar tetap sama, namun memvariasikan cara dan moda murid dalam mengakses materi sesuai kebutuhan belajar mereka."
+        isCompleted={isCompleted}
+        onComplete={onToggleComplete}
+      />
     </div>
   );
 }

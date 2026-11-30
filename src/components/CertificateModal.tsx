@@ -9,6 +9,8 @@ interface CertificateModalProps {
   teacherName: string;
   schoolName: string;
   score?: number;
+  grade?: string;
+  gradeLabel?: string;
   isOpen: boolean;
   onClose: () => void;
 }
@@ -17,6 +19,8 @@ export function CertificateModal({
   teacherName,
   schoolName,
   score = 100,
+  grade = 'A+',
+  gradeLabel = 'Istimewa / Sangat Memuaskan',
   isOpen,
   onClose,
 }: CertificateModalProps) {
@@ -118,8 +122,11 @@ export function CertificateModal({
                   <strong className="text-blue-950 font-bold">
                     Pembelajaran Berdiferensiasi (Konten, Proses, Produk &amp; Kelas Inklusif)
                   </strong>{' '}
-                  pada tingkat Pendidikan Dasar & Menengah dengan indeks kelulusan memuaskan (Skor:{' '}
-                  <span className="font-bold text-blue-900">{score}</span>).
+                  pada tingkat Pendidikan Dasar & Menengah dengan predikat kelulusan{' '}
+                  <span className="font-extrabold text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
+                    Grade {grade} ({score}/100)
+                  </span>{' '}
+                  — <em>{gradeLabel}</em>.
                 </p>
               </div>
             </div>

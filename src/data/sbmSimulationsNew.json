@@ -1,0 +1,282 @@
+[
+  {
+    "id": "sim-4",
+    "category": "reguler",
+    "title": "Menulis Laporan Hasil Pengamatan Lingkungan Sekolah",
+    "subject": "Bahasa Indonesia",
+    "gradeLevel": "Kelas V (Dasar & Menengah)",
+    "contextDescription": "Sekolah di kawasan padat penduduk, proyektor tidak dapat dipakai. Guru perlu merancang kegiatan 45 menit agar siswa memperoleh aktivitas sesuai kesiapan akademik dan sosial, miskonsepsi siswa B tertangani, akomodasi siswa M, N, D, R terpenuhi, siswa dominan terkelola, dan bukti individu terhimpun.",
+    "studentBreakdown": {
+      "needAssistance": "10 siswa: belum membedakan laporan dan cerita, kalimat masih umum, kosakata rincian terbatas. Catatan: Siswa M (huruf besar), Siswa N (checklist bertahap), Siswa D (sering absen), Siswa B (miskonsepsi cerita).",
+      "intermediate": "17 siswa: struktur cukup, tetapi rincian sedikit dan belum lancar merevisi. Siswa P, A, L pendiam, Siswa R bahasa Indonesia terbatas.",
+      "advanced": "7 siswa: ide kaya, organisasi paragraf belum konsisten. Siswa F dan S dominan, Siswa K cemas/mudah tersinggung, Siswa T cemas tampil."
+    },
+    "challengeQuestion": "Bagaimana rancangan pembelajaran yang paling efektif mengakomodasi keberagaman kesiapan dan dinamika sosial kelas tersebut?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Rotasi Stasiun dengan Kelompok Fleksibel, Kartu Peran, dan Cek Pemahaman",
+        "description": "Mini-lesson 8 menit, pembagian kelompok heterogen sosiometri dengan kartu peran bergilir (pembaca, pencatat, penjaga waktu, penyaji). Siswa T pencatat awal, K checklist pribadi, F & S dipisah. Siswa M contoh teks huruf besar, N checklist bertahap, D ringkasan, R kartu kata bergambar. Kelompok bimbingan kalimat rumpang, cakap revisi kalimat umum, mahir susun paragraf & menyunting. Cek pemahaman menit ke-25 dan mini-konferensi 5 menit.",
+        "score": 4.5,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat sesuai (Skor 4.5/5). Menggabungkan penguatan konsep, diferensiasi akademik, dinamika sosial terstruktur, akomodasi spesifik, dan cek pemahaman berkala."
+      },
+      {
+        "id": "B",
+        "title": "Kontrak Belajar Mandiri Berjenjang dengan Konferensi Guru dan Buddy Terpilih",
+        "description": "Anchor chart 8 menit ciri laporan pengamatan. Kontrak berjenjang: jalur A kartu gambar & rumpang, jalur B revisi 3 kalimat, jalur C susun 2 paragraf & checklist. Siswa T dan K bekerja mandiri dengan partner suportif terpilih. F dan S menjadi pemeriksa checklist teman. M teks huruf besar, N tanda centang, D ringkasan & tugas susulan. Konferensi 3 menit dan exit ticket menit ke-30.",
+        "score": 4.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Sangat sesuai (Skor 4.0/5). Menekankan akuntabilitas individu, rasa aman siswa cemas, dan jalur akomodasi jelas. Tantangannya guru harus mengelola kontrak dan konferensi individual secara cepat."
+      },
+      {
+        "id": "C",
+        "title": "Proyek Kelompok Bebas dengan Pilihan Produk dan Tutor Sebaya",
+        "description": "Penjelasan 10 menit, 3 pilihan produk bebas dan kelompok bebas. Siswa F dan S tutor sebaya bebas. Siswa T bekerja sendiri tanpa presentasi. Kelompok selesai menampilkan hasil, siswa menulis refleksi.",
+        "score": 2.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang sesuai (Skor 2.0/5). Pemilihan kelompok bebas berisiko memperkuat dominasi siswa vokal dan menyisihkan siswa pendiam. Bantuan guru pasif (menunggu siswa bertanya) sehingga miskonsepsi tidak terdeteksi dini."
+      }
+    ]
+  },
+  {
+    "id": "sim-5",
+    "category": "reguler",
+    "title": "Musyawarah dan Menghargai Perbedaan Pendapat",
+    "subject": "Pendidikan Pancasila",
+    "gradeLevel": "Kelas V/VI (Dasar & Menengah)",
+    "contextDescription": "Tema musyawarah untuk menentukan tema mading kelas. Terdapat dinamika konflik: siswa K dominan dan sering memotong pembicaraan, siswa T pernah berkonflik dengan K, siswa pendiam (N, D, P) rentan tidak bersuara.",
+    "studentBreakdown": {
+      "needAssistance": "9 siswa: ragu menyampaikan pendapat, belum paham alur musyawarah dan cara memberi alasan logis.",
+      "intermediate": "18 siswa: mampu memilih opsi dan memberi alasan sederhana, tetapi belum terbiasa menanggapi pendapat yang berbeda secara santun.",
+      "advanced": "7 siswa: argumentasi kuat dan aktif, namun cenderung memaksakan pendapat kelompoknya."
+    },
+    "challengeQuestion": "Bagaimana guru mengelola musyawarah agar adil, tidak didominasi segelintir siswa, dan melatih penalaran kritis seluruh peserta didik?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Simulasi Dewan Kelas dengan Kelompok Heterogen, Kartu Peran, dan Cek Pemahaman",
+        "description": "Mini-lesson 8 menit aturan musyawarah dan kalimat tanggapan santun. Simulasi 4 dewan kelas heterogen dengan kartu peran bergilir: pemimpin, pencatat argumen, penjaga waktu, dan penyaji. Siswa K dan T di dewan terpisah. Format lembar musyawarah berjenjang: jalur A kalimat rumpang persetujuan, jalur B tanggapan pro-kontra, jalur C sintesis alternatif solusi. Cek pemahaman menit ke-25.",
+        "score": 4.5,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat sesuai (Skor 4.5/5). Memisahkan siswa berkonflik, menjamin peran setiap peserta didik melalui kartu peran terstruktur, serta menyediakan scaffolding berpikir kritis."
+      },
+      {
+        "id": "B",
+        "title": "Musyawarah Berjenjang dengan Fishbowl Discussion dan Exit Ticket Individu",
+        "description": "Pembagian kelompok minat tema. Diskusi lingkaran dalam (fishbowl) secara bergantian dengan kursi kosong untuk tanggapan audiens luar. Siswa mencatat ringkasan argumen teman di lembar kerja terpandu dan mengumpulkan exit ticket penilaian alasan terbaik.",
+        "score": 4.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Sesuai (Skor 4.0/5). Memberikan struktur visual yang menarik, tetapi rotasi kursi fishbowl memerlukan disiplin kelas tinggi agar siswa di lingkaran luar tetap aktif mencatat."
+      },
+      {
+        "id": "C",
+        "title": "Debat Terbuka dan Pemungutan Suara Mayoritas (Voting Cepat)",
+        "description": "Guru membuka forum debat bebas antar kubu tema mading, dilanjutkan voting cepat dengan angkat tangan terbanyak tanpa refleksi alasan minoritas.",
+        "score": 1.5,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Tidak sesuai (Skor 1.5/5). Mengabaikan esensi musyawarah mufakat, menimbulkan tirani mayoritas, dan memperparah ketimpangan dominasi siswa vokal terhadap siswa pendiam."
+      }
+    ]
+  },
+  {
+    "id": "sim-ink-1",
+    "category": "inklusif",
+    "title": "Penjumlahan & Pengurangan Bilangan Sampai 100 di Kelas Inklusi",
+    "subject": "Matematika",
+    "gradeLevel": "Kelas Rendah Inklusi",
+    "contextDescription": "Kelas inklusi dengan 28 siswa reguler dan beberapa siswa kebutuhan khusus: Siswa B (ADHD/mudah terdistraksi), Siswa N (hambatan bicara/wicara), Siswa R (lambat belajar/slow learner dengan huruf besar), serta 6 siswa cepat/mahir.",
+    "studentBreakdown": {
+      "needAssistance": "Siswa R (slow learner butuh benda konkret), Siswa B (ADHD butuh peran aktif & timer), Siswa N (wicara butuh kartu visual/tulis), serta 8 siswa belum lancar nilai tempat.",
+      "intermediate": "14 siswa: mampu berhitung penjumlahan dasar dengan bantuan garis bilangan atau blok puluhan.",
+      "advanced": "6 siswa mahir: cepat menghitung mental dan memerlukan tantangan soal cerita kontekstual tingkat lanjut."
+    },
+    "challengeQuestion": "Strategi diferensiasi proses dan produk apa yang paling tepat diterapkan agar anak berkebutuhan khusus terfasilitasi tanpa menghambat anak mahir?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Stasiun Aktivitas Berjenjang dengan Media Konkret, Kartu Komunikasi Visual, dan Peran Penjaga Waktu",
+        "description": "Stasiun 1: manipulatif blok dienes & kartu angka rumpang (Siswa R & bimbingan). Stasiun 2: permainan belanja pasar kelas (Siswa B diberi peran kasir/penjaga waktu fisik). Stasiun 3: teka-teki logika cerita (mahir). Siswa N menyampaikan jawaban dengan kartu bilangan bergambar. Cek pemahaman berkala menit ke-24.",
+        "score": 4.8,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat optimal (Skor 4.8/5). Memadukan Universal Design for Learning (UDL): multi-representasi media, keterlibatan aktif siswa ADHD, dan ekspresi non-verbal bagi siswa wicara."
+      },
+      {
+        "id": "B",
+        "title": "Pengelompokan Homogen Berdasarkan Kemampuan Akademik Murni",
+        "description": "Siswa dipisah menjadi kelompok ABK di pojok kelas dengan guru pendamping khusus, kelompok reguler di tengah, dan kelompok mahir di baris depan dengan latihan mandiri.",
+        "score": 2.5,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang tepat (Skor 2.5/5). Cenderung melakukan segregasi terselubung di dalam kelas inklusi dan mengurangi interaksi sosial yang sehat antar siswa."
+      },
+      {
+        "id": "C",
+        "title": "Instruksi Klasikal Sama dengan Waktu Tambahan untuk Siswa Lambat",
+        "description": "Guru menerangkan cara bersusun di papan tulis, seluruh siswa mengerjakan lembar kerja yang sama. Siswa berkebutuhan khusus hanya diberi tambahan waktu 20 menit saat istirahat.",
+        "score": 1.5,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Tidak sesuai (Skor 1.5/5). Mengabaikan kebutuhan modalitas belajar konkret dan membebani siswa tanpa penyesuaian strategi pedagogis yang bermakna."
+      }
+    ]
+  },
+  {
+    "id": "sim-ink-2",
+    "category": "inklusif",
+    "title": "Menulis Paragraf Deskripsi Ruang Kelas Impian",
+    "subject": "Bahasa Indonesia",
+    "gradeLevel": "Kelas Inklusi",
+    "contextDescription": "Siswa diminta menulis deskripsi rinci. Di kelas terdapat Siswa H (hambatan motorik halus/kesulitan memegang pensil lama), Siswa F (hambatan atensi), dan Siswa M (kecemasan tinggi saat bicara di depan umum).",
+    "studentBreakdown": {
+      "needAssistance": "Siswa H (butuh opsi ketik digital/kartu tempel/rekaman suara), Siswa F (instruksi 2 langkah & timer visual), 9 siswa perlu kosakata sensorik terpandu.",
+      "intermediate": "15 siswa: mampu menyusun 3-4 kalimat sederhana namun belum menggunakan kata sifat rincian (panca indera).",
+      "advanced": "6 siswa: mampu menyusun deskripsi imajinatif dengan variasi konjungsi dan kosakata kaya."
+    },
+    "challengeQuestion": "Bagaimana bentuk diferensiasi produk dan proses yang menjamin Siswa H, F, dan M tetap mencapai tujuan kompetensi deskripsi?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Variasi Moda Ekspresi (Tulis, Tempel Frasa, atau Rekaman Suara) dengan Rubrik Deskripsi Tunggal",
+        "description": "Siswa H boleh menyusun deskripsi menggunakan kartu frasa bergambar atau rekaman voice note; Siswa M mempresentasikan dalam kelompok kecil 3 orang; Siswa F menggunakan panduan centang per kalimat. Semua dinilai berdasarkan ada tidaknya rincian indrawi pada rubrik yang sama.",
+        "score": 4.8,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat sesuai (Skor 4.8/5). Esensi kompetensi mendeskripsikan tetap terukur adil tanpa diskriminasi terhadap hambatan fisik/motorik siswa."
+      },
+      {
+        "id": "B",
+        "title": "Mewajibkan Seluruh Siswa Menulis Tangan Minimal 2 Halaman Rapi",
+        "description": "Menilai kemampuan deskripsi dari kerapian tulisan tangan dan panjang paragraf di buku bergaris.",
+        "score": 1.5,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Tidak adil (Skor 1.5/5). Mengacaukan penilaian kompetensi bahasa dengan hambatan disgrafia/motorik halus peserta didik."
+      },
+      {
+        "id": "C",
+        "title": "Meminta Siswa H Cukup Menggambar Tanpa Menjelaskan Deskripsinya",
+        "description": "Siswa H dibebaskan dari menulis atau bercerita dan hanya diminta mewarnai gambar kelas.",
+        "score": 2.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang sesuai (Skor 2.0/5). Menurunkan standar ekspektasi pembelajaran secara sepihak tanpa memberikan akses alternatif untuk menunjukkan kemampuan berbahasa."
+      }
+    ]
+  },
+  {
+    "id": "sim-ink-3",
+    "category": "inklusif",
+    "title": "Bagian Tumbuhan dan Fungsinya Tanpa Proyektor",
+    "subject": "IPAS",
+    "gradeLevel": "Kelas IV Inklusi",
+    "contextDescription": "Sekolah tidak memiliki proyektor, halaman sekolah kecil dengan tanaman pot. Terdapat Siswa A (low vision/penglihatan terbatas) dan Siswa D (hambatan pendengaran ringan/butuh tatap muka & artikulasi jelas).",
+    "studentBreakdown": {
+      "needAssistance": "Siswa A (butuh spesimen asli berakar/daun taktil), Siswa D (butuh kartu istilah visual & posisi duduk dekat guru), 8 siswa belum paham fungsi xilem/akar.",
+      "intermediate": "16 siswa: paham bentuk fisik daun dan bunga tetapi belum mengaitkan struktur dengan fungsinya.",
+      "advanced": "6 siswa: siap menginvestigasi adaptasi bentuk daun terhadap fotosintesis."
+    },
+    "challengeQuestion": "Bagaimana guru memanfaatkan lingkungan sekitar secara taktil dan multisensori untuk mengakomodasi seluruh siswa?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Eksplorasi Spesimen Tumbuhan Riil Multisensori Taktil dengan Kartu Istilah Huruf Besar",
+        "description": "Guru membawa spesimen tumbuhan asli (daun berduri, halus, basah, berakar serabut & tunggang). Siswa A meraba tekstur dan membaui spesimen; Siswa D duduk di depan menghadap guru dengan kartu istilah visual berlabel jelas. Diskusi kelompok saling melengkapi pengamatan rabaan dan visual.",
+        "score": 4.9,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat optimal (Skor 4.9/5). Pemanfaatan media konkret alami mengatasi ketiadaan proyektor sekaligus menjadi media taktil ideal bagi siswa low vision."
+      },
+      {
+        "id": "B",
+        "title": "Membacakan Buku Teks Secara Dikte Tanpa Menghadirkan Tanaman Asli",
+        "description": "Guru mendiktekan fungsi akar dan daun secara lisan berulang-ulang di depan kelas.",
+        "score": 1.5,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Sangat tidak sesuai (Skor 1.5/5). Metode ceramah murni menyulitkan siswa hambatan pendengaran dan abstrak bagi seluruh siswa."
+      },
+      {
+        "id": "C",
+        "title": "Menugaskan Siswa Membeli Tanaman Sendiri Tanpa Panduan Pengamatan",
+        "description": "Siswa diminta membawa tanaman hias mahal dari rumah masing-masing tanpa ada lembar kerja pemandu.",
+        "score": 2.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang sesuai (Skor 2.0/5). Membebani orang tua secara ekonomi tanpa jaminan kegiatan belajar yang terstruktur."
+      }
+    ]
+  },
+  {
+    "id": "sim-ink-4",
+    "category": "inklusif",
+    "title": "Gerak Lokomotor & Keseimbangan di Lapangan Terbuka",
+    "subject": "PJOK",
+    "gradeLevel": "Kelas V Inklusi",
+    "contextDescription": "Praktik berjalan di atas garis lurus, melompat rintangan, dan keseimbangan satu kaki. Siswa S memiliki hemiparesis ringan (kelemahan pada satu sisi tubuh) dan 5 siswa memiliki kebugaran fisik rendah.",
+    "studentBreakdown": {
+      "needAssistance": "Siswa S (butuh penyesuaian rintangan rendah & pegangan stabil), 5 siswa kebugaran rendah butuh interval istirahat.",
+      "intermediate": "18 siswa: mampu melompat dan menjaga keseimbangan dengan kecepatan standar.",
+      "advanced": "6 siswa mahir: lincah dan membutuhkan variasi rute halang rintang dinamis."
+    },
+    "challengeQuestion": "Bagaimana merancang sirkuit aktivitas fisik yang aman, inklusif, dan menantang bagi seluruh tingkat mobilitas?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Sirkuit Berjenjang 3 Jalur dengan Variasi Ketinggian dan Pilihan Dukungan Keseimbangan",
+        "description": "Jalur 1 (Aksesibel): garis lebar di lantai dengan balok titian rendah bersebelahan tiang pegangan (Siswa S & penguatan). Jalur 2: rintangan kerucut sedang. Jalur 3: kombinasi lompat zig-zag berirama (mahir). Siswa saling mencatat capaian pribadi tanpa kompetisi menjatuhkan.",
+        "score": 4.8,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat sesuai (Skor 4.8/5). Menghindari eksklusi (Siswa S tidak hanya menjadi penonton di pinggir lapangan), melainkan aktif bergerak sesuai kapasitas biomekanik tubuhnya."
+      },
+      {
+        "id": "B",
+        "title": "Meminta Siswa S Menjadi Wasit Pencatat Waktu Saja",
+        "description": "Siswa S duduk di bangku wasit memegang stopwatch sementara teman-temannya berlatih fisik.",
+        "score": 2.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang tepat (Skor 2.0/5). Menafikan hak gerak fisik anak berkebutuhan khusus dalam pembelajaran PJOK."
+      },
+      {
+        "id": "C",
+        "title": "Menyeragamkan Ketinggian Lompatan 50 cm untuk Seluruh Siswa Tanpa Terkecuali",
+        "description": "Seluruh siswa wajib melewati rintangan tinggi yang sama demi kedisiplinan.",
+        "score": 1.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Berbahaya (Skor 1.0/5). Berisiko tinggi mencederai siswa dengan keterbatasan gerak dan merusak motivasi intrinsik berolahraga."
+      }
+    ]
+  },
+  {
+    "id": "sim-ink-5",
+    "category": "inklusif",
+    "title": "Musyawarah Inklusif Tata Tertib Kelas Bersama",
+    "subject": "Pendidikan Pancasila",
+    "gradeLevel": "Kelas VI Inklusi",
+    "contextDescription": "Menyepakati kesepakatan kelas yang ramah bagi semua. Siswa N sangat cemas bicara di depan umum, Siswa D sering absen, dan Siswa P sangat pendiam.",
+    "studentBreakdown": {
+      "needAssistance": "Siswa N, D, P butuh media penyampaian gagasan non-verbal (kartu harapan, papan tempel post-it anonim).",
+      "intermediate": "19 siswa: mampu berdiskusi sopan dalam kelompok kecil tetapi belum peka kebutuhan teman ABK.",
+      "advanced": "8 siswa vokal: aktif memberi masukan tata tertib namun cenderung berfokus pada aturan disiplin sanksi."
+    },
+    "challengeQuestion": "Bagaimana memastikan kesepakatan kelas mencerminkan suara seluruh siswa termasuk yang pendiam dan cemas?",
+    "options": [
+      {
+        "id": "A",
+        "title": "Musyawarah Silent Conversation (Papan Suara Post-It) Dilanjutkan Sidang Pleno Terbimbing",
+        "description": "Setiap siswa menuliskan harapan kelas pada kartu warna-warni secara hening tanpa rasa takut dihakimi (Siswa N, D, P berani menyuarakan isi hati). Kartu dikelompokkan bersama di papan plano, lalu dibahas bersama dengan peran perwakilan bergilir yang inklusif.",
+        "score": 4.9,
+        "isOptimal": true,
+        "pedagogicalFeedback": "Sangat optimal (Skor 4.9/5). Pendekatan Silent Conversation meruntuhkan hambatan kecemasan sosial dan memberikan ruang demokratis yang setara bagi setiap anak."
+      },
+      {
+        "id": "B",
+        "title": "Menunjuk Hanya Siswa yang Duduk di Depan untuk Berbicara Menggunakan Mikrofon",
+        "description": "Guru hanya menunjuk siswa yang vokal untuk mewakili seluruh isi kesepakatan kelas.",
+        "score": 2.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Kurang bijak (Skor 2.0/5). Membungkam siswa yang memiliki kecemasan sosial dan membatasi keragaman perspektif kelas."
+      },
+      {
+        "id": "C",
+        "title": "Guru Menuliskan Tata Tertib Sepihak dan Meminta Siswa Menandatangani",
+        "description": "Guru membuat seluruh peraturan di rumah, menempelnya di dinding, dan menghukum yang melanggar.",
+        "score": 1.0,
+        "isOptimal": false,
+        "pedagogicalFeedback": "Tidak mendidik (Skor 1.0/5). Tidak melatih keterampilan musyawarah, kepemilikan komitmen bersama, maupun empati kelas inklusif."
+      }
+    ]
+  }
+]

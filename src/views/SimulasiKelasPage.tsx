@@ -63,7 +63,7 @@ export function SimulasiKelasPage({
               Laboratorium Simulasi Kasus Kelas
             </h1>
             <p className="text-sm text-slate-600 mt-1 max-w-2xl leading-relaxed">
-              Analisis 3 skenario kelas nyata (Pecahan, Pesisir, dan Dinamika Ritmis), lalu tentukan rancangan instruksional terbaik untuk melihat skor kesesuaian dan umpan balik pedagogisnya.
+              Analisis 10 skenario kelas nyata (Diferensiasi Reguler dan Kelas Inklusif), lalu tentukan rancangan instruksional terbaik untuk melihat skor kesesuaian dan umpan balik pedagogisnya.
             </p>
           </div>
           <div className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 tabular-nums">

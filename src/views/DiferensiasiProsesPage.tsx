@@ -15,6 +15,8 @@ import {
   Users,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { HeyzineViewer } from '../components/HeyzineViewer';
+import { QuickCheckQuiz } from '../components/QuickCheckQuiz';
 import { PROSES_ACTIVITY_OPTIONS } from '../data/extendedContent';
 import type { NavRoute, ProsesPlanInput, SavedProsesPlan } from '../types/diferensa';
 import { generateProsesPlan } from '../utils/diferensaEngine';
@@ -24,6 +26,8 @@ interface DiferensiasiProsesPageProps {
   onSavePlan: (plan: SavedProsesPlan) => void;
   onDeletePlan: (planId: string) => void;
   onNavigate: (route: NavRoute) => void;
+  isCompleted?: boolean;
+  onToggleComplete?: (moduleId: string) => void;
 }
 
 const ACTIVITY_ICONS = [User, Users, MessageCircle, FlaskConical, Gamepad2, Laptop];
@@ -42,7 +46,10 @@ export function DiferensiasiProsesPage({
   onSavePlan,
   onDeletePlan,
   onNavigate,
+  isCompleted = false,
+  onToggleComplete = () => {},
 }: DiferensiasiProsesPageProps) {
+  const [showFlipbook, setShowFlipbook] = useState(false);
   const [selectedActivityIdx, setSelectedActivityIdx] = useState(0);
   const [form, setForm] = useState<ProsesPlanInput>(INITIAL_INPUT);
   const [errorMsg, setErrorMsg] = useState('');
@@ -118,11 +125,11 @@ export function DiferensiasiProsesPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => onNavigate('pustaka-flipbook')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+            onClick={() => setShowFlipbook(!showFlipbook)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-xs font-bold text-blue-900 cursor-pointer shadow-xs"
           >
             <BookOpen className="w-3.5 h-3.5 text-blue-900" />
-            <span>Buka E-Modul Flipbook</span>
+            <span>{showFlipbook ? 'Tutup E-Modul Flipbook' : 'Buka E-Modul Flipbook 3D'}</span>
           </button>
           <button
             type="button"
@@ -147,6 +154,34 @@ export function DiferensiasiProsesPage({
           </button>
         </div>
       </div>
+
+      {/* Integrated Flipbook Viewer */}
+      {showFlipbook && (
+        <section className="rounded-2xl bg-white border border-blue-200 p-4 sm:p-6 shadow-sm space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+                E-Modul Digital: Diferensiasi Proses
+              </h2>
+              <p className="text-xs text-slate-500">
+                Panduan scaffolding berjenjang, stasiun belajar, dan pendampingan meja.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowFlipbook(false)}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Tutup Pembaca
+            </button>
+          </div>
+          <HeyzineViewer
+            url="https://heyzine.com/flip-book/2df6c5e563.html"
+            title="E-Modul Diferensiasi Proses"
+            height="560px"
+          />
+        </section>
+      )}
 
       {/* Hero Explanation */}
       <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
@@ -468,6 +503,22 @@ export function DiferensiasiProsesPage({
           </div>
         </section>
       </div>
+
+      {/* Quick Check Quiz for Process Pillar */}
+      <QuickCheckQuiz
+        moduleId="mod-proses"
+        moduleTitle="Pilar 02 · Diferensiasi Proses"
+        question="Bagaimana cara guru mengatur kegiatan belajar saat sebagian siswa membutuhkan bimbingan intensif dan sebagian lainnya sudah siap belajar mandiri?"
+        options={[
+          "Membagi kelas dalam stasiun belajar atau kelompok berjenjang: guru mendampingi kelompok yang membutuhkan bimbingan, sementara kelompok mandiri mengerjakan instruksi terstruktur.",
+          "Meminta seluruh siswa menunggu guru selesai mengajari murid yang lambat satu per satu di depan kelas.",
+          "Menugaskan kelompok mahir mengajari murid yang lambat tanpa arahan peran yang jelas dari guru."
+        ]}
+        correctIndex={0}
+        explanation="Diferensiasi proses mengombinasikan scaffolding bertahap dengan rutinitas mandiri agar setiap murid tetap produktif belajar sesuai ritme pemahamannya."
+        isCompleted={isCompleted}
+        onComplete={onToggleComplete}
+      />
     </div>
   );
 }

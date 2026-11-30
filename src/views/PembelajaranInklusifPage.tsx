@@ -12,6 +12,8 @@ import {
   Volume2,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { HeyzineViewer } from '../components/HeyzineViewer';
+import { QuickCheckQuiz } from '../components/QuickCheckQuiz';
 import {
   INCLUSIVE_ACCOMMODATIONS,
   INCLUSIVE_NEED_GUIDES,
@@ -27,6 +29,8 @@ interface PembelajaranInklusifPageProps {
   savedPlan: SavedInclusivePlan | null;
   onSavePlan: (plan: SavedInclusivePlan) => void;
   onNavigate: (route: NavRoute) => void;
+  isCompleted?: boolean;
+  onToggleComplete?: (moduleId: string) => void;
 }
 
 const NEED_ICONS: Record<InclusiveNeedId, typeof Eye> = {
@@ -41,7 +45,10 @@ export function PembelajaranInklusifPage({
   savedPlan,
   onSavePlan,
   onNavigate,
+  isCompleted = false,
+  onToggleComplete = () => {},
 }: PembelajaranInklusifPageProps) {
+  const [showFlipbook, setShowFlipbook] = useState(false);
   const [selectedNeed, setSelectedNeed] = useState<InclusiveNeedId>(
     savedPlan?.selectedNeed ?? 'penglihatan'
   );
@@ -101,6 +108,34 @@ export function PembelajaranInklusifPage({
 
   return (
     <div className="space-y-6">
+      {/* Integrated Flipbook Viewer */}
+      {showFlipbook && (
+        <section className="rounded-2xl bg-white border border-blue-200 p-4 sm:p-6 shadow-sm space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+                E-Modul Digital: Pembelajaran Inklusif
+              </h2>
+              <p className="text-xs text-slate-500">
+                Panduan praktis akomodasi sensori, motorik, dan kesetaraan belajar di kelas reguler.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowFlipbook(false)}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Tutup Pembaca
+            </button>
+          </div>
+          <HeyzineViewer
+            url="https://online.fliphtml5.com/ranie1253jly/halaman_01_cover/"
+            title="E-Modul Pembelajaran Inklusif"
+            height="560px"
+          />
+        </section>
+      )}
+
       {/* Hero Banner with Inclusive Classroom Illustration */}
       <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
@@ -120,11 +155,11 @@ export function PembelajaranInklusifPage({
             <div className="pt-2 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => onNavigate('pustaka-flipbook')}
-                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-blue-900 text-xs sm:text-sm font-bold cursor-pointer"
+                onClick={() => setShowFlipbook(!showFlipbook)}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-blue-900 text-xs sm:text-sm font-bold cursor-pointer shadow-xs"
               >
                 <BookOpen className="w-4 h-4 text-blue-900" />
-                <span>Buka E-Modul Flipbook</span>
+                <span>{showFlipbook ? 'Tutup E-Modul Flipbook' : 'Buka E-Modul Inklusif Flipbook'}</span>
               </button>
               <button
                 type="button"
@@ -439,6 +474,22 @@ export function PembelajaranInklusifPage({
           </div>
         </div>
       </section>
+
+      {/* Quick Check Quiz for Inclusive Education */}
+      <QuickCheckQuiz
+        moduleId="mod-inklusif"
+        moduleTitle="Pilar 04 · Pembelajaran Inklusif"
+        question="Di kelas Anda terdapat seorang murid dengan hambatan penglihatan (low vision). Penyesuaian materi manakah yang paling mencerminkan prinsip aksesibilitas inklusif?"
+        options={[
+          "Menyediakan materi dengan teks berhuruf besar (large print) serta benda konkret atau model timbul yang dapat diraba murid.",
+          "Menyuruh murid tersebut duduk di baris paling belakang dan mendengarkan ceramah saja tanpa bahan ajar.",
+          "Meminta orang tua murid membuat seluruh bahan ajar sendiri di rumah tanpa bantuan sekolah."
+        ]}
+        correctIndex={0}
+        explanation="Pembelajaran inklusif menjamin aksesibilitas materi melalui akomodasi visual (font besar/kontras tinggi) dan multi-sensori (media taktil) tanpa menurunkan esensi kompetensi yang dipelajari."
+        isCompleted={isCompleted}
+        onComplete={onToggleComplete}
+      />
     </div>
   );
 }

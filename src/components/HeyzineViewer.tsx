@@ -7,9 +7,10 @@ interface HeyzineViewerProps {
   url: string;
   title: string;
   subtitle?: string;
+  height?: string;
 }
 
-export function HeyzineViewer({ url, title, subtitle }: HeyzineViewerProps) {
+export function HeyzineViewer({ url, title, subtitle, height }: HeyzineViewerProps) {
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [iframeKey, setIframeKey] = useState(0);
 

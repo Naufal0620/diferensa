@@ -15,6 +15,8 @@ import {
   Trash2,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { HeyzineViewer } from '../components/HeyzineViewer';
+import { QuickCheckQuiz } from '../components/QuickCheckQuiz';
 import { PRODUK_OUTPUT_OPTIONS } from '../data/extendedContent';
 import type { NavRoute, ProdukPlanInput, SavedProdukPlan } from '../types/diferensa';
 import { generateProdukPlan } from '../utils/diferensaEngine';
@@ -24,6 +26,8 @@ interface DiferensiasiProdukPageProps {
   onSavePlan: (plan: SavedProdukPlan) => void;
   onDeletePlan: (planId: string) => void;
   onNavigate: (route: NavRoute) => void;
+  isCompleted?: boolean;
+  onToggleComplete?: (moduleId: string) => void;
 }
 
 const PRODUK_ICONS = [ImageIcon, Presentation, Network, Box, FileText, Mic];
@@ -41,7 +45,10 @@ export function DiferensiasiProdukPage({
   onSavePlan,
   onDeletePlan,
   onNavigate,
+  isCompleted = false,
+  onToggleComplete = () => {},
 }: DiferensiasiProdukPageProps) {
+  const [showFlipbook, setShowFlipbook] = useState(false);
   const [selectedProductIdx, setSelectedProductIdx] = useState(0);
   const [form, setForm] = useState<ProdukPlanInput>(INITIAL_INPUT);
   const [errorMsg, setErrorMsg] = useState('');
@@ -116,11 +123,11 @@ export function DiferensiasiProdukPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
-            onClick={() => onNavigate('pustaka-flipbook')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+            onClick={() => setShowFlipbook(!showFlipbook)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-blue-50 border border-blue-200 hover:bg-blue-100 text-xs font-bold text-blue-900 cursor-pointer shadow-xs"
           >
             <BookOpen className="w-3.5 h-3.5 text-blue-900" />
-            <span>Buka E-Modul Flipbook</span>
+            <span>{showFlipbook ? 'Tutup E-Modul Flipbook' : 'Buka E-Modul Flipbook 3D'}</span>
           </button>
           <button
             type="button"
@@ -145,6 +152,34 @@ export function DiferensiasiProdukPage({
           </button>
         </div>
       </div>
+
+      {/* Integrated Flipbook Viewer */}
+      {showFlipbook && (
+        <section className="rounded-2xl bg-white border border-blue-200 p-4 sm:p-6 shadow-sm space-y-3">
+          <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+            <div>
+              <h2 className="font-display text-base sm:text-lg font-bold text-slate-900">
+                E-Modul Digital: Diferensiasi Produk
+              </h2>
+              <p className="text-xs text-slate-500">
+                Panduan variasi unjuk kerja, rubrik penilaian inti, dan bukti pemahaman autentik.
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => setShowFlipbook(false)}
+              className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+            >
+              Tutup Pembaca
+            </button>
+          </div>
+          <HeyzineViewer
+            url="https://heyzine.com/flip-book/7f4ed803c4.html"
+            title="E-Modul Diferensiasi Produk"
+            height="560px"
+          />
+        </section>
+      )}
 
       {/* Hero Explanation */}
       <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8">
@@ -449,6 +484,22 @@ export function DiferensiasiProdukPage({
           </div>
         </section>
       </div>
+
+      {/* Quick Check Quiz for Product Pillar */}
+      <QuickCheckQuiz
+        moduleId="mod-produk"
+        moduleTitle="Pilar 03 · Diferensiasi Produk"
+        question="Pak Dedi memberikan kebebasan bagi murid untuk menyajikan laporan siklus air dalam bentuk komik, drama mini, atau rekaman suara. Agar penilaian tetap adil dan valid, apa yang wajib disiapkan Pak Dedi?"
+        options={[
+          "Rubrik kriteria penilaian esensial yang sama (misal: kelengkapan tahapan evaporasi, presipitasi, dan kondensasi) terlepas dari format karya yang dipilih murid.",
+          "Memberikan nilai lebih tinggi otomatis kepada murid yang membuat karya paling mahal atau berwarna paling mencolok.",
+          "Menilai karya hanya berdasarkan panjang halaman tulisan atau durasi rekaman tanpa melihat isi konsepnya."
+        ]}
+        correctIndex={0}
+        explanation="Diferensiasi produk membebaskan bentuk karya unjuk kerja, tetapi penilaiannya wajib diikat oleh rubrik kompetensi inti yang sama agar adil bagi semua murid."
+        isCompleted={isCompleted}
+        onComplete={onToggleComplete}
+      />
     </div>
   );
 }

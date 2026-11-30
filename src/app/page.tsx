@@ -351,11 +351,11 @@ export default function DiferensaDashboard() {
     );
   }
 
-  // 2. Application Dashboard Mode: Dengan Sidebar & Navigasi Lengkap
+  // 2. Application Dashboard Mode: Dengan Sidebar & Navigasi Lengkap (Sticky & Isolated Scroll)
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+    <div className="h-screen max-h-screen overflow-hidden bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
       {/* Mobile Top App Bar with safe-area spacing */}
-      <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 sm:py-3.5 pt-safe flex items-center justify-between no-print shadow-xs">
+      <header className="lg:hidden shrink-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 sm:py-3.5 pt-safe flex items-center justify-between no-print shadow-xs">
         <button
           type="button"
           onClick={() => handleNavigate('beranda')}
@@ -420,7 +420,7 @@ export default function DiferensaDashboard() {
         onLogout={handleLogout}
       />
 
-      <main className={`flex-1 min-w-0 ${activeRoute === 'konsultasi-ai' ? 'h-screen flex flex-col' : ''}`}>
+      <main className={`flex-1 min-w-0 h-full overflow-y-auto overscroll-contain ${activeRoute === 'konsultasi-ai' ? 'flex flex-col' : ''}`}>
         <div className={activeRoute === 'konsultasi-ai' ? 'flex-1 flex flex-col h-full min-h-0' : 'max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8'}>
           {activeRoute === 'tes-diagnostik' && (
             <TesDiagnostikPage
@@ -447,6 +447,8 @@ export default function DiferensaDashboard() {
               onSavePlan={handleSaveKontenPlan}
               onDeletePlan={handleDeleteKontenPlan}
               onNavigate={handleNavigate}
+              isCompleted={progress.completedModules.includes('mod-konten')}
+              onToggleComplete={handleToggleModule}
             />
           )}
 
@@ -456,6 +458,8 @@ export default function DiferensaDashboard() {
               onSavePlan={handleSaveProsesPlan}
               onDeletePlan={handleDeleteProsesPlan}
               onNavigate={handleNavigate}
+              isCompleted={progress.completedModules.includes('mod-proses')}
+              onToggleComplete={handleToggleModule}
             />
           )}
 
@@ -465,6 +469,8 @@ export default function DiferensaDashboard() {
               onSavePlan={handleSaveProdukPlan}
               onDeletePlan={handleDeleteProdukPlan}
               onNavigate={handleNavigate}
+              isCompleted={progress.completedModules.includes('mod-produk')}
+              onToggleComplete={handleToggleModule}
             />
           )}
 
@@ -473,6 +479,8 @@ export default function DiferensaDashboard() {
               savedPlan={progress.inclusivePlan}
               onSavePlan={handleSaveInclusivePlan}
               onNavigate={handleNavigate}
+              isCompleted={progress.completedModules.includes('mod-inklusif')}
+              onToggleComplete={handleToggleModule}
             />
           )}
 

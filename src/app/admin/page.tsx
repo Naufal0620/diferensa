@@ -13,10 +13,18 @@ import {
   LogOut,
   MonitorPlay,
   RotateCcw,
+  Save,
   ShieldCheck,
+  Sliders,
   Users,
 } from 'lucide-react';
 import Link from 'next/link';
+import {
+  getGradeThresholds,
+  saveGradeThresholds,
+  type GradeThreshold,
+  DEFAULT_GRADE_THRESHOLDS,
+} from '@/utils/gradingEngine';
 
 interface AdminStats {
   totalUsers: number;
@@ -34,6 +42,8 @@ export default function AdminDashboardPage() {
   const [certList, setCertList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [loggingOut, setLoggingOut] = useState(false);
+  const [gradeThresholds, setGradeThresholds] = useState<GradeThreshold[]>(() => getGradeThresholds());
+  const [gradeSavedToast, setGradeSavedToast] = useState(false);
 
   const fetchStats = async () => {
     setLoading(true);
@@ -65,6 +75,25 @@ export default function AdminDashboardPage() {
     } catch {
       router.push('/admin/login');
     }
+  };
+
+  const handleUpdateMinScore = (grade: string, val: number) => {
+    setGradeThresholds((prev) =>
+      prev.map((item) => (item.grade === grade ? { ...item, minScore: val } : item))
+    );
+  };
+
+  const handleSaveThresholds = () => {
+    saveGradeThresholds(gradeThresholds);
+    setGradeSavedToast(true);
+    setTimeout(() => setGradeSavedToast(false), 3000);
+  };
+
+  const handleResetThresholds = () => {
+    setGradeThresholds(DEFAULT_GRADE_THRESHOLDS);
+    saveGradeThresholds(DEFAULT_GRADE_THRESHOLDS);
+    setGradeSavedToast(true);
+    setTimeout(() => setGradeSavedToast(false), 3000);
   };
 
   useEffect(() => {
@@ -226,6 +255,76 @@ export default function AdminDashboardPage() {
               </div>
               <p className="text-[11px] text-slate-400 mt-0.5">Soal Level 1–3</p>
             </div>
+          </div>
+        </section>
+
+        {/* Panel Pengaturan Skala Nilai & Huruf Kelulusan */}
+        <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+            <div>
+              <h2 className="text-sm sm:text-base font-bold text-slate-900 flex items-center gap-2">
+                <Sliders className="w-4 h-4 text-blue-900" />
+                <span>Pengaturan Skala Predikat Nilai Huruf Sertifikat (Admin Setting)</span>
+              </h2>
+              <p className="text-xs text-slate-500 mt-0.5">
+                Atur batas nilai minimum kumulatif dari kelima tahap untuk menentukan huruf mutu kelulusan (A+, A, A-, B+, B, dst) pada sertifikat pendidik.
+              </p>
+            </div>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={handleResetThresholds}
+                className="px-3 py-1.5 rounded-xl border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50 cursor-pointer"
+              >
+                Reset Default
+              </button>
+              <button
+                type="button"
+                onClick={handleSaveThresholds}
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold transition-colors cursor-pointer shadow-xs"
+              >
+                <Save className="w-3.5 h-3.5" />
+                <span>Simpan Standar Nilai</span>
+              </button>
+            </div>
+          </div>
+
+          {gradeSavedToast && (
+            <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs font-bold">
+              Standar skala nilai huruf berhasil diperbarui dan diterapkan ke seluruh sertifikat!
+            </div>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            {gradeThresholds.map((gt) => (
+              <div
+                key={gt.grade}
+                className="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2 flex flex-col justify-between"
+              >
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-base font-extrabold text-blue-900">
+                    Grade {gt.grade}
+                  </span>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">
+                    {gt.label}
+                  </span>
+                </div>
+                <div className="flex items-center gap-2">
+                  <label className="text-[11px] font-semibold text-slate-500 whitespace-nowrap">
+                    Skor Minimal:
+                  </label>
+                  <input
+                    type="number"
+                    min={0}
+                    max={100}
+                    value={gt.minScore}
+                    onChange={(e) => handleUpdateMinScore(gt.grade, Number(e.target.value))}
+                    className="w-20 px-2.5 py-1 text-xs font-bold rounded-lg border border-slate-300 bg-white text-right focus:outline-hidden focus:border-blue-900"
+                  />
+                  <span className="text-xs text-slate-400">/ 100</span>
+                </div>
+              </div>
+            ))}
           </div>
         </section>
 

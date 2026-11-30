@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
 import { CertificateModal } from '../components/CertificateModal';
+import { calculateOverallStageScore } from '../utils/gradingEngine';
 import { CLASSROOM_SCENARIOS, LEARNING_MODULES } from '../data/educationalContent';
 import { EVALUATION_TOPICS } from '../data/extendedContent';
 import type { LearningProgress, NavRoute, TeacherProfile } from '../types/diferensa';
@@ -68,6 +69,7 @@ export function ProfilSayaPage({
   );
 
   const tieredSummary = computeTieredMasterySummary(progress.tieredEvaluations ?? {});
+  const overallScoreData = calculateOverallStageScore(progress);
 
   const handleSaveProfile = (e: React.FormEvent) => {
     e.preventDefault();
@@ -305,34 +307,49 @@ export function ProfilSayaPage({
       </section>
 
       {/* Overall Metrics */}
-      <section className="grid grid-cols-1 sm:grid-cols-3 gap-4" aria-label="Ringkasan Capaian">
+      <section className="grid grid-cols-1 sm:grid-cols-4 gap-4" aria-label="Ringkasan Capaian">
         <div className="rounded-2xl bg-white border border-slate-200 p-5">
           <div className="text-xs font-semibold text-slate-500">Kemajuan Keseluruhan</div>
           <div className="font-display text-3xl font-extrabold text-blue-900 mt-1 tabular-nums">
             {summary.percent}%
           </div>
           <p className="text-xs text-slate-600 mt-1 tabular-nums">
-            {summary.completedStages} dari {summary.totalStages} tahap selesai penuh
+            {summary.completedStages} dari {summary.totalStages} tahap selesai
           </p>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-5">
-          <div className="text-xs font-semibold text-slate-500">Rencana Ajar & Materi Tersimpan</div>
+          <div className="text-xs font-semibold text-slate-500">Rencana Ajar &amp; Modul</div>
           <div className="font-display text-3xl font-extrabold text-teal-700 mt-1 tabular-nums">
             {progress.savedLessonPlans.length + totalMateriPlans}
           </div>
           <p className="text-xs text-slate-600 mt-1">
-            {progress.savedLessonPlans.length} modul RPP · {totalMateriPlans} rancangan kategori
+            {progress.savedLessonPlans.length} RPP · {totalMateriPlans} rancangan
           </p>
         </div>
 
         <div className="rounded-2xl bg-white border border-slate-200 p-5">
-          <div className="text-xs font-semibold text-slate-500">Rata-rata Evaluasi Bertingkat</div>
+          <div className="text-xs font-semibold text-slate-500">Evaluasi Bertingkat (Tahap 5)</div>
           <div className="font-display text-3xl font-extrabold text-blue-900 mt-1 tabular-nums">
             {tieredSummary.completedLevelsCount > 0 ? `${tieredSummary.averageScore}` : '—'}
           </div>
           <p className="text-xs text-slate-600 mt-1 tabular-nums">
-            {tieredSummary.completedLevelsCount} level selesai dikerjakan
+            {tieredSummary.completedLevelsCount} level tuntas
+          </p>
+        </div>
+
+        <div className="rounded-2xl bg-gradient-to-br from-blue-900 to-indigo-950 text-white p-5 shadow-xs">
+          <div className="text-xs font-semibold text-sky-200">Predikat Kelulusan (Overall)</div>
+          <div className="flex items-baseline gap-2 mt-1">
+            <span className="font-display text-3xl font-extrabold text-white tabular-nums">
+              {overallScoreData.grade}
+            </span>
+            <span className="text-xs font-bold text-sky-200">
+              ({overallScoreData.overallScore}/100)
+            </span>
+          </div>
+          <p className="text-xs text-sky-100/90 mt-1 truncate">
+            {overallScoreData.gradeLabel}
           </p>
         </div>
       </section>
@@ -492,7 +509,9 @@ export function ProfilSayaPage({
         onClose={() => setShowCertificate(false)}
         teacherName={profile.name}
         schoolName={profile.school}
-        score={tieredSummary.averageScore > 0 ? tieredSummary.averageScore : 100}
+        score={overallScoreData.overallScore}
+        grade={overallScoreData.grade}
+        gradeLabel={overallScoreData.gradeLabel}
       />
     </div>
   );
