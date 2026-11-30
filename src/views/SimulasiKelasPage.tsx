@@ -119,20 +119,36 @@ export function SimulasiKelasPage({
           </h3>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {scenario.studentBreakdown.map((grp, i) => (
-              <div
-                key={i}
-                className="p-4 rounded-xl border border-slate-200 bg-slate-50/70 space-y-1.5"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs font-bold text-slate-900">{grp.group}</span>
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded-md bg-blue-100 text-blue-900">
-                    {grp.count} Siswa
-                  </span>
+            {scenario.studentBreakdown.map((grp, i) => {
+              const badgeStyle =
+                i === 0
+                  ? 'bg-amber-100 text-amber-900 border-amber-200'
+                  : i === 1
+                  ? 'bg-sky-100 text-sky-950 border-sky-200'
+                  : 'bg-emerald-100 text-emerald-950 border-emerald-200';
+
+              const cardBg =
+                i === 0
+                  ? 'bg-amber-50/40 border-amber-200/70'
+                  : i === 1
+                  ? 'bg-sky-50/40 border-sky-200/70'
+                  : 'bg-emerald-50/40 border-emerald-200/70';
+
+              return (
+                <div
+                  key={i}
+                  className={`p-4 rounded-xl border space-y-1.5 ${cardBg}`}
+                >
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-slate-900">{grp.group}</span>
+                    <span className={`font-mono text-xs font-bold px-2 py-0.5 rounded-md border ${badgeStyle}`}>
+                      {grp.count} Siswa
+                    </span>
+                  </div>
+                  <p className="text-xs text-slate-600 leading-relaxed">{grp.description}</p>
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">{grp.description}</p>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

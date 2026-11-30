@@ -321,6 +321,60 @@ export default function DiferensaDashboard() {
   // 2. Application Dashboard Mode: Dengan Sidebar & Navigasi Lengkap
   return (
     <div className="min-h-screen bg-slate-50 text-slate-900 flex flex-col lg:flex-row">
+      {/* Mobile Top App Bar with safe-area spacing */}
+      <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 py-3 sm:py-3.5 pt-safe flex items-center justify-between no-print shadow-xs">
+        <button
+          type="button"
+          onClick={() => handleNavigate('beranda')}
+          className="flex items-center gap-2.5 text-left cursor-pointer"
+        >
+          <div className="w-8 h-8 rounded-xl bg-blue-900 text-white flex items-center justify-center font-bold text-xs shadow-xs">
+            <span className="font-extrabold text-sm">D</span>
+          </div>
+          <div>
+            <span className="font-display text-base font-extrabold tracking-tight text-slate-900 block leading-none">
+              DIFERENSA
+            </span>
+            <span className="text-[10px] font-medium text-slate-500 block mt-0.5">
+              {overall.percent}% Selesai
+            </span>
+          </div>
+        </button>
+
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => handleNavigate('profil-saya')}
+            className="p-2 rounded-xl text-slate-600 hover:bg-slate-100 hover:text-blue-900 transition-colors cursor-pointer"
+            title="Profil Saya"
+          >
+            <span className="text-xs font-bold text-blue-900 bg-blue-50 px-2 py-1 rounded-lg border border-blue-100">
+              {profile.name.split(' ')[0]}
+            </span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen(true)}
+            className="p-2.5 rounded-xl border border-slate-200 text-slate-700 hover:bg-slate-50 active:bg-slate-100 transition-colors cursor-pointer"
+            aria-label="Buka Menu Navigasi"
+          >
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M4 6h16M4 12h16M4 18h16"
+              />
+            </svg>
+          </button>
+        </div>
+      </header>
+
       <Sidebar
         activeRoute={activeRoute}
         onNavigate={handleNavigate}

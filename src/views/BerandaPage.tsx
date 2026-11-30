@@ -11,6 +11,7 @@ import {
   Route,
   Sparkles,
   BookOpen,
+  BookMarked,
   MonitorPlay,
   Award,
   CheckCircle2,
@@ -202,14 +203,24 @@ export function BerandaPage({
                 Guru tidak wajib mendiferensiasikan ketiga pilar ini sekaligus dalam setiap pertemuan. Pilih pilar yang paling relevan dengan karakteristik materi dan kondisi kelas Anda.
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onNavigate('pembelajaran-inklusif')}
-              className="text-xs font-bold text-blue-900 hover:text-blue-700 inline-flex items-center gap-1.5 shrink-0 cursor-pointer self-start sm:self-auto"
-            >
-              <span>Eksplorasi Kelas Inklusif</span>
-              <ArrowRight className="w-4 h-4" />
-            </button>
+            <div className="flex flex-wrap items-center gap-3 shrink-0 self-start sm:self-auto">
+              <button
+                type="button"
+                onClick={() => onNavigate('pustaka-flipbook')}
+                className="text-xs font-bold text-slate-700 hover:text-blue-900 bg-slate-100 hover:bg-slate-200/80 px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+              >
+                <BookMarked className="w-3.5 h-3.5 text-blue-900" />
+                <span>Pustaka Flipbook</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => onNavigate('pembelajaran-inklusif')}
+                className="text-xs font-bold text-blue-900 hover:text-blue-700 inline-flex items-center gap-1.5 cursor-pointer"
+              >
+                <span>Eksplorasi Kelas Inklusif</span>
+                <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
@@ -323,6 +334,36 @@ export function BerandaPage({
                 <strong>Contoh Praktik:</strong> Pilihan menyajikan siklus air lewat poster, drama mini, atau rekaman suara.
               </div>
             </div>
+          </div>
+
+          {/* Quick Flipbook Library Banner */}
+          <div className="rounded-2xl border border-blue-200 bg-gradient-to-r from-blue-50/80 via-sky-50/50 to-white p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+            <div className="flex items-start sm:items-center gap-4">
+              <div className="w-11 h-11 rounded-2xl bg-blue-900 text-white flex items-center justify-center shrink-0 shadow-xs">
+                <BookMarked className="w-5 h-5 text-sky-200" />
+              </div>
+              <div className="space-y-0.5">
+                <div className="flex items-center gap-2">
+                  <h4 className="font-display text-sm sm:text-base font-bold text-slate-900">
+                    Pustaka E-Modul &amp; Flipbook Interaktif
+                  </h4>
+                  <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-900">
+                    4 E-Modul
+                  </span>
+                </div>
+                <p className="text-xs text-slate-600 max-w-xl leading-relaxed">
+                  Buka buku panduan digital resmi dengan animasi buka-halaman 3D: Diferensiasi Konten, Proses, Produk, dan Panduan Kelas Inklusif.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => onNavigate('pustaka-flipbook')}
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold transition-all shrink-0 cursor-pointer shadow-xs self-start sm:self-auto"
+            >
+              <span>Buka Pustaka Sekarang</span>
+              <ArrowRight className="w-4 h-4" />
+            </button>
           </div>
         </section>
 

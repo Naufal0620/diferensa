@@ -250,7 +250,7 @@ export function TesDiagnostikPage({
                   {q.prompt}
                 </h3>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1 items-stretch">
                   {q.options.map((opt) => {
                     const isSelected = selectedId === opt.id;
                     return (
@@ -259,9 +259,9 @@ export function TesDiagnostikPage({
                         type="button"
                         onClick={() => handleSelectOption(q.id, opt.id)}
                         aria-pressed={isSelected}
-                        className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 ${
+                        className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex items-start gap-3 h-full ${
                           isSelected
-                            ? 'bg-blue-50/70 border-blue-900 ring-1 ring-blue-900 text-slate-900'
+                            ? 'bg-blue-50/70 border-blue-900 ring-1 ring-blue-900 text-slate-900 shadow-xs'
                             : 'bg-slate-50/60 border-slate-200 hover:bg-slate-50 hover:border-slate-300 text-slate-700'
                         }`}
                       >
@@ -272,7 +272,7 @@ export function TesDiagnostikPage({
                         >
                           {opt.id}
                         </span>
-                        <span className="text-xs sm:text-sm leading-relaxed">{opt.text}</span>
+                        <span className="text-xs sm:text-sm leading-relaxed flex-1">{opt.text}</span>
                       </button>
                     );
                   })}
