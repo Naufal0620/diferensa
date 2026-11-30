@@ -22,6 +22,7 @@ import { RencanaAjarPage } from '@/views/RencanaAjarPage';
 import { SimulasiKelasPage } from '@/views/SimulasiKelasPage';
 import { TesDiagnostikPage } from '@/views/TesDiagnostikPage';
 import { KonsultasiAiPage } from '@/views/KonsultasiAiPage';
+import { PustakaFlipbookPage } from '@/views/PustakaFlipbookPage';
 import type {
   CommunityPost,
   DiagnosticSummary,
@@ -106,10 +107,21 @@ export default function DiferensaDashboard() {
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progress));
+
+      // Otomatis sinkronisasi ke Neon Database di latar belakang
+      fetch('/api/sync-progress', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          teacherName: profile.name,
+          schoolName: profile.school,
+          progress,
+        }),
+      }).catch((err) => console.debug('Sync background failed:', err));
     } catch {
       // Ignore storage quota errors
     }
-  }, [progress]);
+  }, [progress, profile]);
 
   useEffect(() => {
     try {
@@ -374,6 +386,10 @@ export default function DiferensaDashboard() {
               onSavePlan={handleSaveInclusivePlan}
               onNavigate={handleNavigate}
             />
+          )}
+
+          {activeRoute === 'pustaka-flipbook' && (
+            <PustakaFlipbookPage onNavigate={handleNavigate} />
           )}
 
           {activeRoute === 'simulasi-kelas' && (

@@ -27,7 +27,7 @@ export function Navbar() {
             </span>
             <span className="text-slate-300">/</span>
             <span className="text-xs font-medium text-slate-600 hidden sm:inline">
-              Panduan Pembelajaran Berdiferensiasi SD
+              Panduan Pembelajaran Berdiferensiasi
             </span>
           </Link>
 

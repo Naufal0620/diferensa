@@ -1,18 +1,28 @@
+'use client';
+
+import { useState } from 'react';
 import {
   Award,
   BookOpen,
   Bot,
+  ChevronDown,
   ClipboardList,
   Compass,
   FileSpreadsheet,
   HeartHandshake,
   Home,
+  Layers,
   Menu,
   MessageSquareText,
   MonitorPlay,
+  Sparkles,
   UserCircle2,
+  Workflow,
   X,
+  BookMarked,
+  ShieldCheck,
 } from 'lucide-react';
+import Link from 'next/link';
 import type { NavRoute } from '../types/diferensa';
 
 interface SidebarProps {
@@ -26,21 +36,69 @@ interface SidebarProps {
   onToggleMobile: (open: boolean) => void;
 }
 
-export const NAV_ITEMS: {
-  id: NavRoute;
+export interface NavCategory {
+  id: string;
   label: string;
   icon: typeof Home;
-}[] = [
-  { id: 'beranda', label: 'Beranda', icon: Home },
-  { id: 'tes-diagnostik', label: 'Tes Diagnostik', icon: ClipboardList },
-  { id: 'materi-pembelajaran', label: 'Materi Pembelajaran', icon: BookOpen },
-  { id: 'pembelajaran-inklusif', label: 'Pembelajaran Inklusif', icon: HeartHandshake },
-  { id: 'simulasi-kelas', label: 'Simulasi Kelas', icon: MonitorPlay },
-  { id: 'rencana-ajar', label: 'Rencana Ajar Digital', icon: FileSpreadsheet },
-  { id: 'evaluasi-akhir', label: 'Evaluasi Akhir', icon: Award },
-  { id: 'konsultasi-ai', label: 'Tanya Pendamping AI', icon: Bot },
-  { id: 'komunitas-guru', label: 'Komunitas Guru', icon: MessageSquareText },
-  { id: 'profil-saya', label: 'Profil Saya', icon: UserCircle2 },
+  items: {
+    id: NavRoute;
+    label: string;
+    sublabel?: string;
+    icon: typeof Home;
+    badge?: string;
+  }[];
+}
+
+export const NAV_CATEGORIES: NavCategory[] = [
+  {
+    id: 'utama',
+    label: 'Beranda & Utama',
+    icon: Home,
+    items: [
+      { id: 'beranda', label: 'Beranda', sublabel: 'Dashboard & Ringkasan Alur', icon: Home },
+    ],
+  },
+  {
+    id: 'asesmen',
+    label: 'Asesmen & Praktik',
+    icon: ClipboardList,
+    items: [
+      { id: 'tes-diagnostik', label: 'Tes Diagnostik Kelas', sublabel: 'Tahap 1 · Pemetaan Skor Kesiapan', icon: ClipboardList, badge: 'Tahap 1' },
+      { id: 'simulasi-kelas', label: 'Simulasi Kelas Riil', sublabel: 'Tahap 3 · Latihan Keputusan Guru', icon: MonitorPlay, badge: 'Tahap 3' },
+      { id: 'evaluasi-akhir', label: 'Evaluasi Akhir Bertingkat', sublabel: 'Tahap 5 · Post-Test Level 1–3', icon: Award, badge: 'Tahap 5' },
+    ],
+  },
+  {
+    id: 'modul',
+    label: 'Modul Belajar & E-Book',
+    icon: BookOpen,
+    items: [
+      { id: 'materi-pembelajaran', label: 'Ikhtisar Materi Pembelajaran', sublabel: 'Tahap 2 · Modul Utama', icon: BookOpen, badge: 'Tahap 2' },
+      { id: 'pustaka-flipbook', label: 'Pustaka Flipbook Heyzine', sublabel: 'E-Modul Digital Interaktif', icon: BookMarked, badge: 'Interaktif' },
+      { id: 'diferensiasi-konten', label: 'Diferensiasi Konten', sublabel: 'Bahan Ajar & Aksesibilitas', icon: Layers },
+      { id: 'diferensiasi-proses', label: 'Diferensiasi Proses', sublabel: 'Scaffolding & Pendampingan', icon: Workflow },
+      { id: 'diferensiasi-produk', label: 'Diferensiasi Produk', sublabel: 'Variasi Unjuk Kerja Siswa', icon: Sparkles },
+      { id: 'pembelajaran-inklusif', label: 'Pembelajaran Inklusif', sublabel: 'Keberagaman & Kebutuhan Khusus', icon: HeartHandshake },
+    ],
+  },
+  {
+    id: 'perencanaan',
+    label: 'Perencanaan & AI',
+    icon: FileSpreadsheet,
+    items: [
+      { id: 'rencana-ajar', label: 'Rencana Ajar Digital (RPP)', sublabel: 'Tahap 4 · Canvas 3 Pilar', icon: FileSpreadsheet, badge: 'Tahap 4' },
+      { id: 'konsultasi-ai', label: 'Tanya Pendamping AI', sublabel: 'Konsultasi Sokrates Gemini', icon: Bot },
+    ],
+  },
+  {
+    id: 'komunitas',
+    label: 'Pengguna & Jejaring',
+    icon: UserCircle2,
+    items: [
+      { id: 'komunitas-guru', label: 'Komunitas Pendidik', sublabel: 'Forum Berbagi Praktik Baik', icon: MessageSquareText },
+      { id: 'profil-saya', label: 'Profil & Sertifikat Saya', sublabel: 'Biodata & Bukti Kelulusan', icon: UserCircle2 },
+    ],
+  },
 ];
 
 export function DiferensaLogo({ compact = false }: { compact?: boolean }) {
@@ -55,7 +113,7 @@ export function DiferensaLogo({ compact = false }: { compact?: boolean }) {
             DIFERENSA
           </span>
           <span className="text-[11px] font-medium text-slate-500 block mt-1 truncate">
-            Lab Belajar Berdiferensiasi
+            Platform Pembelajaran Berdiferensiasi
           </span>
         </div>
       )}
@@ -73,137 +131,252 @@ export function Sidebar({
   mobileOpen,
   onToggleMobile,
 }: SidebarProps) {
+  const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
   const handleNavClick = (route: NavRoute) => {
     onNavigate(route);
+    setOpenDropdown(null);
     onToggleMobile(false);
   };
 
-  const isMateriGroupActive =
-    activeRoute === 'materi-pembelajaran' ||
-    activeRoute === 'diferensiasi-konten' ||
-    activeRoute === 'diferensiasi-proses' ||
-    activeRoute === 'diferensiasi-produk';
-
-  const navContent = (
-    <div className="flex flex-col h-full bg-white border-r border-slate-200">
-      <div className="px-5 py-5 border-b border-slate-100 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => handleNavClick('beranda')}
-          className="text-left focus-visible:outline-2 focus-visible:outline-blue-900 rounded-lg"
-          aria-label="Kembali ke Beranda DIFERENSA"
-        >
-          <DiferensaLogo />
-        </button>
-        <button
-          type="button"
-          onClick={() => onToggleMobile(false)}
-          aria-label="Tutup menu navigasi"
-          className="lg:hidden p-2 rounded-lg text-slate-500 hover:bg-slate-100 hover:text-slate-900"
-        >
-          <X className="w-5 h-5" aria-hidden="true" />
-        </button>
-      </div>
-
-      <nav aria-label="Menu Navigasi Utama" className="flex-1 overflow-y-auto px-3 py-4 space-y-1">
-        {NAV_ITEMS.map((item) => {
-          const Icon = item.icon;
-          const isActive =
-            item.id === 'materi-pembelajaran' ? isMateriGroupActive : activeRoute === item.id;
-          return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => handleNavClick(item.id)}
-              aria-current={isActive ? 'page' : undefined}
-              className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors text-left focus-visible:outline-2 focus-visible:outline-blue-900 cursor-pointer ${
-                isActive
-                  ? 'bg-sky-50 text-blue-900 font-semibold border border-sky-200'
-                  : 'text-slate-600 hover:bg-slate-50 hover:text-slate-900 border border-transparent'
-              }`}
-            >
-              <Icon
-                className={`w-4.5 h-4.5 shrink-0 ${
-                  isActive ? 'text-blue-900' : 'text-slate-400'
-                }`}
-                aria-hidden="true"
-              />
-              <span className="truncate">{item.label}</span>
-            </button>
-          );
-        })}
-      </nav>
-
-      <div className="p-4 border-t border-slate-100">
-        <div className="p-3.5 rounded-xl bg-slate-50 border border-slate-200">
-          <div className="flex items-center justify-between text-xs mb-2">
-            <span className="font-semibold text-slate-700">Progres Belajar</span>
-            <span className="font-mono font-semibold text-blue-900 tabular-nums">
-              {progressPercent}%
-            </span>
-          </div>
-          <div
-            className="w-full h-2 rounded-full bg-slate-200 overflow-hidden"
-            role="progressbar"
-            aria-valuenow={progressPercent}
-            aria-valuemin={0}
-            aria-valuemax={100}
-            aria-label="Persentase progres pembelajaran DIFERENSA"
-          >
-            <div
-              className="h-full rounded-full bg-blue-900 transition-all duration-300"
-              style={{ width: `${progressPercent}%` }}
-            />
-          </div>
-          <div className="mt-2.5 flex items-center justify-between text-[11px] text-slate-500">
-            <span className="truncate max-w-[140px]">{teacherName}</span>
-            <span className="tabular-nums shrink-0">
-              {completedStages}/{totalStages} tahap
-            </span>
-          </div>
-        </div>
-      </div>
-    </div>
+  const activeCategory = NAV_CATEGORIES.find((cat) =>
+    cat.items.some((item) => item.id === activeRoute)
   );
 
   return (
     <>
-      <header className="lg:hidden sticky top-0 z-30 bg-white/95 backdrop-blur-xs border-b border-slate-200 px-4 h-14 flex items-center justify-between">
-        <button
-          type="button"
-          onClick={() => handleNavClick('beranda')}
-          className="flex items-center gap-2.5 focus-visible:outline-2 focus-visible:outline-blue-900 rounded-lg"
-        >
-          <div className="w-8 h-8 rounded-lg bg-blue-900 text-white flex items-center justify-center shadow-xs">
-            <Compass className="w-4 h-4 text-white" aria-hidden="true" />
+      {/* ======================================================== */}
+      {/* DESKTOP SIDEBAR WITH CATEGORIZED ACCORDION / DROPDOWNS   */}
+      {/* ======================================================== */}
+      <aside
+        aria-label="Navigasi Utama"
+        className="hidden lg:flex w-72 shrink-0 flex-col justify-between border-r border-slate-200 bg-white min-h-screen sticky top-0"
+      >
+        <div className="p-5 flex flex-col flex-1 overflow-y-auto">
+          {/* Logo Brand */}
+          <div className="pb-5 border-b border-slate-100 flex items-center justify-between">
+            <DiferensaLogo />
+            <Link
+              href="/admin"
+              title="Panel Admin"
+              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-900 hover:bg-slate-100 transition-colors"
+            >
+              <ShieldCheck className="w-4 h-4" />
+            </Link>
           </div>
-          <span className="font-display font-extrabold text-base text-slate-900">DIFERENSA</span>
-        </button>
 
-        <button
-          type="button"
-          onClick={() => onToggleMobile(true)}
-          aria-label="Buka menu navigasi"
-          aria-expanded={mobileOpen}
-          className="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-        >
-          <Menu className="w-4 h-4" aria-hidden="true" />
-          <span>Menu</span>
-        </button>
-      </header>
+          {/* Teacher Badge & Progress Bar */}
+          <div className="mt-4 p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80">
+            <div className="flex items-center justify-between text-xs font-semibold text-slate-700">
+              <span className="truncate max-w-[130px] font-bold">{teacherName}</span>
+              <span className="font-mono text-blue-900 font-extrabold tabular-nums">
+                {progressPercent}%
+              </span>
+            </div>
+            <div className="w-full h-2 rounded-full bg-slate-200 overflow-hidden mt-2">
+              <div
+                className="h-full rounded-full bg-blue-900 transition-all duration-300"
+                style={{ width: `${progressPercent}%` }}
+              />
+            </div>
+            <div className="flex items-center justify-between text-[11px] text-slate-500 mt-1.5">
+              <span>5 Tahap Utama</span>
+              <span className="font-mono tabular-nums font-bold text-slate-700">
+                {completedStages}/{totalStages} Selesai
+              </span>
+            </div>
+          </div>
 
-      <aside className="hidden lg:block lg:w-68 lg:shrink-0 lg:sticky lg:top-0 lg:h-screen">
-        {navContent}
+          {/* Categorized Menu List */}
+          <nav className="mt-5 space-y-4 flex-1">
+            {NAV_CATEGORIES.map((cat) => {
+              const isCatActive = cat.items.some((item) => item.id === activeRoute);
+              const isOpen = openDropdown === cat.id || (openDropdown === null && isCatActive);
+
+              return (
+                <div key={cat.id} className="space-y-1">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setOpenDropdown((prev) => (prev === cat.id ? '__closed' : cat.id))
+                    }
+                    className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer ${
+                      isCatActive
+                        ? 'text-blue-950 bg-blue-50/60'
+                        : 'text-slate-500 hover:text-slate-800 hover:bg-slate-100/70'
+                    }`}
+                  >
+                    <span className="flex items-center gap-2">
+                      <cat.icon className="w-3.5 h-3.5 text-blue-900" />
+                      <span>{cat.label}</span>
+                    </span>
+                    <ChevronDown
+                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                        isOpen ? 'rotate-180 text-blue-900' : 'text-slate-400'
+                      }`}
+                    />
+                  </button>
+
+                  {isOpen && (
+                    <div className="pl-2 space-y-1 pt-0.5">
+                      {cat.items.map((item) => {
+                        const Icon = item.icon;
+                        const isSelected = activeRoute === item.id;
+                        return (
+                          <button
+                            key={item.id}
+                            type="button"
+                            onClick={() => handleNavClick(item.id)}
+                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-blue-900 text-white shadow-xs'
+                                : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5 truncate">
+                              <Icon
+                                className={`w-4 h-4 shrink-0 ${
+                                  isSelected ? 'text-white' : 'text-slate-400'
+                                }`}
+                              />
+                              <span className="truncate">{item.label}</span>
+                            </span>
+                            {item.badge && (
+                              <span
+                                className={`text-[9px] font-bold px-1.5 py-0.5 rounded-md shrink-0 uppercase tracking-wider ${
+                                  isSelected
+                                    ? 'bg-blue-800 text-sky-200'
+                                    : 'bg-slate-200 text-slate-600'
+                                }`}
+                              >
+                                {item.badge}
+                              </span>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+        </div>
+
+        {/* Footer Credit */}
+        <div className="p-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
+          DIFERENSA · Kurikulum Merdeka
+        </div>
       </aside>
 
+      {/* ======================================================== */}
+      {/* MOBILE BOTTOM SHEET / POP-UP DRAWER NAVIGATION            */}
+      {/* ======================================================== */}
       {mobileOpen && (
-        <div className="lg:hidden fixed inset-0 z-40 flex">
+        <div className="fixed inset-0 z-50 lg:hidden flex flex-col justify-end">
+          {/* Backdrop */}
           <div
-            className="fixed inset-0 bg-slate-900/40"
             onClick={() => onToggleMobile(false)}
+            className="fixed inset-0 bg-slate-900/60 backdrop-blur-xs transition-opacity"
             aria-hidden="true"
           />
-          <div className="relative z-50 w-72 max-w-[85vw] h-full">{navContent}</div>
+
+          {/* Action Pop-up Sheet */}
+          <div className="relative w-full max-h-[85vh] bg-white rounded-t-3xl shadow-2xl p-6 overflow-y-auto flex flex-col gap-5 z-10 animate-in slide-in-from-bottom duration-300">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100 shrink-0">
+              <DiferensaLogo />
+              <button
+                type="button"
+                onClick={() => onToggleMobile(false)}
+                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Quick Progress Banner */}
+            <div className="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-100 flex items-center justify-between">
+              <div>
+                <p className="text-xs font-bold text-blue-950">{teacherName}</p>
+                <p className="text-[11px] text-slate-500">
+                  {completedStages} dari {totalStages} tahap selesai
+                </p>
+              </div>
+              <span className="font-mono text-base font-extrabold text-blue-900 tabular-nums">
+                {progressPercent}%
+              </span>
+            </div>
+
+            {/* Categorized Mobile Navigation Grid */}
+            <div className="space-y-4">
+              {NAV_CATEGORIES.map((cat) => (
+                <div key={cat.id} className="space-y-2">
+                  <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 px-1 flex items-center gap-1.5">
+                    <cat.icon className="w-3.5 h-3.5 text-blue-900" />
+                    <span>{cat.label}</span>
+                  </span>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {cat.items.map((item) => {
+                      const Icon = item.icon;
+                      const isSelected = activeRoute === item.id;
+                      return (
+                        <button
+                          key={item.id}
+                          type="button"
+                          onClick={() => handleNavClick(item.id)}
+                          className={`w-full p-3 rounded-2xl border text-left flex items-center justify-between transition-all cursor-pointer ${
+                            isSelected
+                              ? 'bg-blue-900 text-white border-blue-900 shadow-sm'
+                              : 'bg-slate-50/80 hover:bg-slate-100 border-slate-200/80 text-slate-800'
+                          }`}
+                        >
+                          <div className="flex items-center gap-3 min-w-0">
+                            <div
+                              className={`w-8 h-8 rounded-xl flex items-center justify-center shrink-0 ${
+                                isSelected ? 'bg-blue-800 text-white' : 'bg-white text-blue-900 shadow-xs'
+                              }`}
+                            >
+                              <Icon className="w-4 h-4" />
+                            </div>
+                            <div className="min-w-0">
+                              <p className="text-xs font-bold truncate">{item.label}</p>
+                              {item.sublabel && (
+                                <p
+                                  className={`text-[10px] truncate ${
+                                    isSelected ? 'text-sky-200' : 'text-slate-400'
+                                  }`}
+                                >
+                                  {item.sublabel}
+                                </p>
+                              )}
+                            </div>
+                          </div>
+
+                          {item.badge && (
+                            <span
+                              className={`text-[9px] font-bold px-2 py-0.5 rounded-full uppercase shrink-0 ${
+                                isSelected ? 'bg-blue-800 text-sky-200' : 'bg-blue-100 text-blue-900'
+                              }`}
+                            >
+                              {item.badge}
+                            </span>
+                          )}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+              <Link href="/admin" className="font-semibold text-blue-900 hover:underline">
+                Panel Administrator
+              </Link>
+              <span>DIFERENSA v2.0</span>
+            </div>
+          </div>
         </div>
       )}
     </>
