@@ -6,6 +6,7 @@ export type NavRoute =
   | 'diferensiasi-proses'
   | 'diferensiasi-produk'
   | 'pembelajaran-inklusif'
+  | 'pustaka-flipbook'
   | 'simulasi-kelas'
   | 'rencana-ajar'
   | 'evaluasi-akhir'
