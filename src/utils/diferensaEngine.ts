@@ -71,7 +71,7 @@ export function computeDiagnosticSummary(
     },
     Auditori: {
       content:
-        'Lengkapi materi dengan rekaman cerita pendek, lagu pengingat konsep SD, dan pembacaan instruksi lisan yang runtut.',
+        'Lengkapi materi dengan rekaman cerita pendek, lagu pengingat konsep, dan pembacaan instruksi lisan yang runtut.',
       process:
         'Fasilitasi diskusi berpasangan (think-pair-share), tanya jawab terstruktur, dan bacaan berantai kelompok kecil.',
       product:
@@ -178,7 +178,7 @@ export function generateLessonPlan(
     input.fokusDimensi === 'kesiapan'
       ? 'berjenjang berdasarkan kesiapan awal (Perlu Bimbingan, Cakap, Mahir)'
       : input.fokusDimensi === 'minat'
-      ? 'berbasis variasi tema minat siswa SD (sains alam, cerita bergambar, permainan angka)'
+      ? 'berbasis variasi tema minat peserta didik (sains alam, cerita bergambar, permainan angka)'
       : 'beragam sesuai profil belajar (Visual, Auditori, Kinestetik)';
 
   const diferensiasiKonten = [

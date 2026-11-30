@@ -92,7 +92,7 @@ export function MateriPembelajaranPage({
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <p className="text-xs font-semibold text-violet-700 mb-1">
-              Tahap 02 · Modul Konsep & Laboratorium Praktik SD
+              Tahap 02 · Modul Konsep & Laboratorium Praktik Nyata
             </p>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
               Materi Pembelajaran Berdiferensiasi
@@ -264,7 +264,7 @@ export function MateriPembelajaranPage({
           <div className="rounded-xl border border-violet-200 bg-violet-50/60 p-5">
             <div className="flex items-center gap-2 text-xs font-semibold text-violet-800 mb-1">
               <Lightbulb className="w-4 h-4" aria-hidden="true" />
-              <span>Contoh Nyata di Sekolah Dasar · {activeModule.sdExample.kelas}</span>
+              <span>Contoh Nyata di Pendidikan Dasar & Menengah · {activeModule.sdExample.kelas}</span>
             </div>
             <h4 className="text-sm font-bold text-slate-900">{activeModule.sdExample.topik}</h4>
             <p className="text-sm text-slate-700 mt-1.5 leading-relaxed">

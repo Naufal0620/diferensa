@@ -92,7 +92,7 @@ export default function DiagnosticPage() {
           Pemetaan Mandiri Miskonsepsi Pembelajaran Berdiferensiasi
         </h1>
         <p className="text-sm sm:text-base text-slate-700 max-w-2xl leading-relaxed">
-          Uji pemahaman Anda melalui 6 skenario kasus kelas SD untuk memetakan kecenderungan salah kaprah pada pilar Konten, Proses, dan Produk.
+          Uji pemahaman Anda melalui 6 skenario kasus ruang kelas untuk memetakan kecenderungan salah kaprah pada pilar Konten, Proses, dan Produk.
         </p>
       </div>
 
@@ -231,7 +231,7 @@ export default function DiagnosticPage() {
                   Tingkat Ketepatan Konseptual: {preTest?.percentageScore}%
                 </h2>
                 <p className="text-xs text-slate-600 mt-1">
-                  Menjawab tepat {preTest?.correctCount} dari {preTest?.totalQuestions} skenario kelas SD.
+                  Menjawab tepat {preTest?.correctCount} dari {preTest?.totalQuestions} skenario ruang kelas.
                 </p>
               </div>
 

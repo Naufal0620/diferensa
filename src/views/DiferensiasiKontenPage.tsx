@@ -14,6 +14,7 @@ import {
   Video,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { HeyzineViewer } from '../components/HeyzineViewer';
 import { KONTEN_FORMAT_OPTIONS } from '../data/extendedContent';
 import type { KontenPlanInput, NavRoute, SavedKontenPlan } from '../types/diferensa';
 import { generateKontenPlan } from '../utils/diferensaEngine';
@@ -29,7 +30,7 @@ const OPTION_ICONS = [FileText, ImageIcon, Video, Headphones, SlidersHorizontal]
 
 const INITIAL_INPUT: KontenPlanInput = {
   mataPelajaran: 'IPAS',
-  kelas: 'Kelas 4 SD',
+  kelas: 'Fase B (Kelas 4)',
   topik: '',
   tujuanPembelajaran: '',
   karakteristikSiswa: '',
@@ -65,7 +66,7 @@ export function DiferensiasiKontenPage({
   const handleFillSample = () => {
     setForm({
       mataPelajaran: 'IPAS',
-      kelas: 'Kelas 4 SD',
+      kelas: 'Fase B (Kelas 4)',
       topik: 'Metamorfosis Sempurna dan Tidak Sempurna',
       tujuanPembelajaran:
         'Siswa mampu membedakan tahapan metamorfosis kupu-kupu dan belalang secara runtut.',
@@ -117,6 +118,14 @@ export function DiferensiasiKontenPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            onClick={() => onNavigate('pustaka-flipbook')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-blue-900" />
+            <span>Buka E-Modul Flipbook</span>
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('diferensiasi-konten')}
             className="px-3.5 py-2 rounded-xl bg-blue-900 text-white text-xs font-semibold cursor-pointer"
           >
@@ -154,14 +163,14 @@ export function DiferensiasiKontenPage({
               <strong>Diferensiasi konten</strong> merupakan penyesuaian materi atau sumber belajar
               berdasarkan kebutuhan, kesiapan, dan karakteristik peserta didik. Guru tetap menjaga
               tujuan kompetensi inti yang sama, namun membuka pintu akses materi melalui ragam
-              media dan tingkat kompleksitas yang ramah bagi siswa SD.
+              media dan tingkat kompleksitas yang ramah bagi peserta didik.
             </p>
             <div className="rounded-xl bg-sky-50 border border-sky-100 p-4">
               <h2 className="text-xs font-bold text-blue-900 mb-1">
-                Contoh Penerapan di Sekolah Dasar
+                Contoh Penerapan di Pendidikan Dasar & Menengah
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Pada materi <em>Siklus Hidup Hewan</em> Kelas 4 SD, guru menyediakan kartu gambar
+                Pada materi <em>Siklus Hidup Hewan</em> Fase B (Kelas 4), guru menyediakan kartu gambar
                 berseri bagi pembaca pemula, infografis alur berwarna bagi kelompok cakap, dan artikel
                 ringkas pengayaan bagi kelompok mahir.
               </p>
@@ -172,9 +181,9 @@ export function DiferensiasiKontenPage({
             <div className="w-full h-full rounded-2xl overflow-hidden border border-sky-100 bg-sky-50/40">
               <SafeImage
                 src="/src/assets/images/konten_differentiation_1795505156521.jpg"
-                alt="Ilustrasi variasi sumber belajar SD: buku cerita bergambar, infografis, video pembelajaran tablet, headphone audio, dan kartu baca bertingkat"
+                alt="Ilustrasi variasi sumber belajar: buku cerita bergambar, infografis, video pembelajaran tablet, headphone audio, dan kartu baca bertingkat"
                 className="w-full h-full min-h-[220px] object-cover"
-                fallbackTitle="Ilustrasi Diferensiasi Konten SD"
+                fallbackTitle="Ilustrasi Diferensiasi Konten"
               />
             </div>
           </div>
@@ -188,7 +197,7 @@ export function DiferensiasiKontenPage({
             Pilihan Penyajian Materi Pembelajaran
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Klik setiap pilihan penyajian di bawah untuk melihat cara kerja dan contohnya di kelas SD.
+            Klik setiap pilihan penyajian di bawah untuk melihat cara kerja dan contohnya di ruang kelas.
           </p>
         </div>
 
@@ -226,7 +235,7 @@ export function DiferensiasiKontenPage({
             <h3 className="text-sm font-bold text-blue-900">{activeFormat.label}</h3>
             <p className="text-sm text-slate-700 leading-relaxed">{activeFormat.summary}</p>
             <p className="text-xs font-semibold text-teal-800 pt-1">
-              Praktik SD: {activeFormat.sdExample}
+              Praktik Nyata: {activeFormat.sdExample}
             </p>
           </div>
           <button
@@ -261,7 +270,7 @@ export function DiferensiasiKontenPage({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-semibold text-blue-900 hover:bg-sky-100 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Isi Contoh SD</span>
+                <span>Isi Contoh Praktik</span>
               </button>
             </div>
 
@@ -299,7 +308,7 @@ export function DiferensiasiKontenPage({
                   onChange={(e) => setForm({ ...form, kelas: e.target.value })}
                   className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm"
                 >
-                  {['Kelas 1 SD', 'Kelas 2 SD', 'Kelas 3 SD', 'Kelas 4 SD', 'Kelas 5 SD', 'Kelas 6 SD'].map(
+                  {['Fase A (Kelas 1)', 'Fase A (Kelas 2)', 'Fase B (Kelas 3)', 'Fase B (Kelas 4)', 'Fase C (Kelas 5)', 'Fase C (Kelas 6)'].map(
                     (k) => (
                       <option key={k} value={k}>
                         {k}
@@ -452,7 +461,7 @@ export function DiferensiasiKontenPage({
             {savedPlans.length === 0 ? (
               <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
                 Belum ada rancangan konten tersimpan. Lengkapi formulir atau klik{' '}
-                <strong>Isi Contoh SD</strong> untuk menyusun rancangan pertama Anda.
+                <strong>Isi Contoh Praktik</strong> untuk menyusun rancangan pertama Anda.
               </p>
             ) : (
               <div className="space-y-3">

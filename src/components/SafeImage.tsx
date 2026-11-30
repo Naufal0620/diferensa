@@ -14,7 +14,7 @@ export function SafeImage({
   src,
   alt,
   className = '',
-  fallbackTitle = 'Ilustrasi Pembelajaran SD',
+  fallbackTitle = 'Ilustrasi Pembelajaran Berdiferensiasi',
 }: SafeImageProps) {
   const [hasError, setHasError] = useState(false);
 

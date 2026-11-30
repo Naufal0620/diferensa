@@ -89,7 +89,7 @@ export default function PlannerPage() {
             Format Modul Ajar Berdiferensiasi (Kurikulum Merdeka)
           </h2>
           <p className="text-xs text-slate-500">
-            Satuan Pendidikan: Sekolah Dasar (SD) &bull; Rencana Pembelajaran Terarah
+            Satuan Pendidikan: Pendidikan Dasar & Menengah &bull; Rencana Pembelajaran Terarah
           </p>
         </div>
 
@@ -116,7 +116,7 @@ export default function PlannerPage() {
               type="text"
               value={formData.targetAudience}
               onChange={(e) => setFormData({ ...formData, targetAudience: e.target.value })}
-              placeholder="Contoh: Fase B (Kelas 4 SD)"
+              placeholder="Contoh: Fase B (Fase B (Kelas 4))"
               className="w-full px-3 py-2 rounded border border-slate-200 text-slate-900 focus:outline-none focus:border-slate-900"
             />
           </div>

@@ -113,7 +113,7 @@ export default function EvaluationPage() {
           <div className="border border-slate-200 bg-white p-4 sm:p-6 rounded-lg space-y-5 shadow-xs">
             <div className="space-y-2">
               <span className="text-[11px] font-bold text-slate-500 uppercase tracking-wider">
-                Skenario Kasus Kelas SD
+                Skenario Kasus Ruang Kelas
               </span>
               <p className="text-xs sm:text-sm text-slate-800 leading-relaxed font-normal">
                 {currentQ.scenario}

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   Box,
   CheckCircle2,
   FileText,
@@ -62,7 +63,7 @@ export function DiferensiasiProdukPage({
 
   const handleFillSample = () => {
     setForm({
-      materi: 'Menjaga Kelestarian Ekosistem Sungai dan Hutan (Kelas 5 SD)',
+      materi: 'Menjaga Kelestarian Ekosistem Sungai dan Hutan (Fase C (Kelas 5))',
       tujuanKompetensi:
         'Siswa mampu menjelaskan hubungan manusia dengan alam serta mengusulkan cara pelestarian lingkungan sekolah.',
       jenisProduk: [
@@ -115,6 +116,14 @@ export function DiferensiasiProdukPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            onClick={() => onNavigate('pustaka-flipbook')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-blue-900" />
+            <span>Buka E-Modul Flipbook</span>
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('diferensiasi-konten')}
             className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
           >
@@ -156,10 +165,10 @@ export function DiferensiasiProdukPage({
             </p>
             <div className="rounded-xl bg-teal-50 border border-teal-100 p-4">
               <h2 className="text-xs font-bold text-teal-900 mb-1">
-                Contoh Penerapan di Sekolah Dasar
+                Contoh Penerapan di Pendidikan Dasar & Menengah
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
-                Pada akhir bab <em>Lingkungan Bersih</em> di Kelas 4 SD, siswa dapat memilih membuat
+                Pada akhir bab <em>Lingkungan Bersih</em> di Fase B (Kelas 4), siswa dapat memilih membuat
                 poster kampanye, peta konsep, maket rumah hijau dari kardus, atau rekaman suara
                 penjelasan berdurasi 2 menit.
               </p>
@@ -170,9 +179,9 @@ export function DiferensiasiProdukPage({
             <div className="w-full h-full rounded-2xl overflow-hidden border border-teal-100 bg-teal-50/40">
               <SafeImage
                 src="/src/assets/images/produk_differentiation_1795505159871.jpg"
-                alt="Ilustrasi siswa SD memamerkan beragam karya akhir: poster lingkungan, peta konsep, maket rumah hijau, buku cerita tertulis, dan papan presentasi"
+                alt="Ilustrasi peserta didik memamerkan beragam karya akhir: poster lingkungan, peta konsep, maket rumah hijau, buku cerita tertulis, dan papan presentasi"
                 className="w-full h-full min-h-[220px] object-cover"
-                fallbackTitle="Ilustrasi Diferensiasi Produk SD"
+                fallbackTitle="Ilustrasi Diferensiasi Produk"
               />
             </div>
           </div>
@@ -186,7 +195,7 @@ export function DiferensiasiProdukPage({
             Pilihan Bentuk Produk Hasil Karya Siswa
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Klik setiap jenis produk di bawah untuk melihat kesesuaian gaya belajar dan contoh SD-nya.
+            Klik setiap jenis produk di bawah untuk melihat kesesuaian gaya belajar dan contoh nyatanya.
           </p>
         </div>
 
@@ -226,7 +235,7 @@ export function DiferensiasiProdukPage({
             <h3 className="text-sm font-bold text-teal-900">{activeProduct.label}</h3>
             <p className="text-sm text-slate-700 leading-relaxed">{activeProduct.summary}</p>
             <p className="text-xs font-semibold text-blue-900 pt-1">
-              Praktik SD: {activeProduct.sdExample}
+              Praktik Nyata: {activeProduct.sdExample}
             </p>
           </div>
           <button
@@ -261,7 +270,7 @@ export function DiferensiasiProdukPage({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-teal-50 border border-teal-200 text-xs font-semibold text-teal-900 hover:bg-teal-100 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Isi Contoh SD</span>
+                <span>Isi Contoh Praktik</span>
               </button>
             </div>
 

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
+  BookOpen,
   CheckCircle2,
   FlaskConical,
   Gamepad2,
@@ -63,7 +64,7 @@ export function DiferensiasiProsesPage({
 
   const handleFillSample = () => {
     setForm({
-      materi: 'Perubahan Wujud Benda (Kelas 4 SD IPAS)',
+      materi: 'Perubahan Wujud Benda (Fase B (Kelas 4) IPAS)',
       tujuanKegiatan:
         'Siswa mampu mengamati dan menjelaskan proses mencair serta membeku melalui pengalaman langsung.',
       bentukAktivitas: [
@@ -117,6 +118,14 @@ export function DiferensiasiProsesPage({
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
+            onClick={() => onNavigate('pustaka-flipbook')}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-xs font-bold text-blue-900 cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 text-blue-900" />
+            <span>Buka E-Modul Flipbook</span>
+          </button>
+          <button
+            type="button"
             onClick={() => onNavigate('diferensiasi-konten')}
             className="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
           >
@@ -152,13 +161,13 @@ export function DiferensiasiProsesPage({
             </h1>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
               <strong>Diferensiasi proses</strong> merupakan penyesuaian cara atau aktivitas peserta
-              didik dalam memahami materi pembelajaran. Siswa SD memaknai konsep secara lebih dalam
+              didik dalam memahami materi pembelajaran. Peserta didik memaknai konsep secara lebih dalam
               ketika diberi beragam jalur berlatih—baik secara mandiri, berdiskusi, bermain kartu
               edukatif, maupun bereksperimen dengan bimbingan terukur.
             </p>
-            <div className="rounded-xl bg-violet-50 border border-violet-100 p-4">
-              <h2 className="text-xs font-bold text-violet-900 mb-1">
-                Contoh Penerapan di Sekolah Dasar
+            <div className="rounded-xl bg-slate-50 border border-slate-200 p-4">
+              <h2 className="text-xs font-bold text-slate-900 mb-1">
+                Contoh Penerapan di Pendidikan Dasar & Menengah
               </h2>
               <p className="text-xs sm:text-sm text-slate-700 leading-relaxed">
                 Pada pelajaran Matematika Kelas 3 tentang <em>Keliling Bangun Datar</em>, siswa yang
@@ -172,9 +181,9 @@ export function DiferensiasiProsesPage({
             <div className="w-full h-full rounded-2xl overflow-hidden border border-violet-100 bg-violet-50/40">
               <SafeImage
                 src="/src/assets/images/proses_differentiation_1795505156957.jpg"
-                alt="Ilustrasi siswa SD melakukan beragam aktivitas proses belajar: diskusi meja bundar, percobaan kaca pembesar, dan permainan kartu bersama guru"
+                alt="Ilustrasi peserta didik melakukan beragam aktivitas proses belajar: diskusi meja bundar, percobaan kaca pembesar, dan permainan kartu bersama guru"
                 className="w-full h-full min-h-[220px] object-cover"
-                fallbackTitle="Ilustrasi Diferensiasi Proses SD"
+                fallbackTitle="Ilustrasi Diferensiasi Proses"
               />
             </div>
           </div>
@@ -188,7 +197,7 @@ export function DiferensiasiProsesPage({
             Pilihan Aktivitas Pembelajaran Berdiferensiasi
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Pilih bentuk aktivitas di bawah untuk meninjau strategi penerapan dan contoh nyatanya di SD.
+            Pilih bentuk aktivitas di bawah untuk meninjau strategi penerapan dan contoh nyatanya di kelas.
           </p>
         </div>
 
@@ -225,10 +234,10 @@ export function DiferensiasiProsesPage({
 
         <div className="rounded-xl bg-slate-50 border border-slate-200 p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h3 className="text-sm font-bold text-violet-900">{activeActivity.label}</h3>
+            <h3 className="text-sm font-bold text-slate-900">{activeActivity.label}</h3>
             <p className="text-sm text-slate-700 leading-relaxed">{activeActivity.summary}</p>
             <p className="text-xs font-semibold text-teal-800 pt-1">
-              Praktik SD: {activeActivity.sdExample}
+              Praktik Nyata: {activeActivity.sdExample}
             </p>
           </div>
           <button
@@ -263,7 +272,7 @@ export function DiferensiasiProsesPage({
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-violet-50 border border-violet-200 text-xs font-semibold text-violet-900 hover:bg-violet-100 cursor-pointer"
               >
                 <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Isi Contoh SD</span>
+                <span>Isi Contoh Praktik</span>
               </button>
             </div>
 

@@ -11,7 +11,7 @@ export function Footer() {
         <div>
           <p className="font-bold text-[#1e3a8a]">DIFERENSA</p>
           <p className="text-[11px] text-slate-500 mt-0.5">
-            Panduan Interaktif Penerapan Pembelajaran Berdiferensiasi Guru Sekolah Dasar &bull; Kurikulum Merdeka.
+            Panduan Interaktif Penerapan Pembelajaran Berdiferensiasi Guru Pendidikan Dasar & Menengah &bull; Kurikulum Merdeka.
           </p>
         </div>
 

@@ -38,7 +38,7 @@ export function SidebarNavigation() {
             </span>
           </Link>
           <p className="text-[11px] text-slate-600 font-medium leading-relaxed">
-            Panduan Pembelajaran Berdiferensiasi Guru SD
+            Panduan Pembelajaran Berdiferensiasi Pendidik
           </p>
         </div>
 
@@ -98,7 +98,7 @@ export function SidebarNavigation() {
         <div className="p-4 border-t border-slate-100 text-[11px] text-slate-500 bg-[#f7f9f8]/40">
           <div className="flex items-center justify-between">
             <span className="font-medium text-slate-600">Kurikulum Merdeka</span>
-            <span className="font-bold text-[#1e3a8a] px-2 py-0.5 rounded bg-[#f0f4f8]">SD</span>
+            <span className="font-bold text-[#1e3a8a] px-2 py-0.5 rounded bg-[#f0f4f8]">K12</span>
           </div>
         </div>
       </aside>
@@ -111,7 +111,7 @@ export function SidebarNavigation() {
           </span>
           <span className="text-slate-300">/</span>
           <span className="text-[11px] text-slate-600 font-semibold truncate max-w-[150px]">
-            Guru SD
+            Pendidik
           </span>
         </Link>
         <Link

@@ -38,7 +38,7 @@ const GUIDE_STEPS: {
     step: 'Tahap 2',
     title: 'Materi Pembelajaran Inti',
     description:
-      'Pelajari pengertian, prinsip, tiga jenis diferensiasi, karakteristik siswa, dan langkah praktis penerapan di SD.',
+      'Pelajari pengertian, prinsip, tiga jenis diferensiasi, karakteristik siswa, dan langkah praktis penerapan di kelas.',
     route: 'materi-pembelajaran',
     ctaLabel: 'Baca Materi',
     icon: BookOpen,
@@ -46,7 +46,7 @@ const GUIDE_STEPS: {
   },
   {
     step: 'Tahap 3',
-    title: 'Simulasi Kelas SD',
+    title: 'Simulasi Ruang Kelas',
     description:
       'Uji pengambilan keputusan Anda menghadapi kasus nyata kelas Matematika, IPAS, dan Bahasa Indonesia.',
     route: 'simulasi-kelas',
@@ -68,7 +68,7 @@ const GUIDE_STEPS: {
     step: 'Tahap 5',
     title: 'Evaluasi Akhir & Komunitas',
     description:
-      'Uji pemahaman melalui kuis otomatis dan bagikan pengalaman mengajar bersama rekan guru SD se-Indonesia.',
+      'Uji pemahaman melalui kuis otomatis dan bagikan pengalaman mengajar bersama rekan pendidik se-Indonesia.',
     route: 'evaluasi-akhir',
     ctaLabel: 'Mulai Evaluasi',
     icon: FileText,
@@ -102,7 +102,7 @@ export function GuideModal({ isOpen, onClose, onNavigate }: GuideModalProps) {
               Panduan Penggunaan DIFERENSA
             </p>
             <h2 id="guide-modal-title" className="text-xl font-bold text-slate-900">
-              Alur Belajar Guru SD dalam 5 Tahap
+              Alur Belajar Pendidik dalam 5 Tahap
             </h2>
           </div>
           <button
@@ -117,7 +117,7 @@ export function GuideModal({ isOpen, onClose, onNavigate }: GuideModalProps) {
 
         <div className="p-6 overflow-y-auto space-y-4">
           <p className="text-sm text-slate-600 leading-relaxed">
-            DIFERENSA dirancang agar guru SD dapat memahami konsep pembelajaran berdiferensiasi
+            DIFERENSA dirancang agar pendidik dapat memahami konsep pembelajaran berdiferensiasi
             secara bertahap sekaligus langsung menghasilkan rancangan ajar yang siap diterapkan di
             kelas.
           </p>

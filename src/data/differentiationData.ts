@@ -58,7 +58,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-1',
     pillar: 'konten',
-    gradeLevel: 'Kelas 4 SD',
+    gradeLevel: 'Fase B (Kelas 4)',
     subject: 'IPAS (Bagian Tubuh Tumbuhan)',
     scenario: 'Ibu Rahma mengajar materi bagian tubuh tumbuhan dan fungsinya. Di kelasnya, terdapat siswa yang belum lancar membaca, siswa yang menyukai observasi langsung, dan siswa yang sudah membaca buku sains tingkat lanjut.',
     question: 'Strategi diferensiasi KONTEN manakah yang paling tepat diterapkan oleh Ibu Rahma?',
@@ -86,7 +86,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-2',
     pillar: 'konten',
-    gradeLevel: 'Kelas 3 SD',
+    gradeLevel: 'Fase B (Kelas 3)',
     subject: 'Matematika (Konsep Perkalian)',
     scenario: 'Pak Budi menyadari ada 8 murid yang masih bingung konsep perkalian sebagai penjumlahan berulang, sementara 10 murid lainnya sudah lancar perkalian 1-10.',
     question: 'Tindakan diferensiasi KONTEN yang akurat untuk kelompok tersebut adalah:',
@@ -114,7 +114,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-3',
     pillar: 'proses',
-    gradeLevel: 'Kelas 5 SD',
+    gradeLevel: 'Fase C (Kelas 5)',
     subject: 'Bahasa Indonesia (Menulis Teks Eksplanasi)',
     scenario: 'Ibu Ratna ingin siswa menulis tentang siklus air. Kesiapan menulis siswa bervariasi: ada yang kesulitan menyusun kalimat efektif, ada pula yang sudah mahir merangkai paragraf.',
     question: 'Manakah bentuk diferensiasi PROSES yang tepat untuk kegiatan ini?',
@@ -142,7 +142,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-4',
     pillar: 'proses',
-    gradeLevel: 'Kelas 2 SD',
+    gradeLevel: 'Fase A (Kelas 2)',
     subject: 'Matematika (Pengukuran Panjang)',
     scenario: 'Pak Doni mengajarkan cara mengukur panjang meja kelas. Murid memiliki cara belajar yang berbeda: beberapa murid perlu bergerak aktif menyentuh benda, beberapa senang berdiskusi pasangan.',
     question: 'Bagaimana Pak Doni menerapkan diferensiasi PROSES yang bermakna?',
@@ -170,7 +170,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-5',
     pillar: 'produk',
-    gradeLevel: 'Kelas 4 SD',
+    gradeLevel: 'Fase B (Kelas 4)',
     subject: 'IPAS (Kearifan Lokal Daerahku)',
     scenario: 'Ibu Ningsih ingin mengevaluasi pemahaman murid mengenai kearifan lokal di daerah mereka setelah pembelajaran tema sosial budaya.',
     question: 'Wujud penerapan diferensiasi PRODUK yang autentik dan adil adalah:',
@@ -198,7 +198,7 @@ export const DIAGNOSTIC_QUESTIONS: QuizQuestion[] = [
   {
     id: 'diag-6',
     pillar: 'produk',
-    gradeLevel: 'Kelas 6 SD',
+    gradeLevel: 'Fase C (Kelas 6)',
     subject: 'Matematika (Pengolahan Data & Diagram)',
     scenario: 'Pak Hendra menilai kemampuan analisis diagram data siswa. Siswa telah mengumpulkan data hobi di lingkungan sekolah.',
     question: 'Manakah diferensiasi PRODUK yang paling mencerminkan prinsip keadilan pedagogis?',
@@ -229,7 +229,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-1',
     pillar: 'konten',
-    gradeLevel: 'Kelas 5 SD',
+    gradeLevel: 'Fase C (Kelas 5)',
     subject: 'IPAS (Ekosistem dan Jaring Makanan)',
     scenario: 'Guru ingin mengajarkan konsep rantai makanan di hutan bakau. Kesiapan literasi murid bervariasi.',
     question: 'Tindakan diferensiasi KONTEN yang tepat sasaran adalah:',
@@ -257,7 +257,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-2',
     pillar: 'konten',
-    gradeLevel: 'Kelas 4 SD',
+    gradeLevel: 'Fase B (Kelas 4)',
     subject: 'Matematika (Keliling & Luas Bangun Datar)',
     scenario: 'Siswa kelas 4 memiliki pemahaman konsep keliling persegi yang beragam.',
     question: 'Strategi diferensiasi KONTEN yang tepat adalah:',
@@ -285,7 +285,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-3',
     pillar: 'proses',
-    gradeLevel: 'Kelas 3 SD',
+    gradeLevel: 'Fase B (Kelas 3)',
     subject: 'Bahasa Indonesia (Menceritakan Kembali Dongeng)',
     scenario: 'Siswa diminta menceritakan kembali isi dongeng nusantara yang telah disimak.',
     question: 'Diferensiasi PROSES diterapkan ketika guru:',
@@ -313,7 +313,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-4',
     pillar: 'proses',
-    gradeLevel: 'Kelas 5 SD',
+    gradeLevel: 'Fase C (Kelas 5)',
     subject: 'Matematika (Pecahan Senilai)',
     scenario: 'Siswa mempelajari pecahan senilai 1/2, 2/4, dan 4/8.',
     question: 'Bentuk diferensiasi PROSES yang interaktif adalah:',
@@ -341,7 +341,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-5',
     pillar: 'produk',
-    gradeLevel: 'Kelas 4 SD',
+    gradeLevel: 'Fase B (Kelas 4)',
     subject: 'Seni Rupa & Budaya (Pola Ragam Hias Tradisional)',
     scenario: 'Sebagai asesmen akhir materi motif hias daerah.',
     question: 'Wujud diferensiasi PRODUK yang adil adalah:',
@@ -360,7 +360,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
       },
       {
         id: 'c',
-        text: 'Mengharuskan semua siswa membuat patung batu pahatan tanpa memikirkan tingkat keselamatan anak usia SD.',
+        text: 'Mengharuskan semua siswa membuat patung batu pahatan tanpa memikirkan tingkat keselamatan peserta didik.',
         isMisconception: true,
         explanation: 'Miskonsepsi penyeragaman yang tidak sesuai tahap perkembangan usia peserta didik.'
       }
@@ -369,7 +369,7 @@ export const POST_TEST_QUESTIONS: QuizQuestion[] = [
   {
     id: 'post-6',
     pillar: 'produk',
-    gradeLevel: 'Kelas 6 SD',
+    gradeLevel: 'Fase C (Kelas 6)',
     subject: 'IPAS (Tata Surya dan Karakteristik Planet)',
     scenario: 'Menilai pemahaman siswa tentang orbit dan karakteristik planet tata surya.',
     question: 'Penerapan diferensiasi PRODUK yang berorientasi kompetensi adalah:',
@@ -454,7 +454,7 @@ export const SIMULATION_DATA: SimulationStep[] = [
   {
     stage: 1,
     stageTitle: 'Tahap 1: Memetakan Kesiapan Belajar & Memilih Materi (Konten)',
-    context: 'Anda mengajar Matematika Kelas 4 SD materi "Pecahan Senilai". Setelah asesmen awal 5 menit, Anda menemukan kondisi berikut:',
+    context: 'Anda mengajar Matematika Fase B (Kelas 4) materi "Pecahan Senilai". Setelah asesmen awal 5 menit, Anda menemukan kondisi berikut:',
     studentProfiles: [
       {
         name: 'Kelompok A (Kesiapan Rendah - 6 Siswa)',
@@ -580,7 +580,7 @@ export const SIMULATION_DATA: SimulationStep[] = [
       {
         id: 'c3-opt2',
         label: 'Opsi 2: Mewajibkan Presentasi PowerPoint Canggih',
-        action: 'Mewajibkan semua anak SD membuat slide presentasi animasi dengan laptop dan menyewa proyektor sendiri.',
+        action: 'Mewajibkan semua peserta didik membuat slide presentasi animasi dengan laptop dan menyewa proyektor sendiri.',
         consequence: 'Banyak orang tua murid mengeluh, dan anak yang tidak memiliki laptop mendapat nilai nol padahal memahami konsep pecahan.',
         feedback: 'Miskonsepsi fatal! Memaksakan satu medium teknologi tinggi tanpa akses setara bukan diferensiasi melainkan diskriminasi penilaian.',
         isOptimal: false,
@@ -600,10 +600,10 @@ export const SIMULATION_DATA: SimulationStep[] = [
 ];
 
 export const SAMPLE_LESSON_PLAN = {
-  subject: 'Matematika SD Kelas 4',
+  subject: 'Matematika Fase B (Kelas 4)',
   topic: 'Pecahan Senilai',
   learningObjective: 'Peserta didik mampu mengidentifikasi dan membuktikan minimal 2 pasang pecahan senilai melalui representasi konkret, piktorial, atau simbolik secara tepat.',
-  targetAudience: 'Fase B (Kelas 4 SD) - 28 Siswa dengan 3 tingkat kesiapan belajar',
+  targetAudience: 'Fase B (Fase B (Kelas 4)) - 28 Siswa dengan 3 tingkat kesiapan belajar',
   contentDifferentiation: [
     'Kelompok Kesiapan Konkret: Menggunakan alat manipulatif potongan pizza kertas warna-warni dan balok pecahan kayu.',
     'Kelompok Kesiapan Visual: Menggunakan kartu gambar pecahan berarsir persegi dan garis bilangan bernomor.',

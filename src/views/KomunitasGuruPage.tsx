@@ -66,14 +66,14 @@ export function KomunitasGuruPage({
     <div className="space-y-6">
       <header className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7">
         <p className="text-xs font-semibold text-violet-700 mb-1">
-          Ruang Berbagi Praktik Baik Guru SD
+          Ruang Berbagi Praktik Baik Pendidik
         </p>
         <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
           Komunitas Guru DIFERENSA
         </h1>
         <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
           Berdiskusi, berbagi strategi manajemen kelas, serta saling menginspirasi antar pendidik
-          sekolah dasar di seluruh Indonesia.
+          pendidikan dasar dan menengah di seluruh Indonesia.
         </p>
 
         <div className="mt-5 flex flex-wrap gap-2">
@@ -135,7 +135,7 @@ export function KomunitasGuruPage({
               <input
                 id="post-title"
                 type="text"
-                placeholder="Contoh: Kartu baca warna di kelas 1 SD"
+                placeholder="Contoh: Kartu baca warna di kelas 1"
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-2 focus:outline-blue-900"

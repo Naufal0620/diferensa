@@ -15,7 +15,7 @@ const STARTER_PROMPTS = [
   'Bagaimana mendiferensiasi materi IPAS Siklus Air jika ada 5 siswa di kelas yang belum lancar membaca?',
   'Siswa yang cepat selesai selalu mulai membuat kegaduhan. Diferensiasi proses apa yang mendidik dan bermakna untuk mereka?',
   'Apakah rubrik penilaian boleh dibedakan jika bentuk produk akhir siswa berbeda-beda?',
-  'Bagaimana menyusun pengelompokan yang fleksibel (*flexible grouping*) di kelas SD tanpa membuat siswa merasa dicap "kurang pandai"?'
+  'Bagaimana menyusun pengelompokan yang fleksibel (*flexible grouping*) di ruang kelas tanpa membuat siswa merasa dicap "kurang pandai"?'
 ];
 
 interface KonsultasiAiPageProps {
@@ -28,7 +28,7 @@ export function KonsultasiAiPage({ onNavigate }: KonsultasiAiPageProps) {
       id: 'welcome',
       role: 'assistant',
       content:
-        'Selamat datang di Ruang Konsultasi DIFERENSA. Silakan sampaikan topik materi pembelajaran atau kendala kesiapan murid di kelas SD Anda.\n\nMari kita bedah dan petakan strategi diferensiasi (Konten, Proses, atau Produk) yang tepat sasaran, realistis, dan ramah anak sesuai Kurikulum Merdeka.',
+        'Selamat datang di Ruang Konsultasi DIFERENSA. Silakan sampaikan topik materi pembelajaran atau kendala kesiapan murid di ruang kelas Anda.\n\nMari kita bedah dan petakan strategi diferensiasi (Konten, Proses, atau Produk) yang tepat sasaran, realistis, dan ramah anak sesuai Kurikulum Merdeka.',
       timestamp: 'Baru saja',
     },
   ]);
@@ -155,7 +155,7 @@ export function KonsultasiAiPage({ onNavigate }: KonsultasiAiPageProps) {
           <div>
             <div className="flex items-center gap-2">
               <h1 className="font-display font-bold text-slate-900 text-sm sm:text-base leading-tight">
-                Pendamping AI Diferensiasi SD
+                Pendamping AI Diferensiasi Pembelajaran
               </h1>
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-blue-900 border border-sky-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-pulse" />
@@ -260,7 +260,7 @@ export function KonsultasiAiPage({ onNavigate }: KonsultasiAiPageProps) {
           <div className="max-w-4xl mx-auto">
             <div className="flex items-center gap-1.5 text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2">
               <Sparkles className="w-3.5 h-3.5 text-amber-500" />
-              <span>Pilihan Kasus Cepat dari Guru SD:</span>
+              <span>Pilihan Kasus Cepat dari Pendidik:</span>
             </div>
             <div className="flex gap-2 overflow-x-auto pb-1 scrollbar-none">
               {STARTER_PROMPTS.map((prompt, idx) => (
@@ -295,7 +295,7 @@ export function KonsultasiAiPage({ onNavigate }: KonsultasiAiPageProps) {
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Tanyakan kendala diferensiasi di kelas SD Anda (Tekan Enter untuk kirim, Shift+Enter untuk baris baru)..."
+                placeholder="Tanyakan kendala diferensiasi di ruang kelas Anda (Tekan Enter untuk kirim, Shift+Enter untuk baris baru)..."
                 disabled={isLoading}
                 className="w-full px-3.5 py-2.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none resize-none bg-transparent"
                 aria-label="Ketik pertanyaan untuk Pendamping AI"
@@ -316,7 +316,7 @@ export function KonsultasiAiPage({ onNavigate }: KonsultasiAiPageProps) {
             </button>
           </form>
           <p className="text-[10px] text-slate-400 text-center mt-2">
-            Pendamping AI menyajikan rekomendasi pedagogis untuk guru SD. Harap sesuaikan dengan karakteristik nyata siswa di kelas Anda.
+            Pendamping AI menyajikan rekomendasi pedagogis untuk pendidik. Harap sesuaikan dengan karakteristik nyata siswa di kelas Anda.
           </p>
         </div>
       </footer>

@@ -194,7 +194,7 @@ export default function SimulationPage() {
               Skor Optimalitas: {progress.simulationScore?.optimalChoices} dari {progress.simulationScore?.totalStages} Tahapan
             </h2>
             <p className="text-xs text-slate-600">
-              Evaluasi keputusan Anda dalam mengelola 3 tingkatan kesiapan belajar siswa SD.
+              Evaluasi keputusan Anda dalam mengelola 3 tingkatan kesiapan belajar peserta didik.
             </p>
           </div>
 

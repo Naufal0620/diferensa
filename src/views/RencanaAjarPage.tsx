@@ -17,12 +17,12 @@ interface RencanaAjarPageProps {
 }
 
 const KELAS_OPTIONS = [
-  'Kelas 1 SD',
-  'Kelas 2 SD',
-  'Kelas 3 SD',
-  'Kelas 4 SD',
-  'Kelas 5 SD',
-  'Kelas 6 SD',
+  'Fase A (Kelas 1)',
+  'Fase A (Kelas 2)',
+  'Fase B (Kelas 3)',
+  'Fase B (Kelas 4)',
+  'Fase C (Kelas 5)',
+  'Fase C (Kelas 6)',
 ];
 
 const MAPEL_OPTIONS = [
@@ -35,7 +35,7 @@ const MAPEL_OPTIONS = [
 ];
 
 const INITIAL_FORM: LessonPlanInput = {
-  kelas: 'Kelas 4 SD',
+  kelas: 'Fase B (Kelas 4)',
   mataPelajaran: 'Matematika',
   materi: '',
   tujuanPembelajaran: '',
@@ -78,7 +78,7 @@ export function RencanaAjarPage({
 
   const handleFillSample = () => {
     setForm({
-      kelas: 'Kelas 4 SD',
+      kelas: 'Fase B (Kelas 4)',
       mataPelajaran: 'Matematika',
       materi: 'Pecahan Senilai dan Perbandingan Pecahan',
       tujuanPembelajaran:
@@ -161,7 +161,7 @@ export function RencanaAjarPage({
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            <span>Isi Contoh Cepat SD</span>
+            <span>Isi Contoh Cepat</span>
           </button>
         </div>
       </header>
@@ -517,7 +517,7 @@ export function RencanaAjarPage({
                 Siap Menyusun Rencana Ajar Berdiferensiasi
               </h2>
               <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
-                Lengkapi formulir di sebelah kiri atau klik <strong>Isi Contoh Cepat SD</strong>{' '}
+                Lengkapi formulir di sebelah kiri atau klik <strong>Isi Contoh Cepat</strong>{' '}
                 untuk langsung melihat dan menyunting hasil rancangan modul ajar Anda.
               </p>
             </div>

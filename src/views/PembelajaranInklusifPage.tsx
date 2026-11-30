@@ -110,7 +110,7 @@ export function PembelajaranInklusifPage({
               <span>Ruang Belajar Setara & Ramah Anak</span>
             </div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold text-slate-900">
-              Pembelajaran Inklusif di Sekolah Dasar
+              Pembelajaran Inklusif di Pendidikan Dasar & Menengah
             </h1>
             <p className="text-sm sm:text-base text-slate-700 leading-relaxed">
               Pembelajaran inklusif membantu guru merancang kelas yang menerima dan memfasilitasi
@@ -118,6 +118,14 @@ export function PembelajaranInklusifPage({
               tumbuh belajar bersama secara positif, setara, dan tidak diskriminatif.
             </p>
             <div className="pt-2 flex flex-wrap gap-3">
+              <button
+                type="button"
+                onClick={() => onNavigate('pustaka-flipbook')}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-sky-50 border border-sky-200 hover:bg-sky-100 text-blue-900 text-xs sm:text-sm font-bold cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-blue-900" />
+                <span>Buka E-Modul Flipbook</span>
+              </button>
               <button
                 type="button"
                 onClick={() => onNavigate('evaluasi-akhir')}
@@ -133,9 +141,9 @@ export function PembelajaranInklusifPage({
             <div className="w-full h-full rounded-2xl overflow-hidden border border-sky-100 bg-sky-50/40">
               <SafeImage
                 src="/src/assets/images/inclusive_classroom_1795505158150.jpg"
-                alt="Suasana kelas SD inklusif yang positif dan setara: guru mendampingi siswa berkursi roda, siswa dengan alat bantu dengar, siswa membaca buku berhuruf besar, dan teman sebaya belajar bersama"
+                alt="Suasana ruang kelas inklusif yang positif dan setara: guru mendampingi siswa berkursi roda, siswa dengan alat bantu dengar, siswa membaca buku berhuruf besar, dan teman sebaya belajar bersama"
                 className="w-full h-full min-h-[240px] object-cover"
-                fallbackTitle="Ilustrasi Kelas Inklusif Sekolah Dasar"
+                fallbackTitle="Ilustrasi Kelas Inklusif Pendidikan Dasar & Menengah"
               />
             </div>
           </div>
@@ -149,7 +157,7 @@ export function PembelajaranInklusifPage({
             Enam Pilar Pemahaman Pembelajaran Inklusif
           </h2>
           <p className="text-sm text-slate-600 mt-1">
-            Panduan konseptual dan praktis untuk membangun ekosistem kelas SD yang ramah semua murid.
+            Panduan konseptual dan praktis untuk membangun ekosistem ruang kelas yang ramah semua murid.
           </p>
         </div>
 
@@ -186,7 +194,7 @@ export function PembelajaranInklusifPage({
           </h2>
           <p className="text-sm text-slate-600 mt-1">
             Pilih kondisi kebutuhan belajar murid di bawah untuk melihat penyesuaian materi,
-            aktivitas, media, dan evaluasi di kelas SD.
+            aktivitas, media, dan evaluasi di ruang kelas.
           </p>
         </div>
 
@@ -224,7 +232,7 @@ export function PembelajaranInklusifPage({
             <h3 className="font-display text-lg font-bold text-slate-900">{activeGuide.title}</h3>
             <p className="text-sm text-slate-600 mt-0.5">{activeGuide.shortDesc}</p>
             <p className="text-xs font-semibold text-violet-800 mt-2">
-              Situasi Kelas SD: {activeGuide.classroomExample}
+              Situasi Ruang Kelas: {activeGuide.classroomExample}
             </p>
           </div>
 

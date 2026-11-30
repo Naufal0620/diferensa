@@ -206,7 +206,7 @@ export function useProgress() {
       },
       completedSteps: [1, 2, 3, 4, 5],
       customLessonPlan: {
-        subject: 'Matematika SD Kelas 4',
+        subject: 'Matematika Fase B (Kelas 4)',
         topic: 'Pecahan Senilai',
         learningObjective: 'Siswa mampu membuktikan 2 pasang pecahan senilai melalui alat peraga atau gambar.',
         targetAudience: '28 Siswa Fase B',

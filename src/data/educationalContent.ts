@@ -11,7 +11,7 @@ export const DIAGNOSTIC_QUESTIONS: DiagnosticQuestion[] = [
   {
     id: 'diag-1',
     dimension: 'profil',
-    contextLabel: 'Profil Belajar · Kelas 1–3 SD',
+    contextLabel: 'Profil Belajar · Kelas Awal (Fase A/B)',
     prompt:
       'Saat Anda memperkenalkan konsep penjumlahan atau siklus hidup hewan di kelas, mayoritas siswa lebih cepat menangkap jika...',
     options: [
@@ -196,7 +196,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     slug: 'pengertian',
     orderLabel: '01. Pengertian Dasar',
     title: 'Apa Itu Pembelajaran Berdiferensiasi?',
-    subtitle: 'Memahami esensi penyesuaian belajar yang berpihak pada setiap siswa SD.',
+    subtitle: 'Memahami esensi penyesuaian belajar yang berpihak pada setiap peserta didik.',
     durationMinutes: 6,
     coreIdea:
       'Pembelajaran berdiferensiasi adalah usaha guru menyesuaikan proses pembelajaran di kelas untuk memenuhi kebutuhan belajar individu setiap murid. Diferensiasi bukan berarti membuat 30 RPP berbeda untuk 30 siswa, melainkan merancang jalur belajar fleksibel menuju tujuan kompetensi yang sama.',
@@ -218,7 +218,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       },
     ],
     sdExample: {
-      kelas: 'Kelas 2 SD · Bahasa Indonesia',
+      kelas: 'Fase A (Kelas 2) · Bahasa Indonesia',
       topik: 'Mengenal Kalimat Ajakan dan Perintah',
       praktik:
         'Guru menyiapkan kartu bergambar situasi kelas bagi siswa yang masih mengeja lancar, sementara siswa yang sudah lancar membaca menelaah teks dialog pendek dua paragraf.',
@@ -239,16 +239,16 @@ export const LEARNING_MODULES: LearningModule[] = [
     id: 'mod-prinsip',
     slug: 'prinsip',
     orderLabel: '02. Prinsip Utama',
-    title: 'Lima Prinsip Kunci di Ruang Kelas SD',
-    subtitle: 'Fondasi pedagogis Carol Ann Tomlinson yang ramah diterapkan di sekolah dasar.',
+    title: 'Lima Prinsip Kunci di Ruang Ruang Kelas',
+    subtitle: 'Fondasi pedagogis Carol Ann Tomlinson yang ramah diterapkan di pendidikan dasar dan menengah.',
     durationMinutes: 8,
     coreIdea:
-      'Pembelajaran berdiferensiasi berdiri di atas lingkungan kelas yang aman secara emosional, kurikulum berkualitas yang bermakna, asesmen berkelanjutan, serta pengajaran responsif yang menghargai keberagaman kecepatan tumbuh anak SD.',
+      'Pembelajaran berdiferensiasi berdiri di atas lingkungan kelas yang aman secara emosional, kurikulum berkualitas yang bermakna, asesmen berkelanjutan, serta pengajaran responsif yang menghargai keberagaman kecepatan tumbuh peserta didik.',
     keyPoints: [
       {
         heading: 'Lingkungan Belajar yang Mengundang (Inviting)',
         detail:
-          'Anak SD berani bertanya dan mencoba ketika kesalahan dipandang sebagai bagian wajar dari proses belajar, bukan hal yang memalukan.',
+          'Peserta didik berani bertanya dan mencoba ketika kesalahan dipandang sebagai bagian wajar dari proses belajar, bukan hal yang memalukan.',
       },
       {
         heading: 'Kurikulum Bermakna & Menantang Tepat Sasaran',
@@ -262,7 +262,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       },
     ],
     sdExample: {
-      kelas: 'Kelas 4 SD · Matematika',
+      kelas: 'Fase B (Kelas 4) · Matematika',
       topik: 'Keliling dan Luas Persegi Panjang',
       praktik:
         'Setiap meja diberi kotak persegi satuan. Siswa yang masih bingung menghitung rumus mulai dari menempel ubin kertas, sedangkan kelompok siap langsung merancang denah taman kelas.',
@@ -306,7 +306,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       },
     ],
     sdExample: {
-      kelas: 'Kelas 5 SD · IPAS',
+      kelas: 'Fase C (Kelas 5) · IPAS',
       topik: 'Rantai Makanan di Ekosistem Sawah',
       praktik:
         'Siswa bebas memilih produk akhir: menggambar bagan rantai makanan lengkap dengan keterangannya, menyusun kartu diorama pop-up, atau menjelaskan alur energi secara lisan.',
@@ -328,7 +328,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     slug: 'karakteristik',
     orderLabel: '04. Karakteristik Kebutuhan',
     title: 'Memetakan Kesiapan, Minat, dan Profil Belajar',
-    subtitle: 'Cara praktis mengenali keberagaman 25–32 siswa SD tanpa beban administrasi berlebih.',
+    subtitle: 'Cara praktis mengenali keberagaman 25–32 peserta didik tanpa beban administrasi berlebih.',
     durationMinutes: 7,
     coreIdea:
       'Tomlinson membagi kebutuhan belajar siswa menjadi tiga dimensi utama: Kesiapan Belajar (Readiness), Minat (Interest), dan Profil Belajar (Learning Profile). Memetakan ketiganya cukup dilakukan lewat pengamatan singkat dan kuesioner ramah anak.',
@@ -341,7 +341,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       {
         heading: 'Minat Siswa (Interest)',
         detail:
-          'Menghubungkan materi pelajaran dengan hal yang disukai anak SD seperti olahraga, hewan peliharaan, kuliner daerah, atau cerita petualangan.',
+          'Menghubungkan materi pelajaran dengan hal yang disukai peserta didik seperti olahraga, hewan peliharaan, kuliner daerah, atau cerita petualangan.',
       },
       {
         heading: 'Profil Belajar (Learning Profile)',
@@ -350,7 +350,7 @@ export const LEARNING_MODULES: LearningModule[] = [
       },
     ],
     sdExample: {
-      kelas: 'Kelas 3 SD · Matematika',
+      kelas: 'Fase B (Kelas 3) · Matematika',
       topik: 'Soal Cerita Satuan Berat (Gram & Kilogram)',
       praktik:
         'Untuk mengakomodasi minat, guru menyediakan tiga tema soal cerita dengan tingkat kesulitan setara: tema kantin sekolah, tema kebun binatang, dan tema membuat kue.',
@@ -371,7 +371,7 @@ export const LEARNING_MODULES: LearningModule[] = [
     id: 'mod-penerapan',
     slug: 'penerapan',
     orderLabel: '05. Penerapan Praktis',
-    title: 'Langkah Sistematis Menerapkan di Kelas SD',
+    title: 'Langkah Sistematis Menerapkan di Ruang Kelas',
     subtitle: 'Alur 4 tahap mulai dari asesmen awal hingga refleksi akhir pelajaran.',
     durationMinutes: 9,
     coreIdea:
@@ -394,13 +394,13 @@ export const LEARNING_MODULES: LearningModule[] = [
       },
     ],
     sdExample: {
-      kelas: 'Kelas 6 SD · Bahasa Indonesia',
+      kelas: 'Fase C (Kelas 6) · Bahasa Indonesia',
       topik: 'Menulis Teks Eksplanasi Ilmiah',
       praktik:
         'Kelompok A memakai kerangka paragraf rumpang bergambar; Kelompok B memakai daftar kata penghubung kausalitas; Kelompok C meneliti fenomena gerhana dan menulis mandiri.',
     },
     quickCheck: {
-      question: 'Apa kunci menjaga ketertiban kelas SD saat guru fokus mendampingi kelompok kecil yang butuh bimbingan?',
+      question: 'Apa kunci menjaga ketertiban ruang kelas saat guru fokus mendampingi kelompok kecil yang butuh bimbingan?',
       options: [
         'Membuat kesepakatan rutinitas mandiri dan panduan langkah kerja yang jelas di meja kelompok lain.',
         'Meminta kelompok lain diam total tanpa aktivitas sambil menunggu guru selesai.',
@@ -416,7 +416,7 @@ export const LEARNING_MODULES: LearningModule[] = [
 export const CLASSROOM_SCENARIOS: ClassroomScenario[] = [
   {
     id: 'sim-pecahan-4',
-    kelas: 'Kelas 4 SD',
+    kelas: 'Fase B (Kelas 4)',
     mataPelajaran: 'Matematika',
     topik: 'Membandingkan Pecahan Senilai',
     classroomContext:
@@ -481,7 +481,7 @@ export const CLASSROOM_SCENARIOS: ClassroomScenario[] = [
   },
   {
     id: 'sim-siklus-air-5',
-    kelas: 'Kelas 5 SD',
+    kelas: 'Fase C (Kelas 5)',
     mataPelajaran: 'IPAS',
     topik: 'Siklus Air dan Dampaknya pada Lingkungan',
     classroomContext:
@@ -546,7 +546,7 @@ export const CLASSROOM_SCENARIOS: ClassroomScenario[] = [
   },
   {
     id: 'sim-membaca-2',
-    kelas: 'Kelas 2 SD',
+    kelas: 'Fase A (Kelas 2)',
     mataPelajaran: 'Bahasa Indonesia',
     topik: 'Memahami Isi Bacaan Cerita Fabel Pendek',
     classroomContext:
@@ -589,7 +589,7 @@ export const CLASSROOM_SCENARIOS: ClassroomScenario[] = [
           mahir: 'Merasa tempo membaca kelas terlalu lambat.',
         },
         pedagogicalFeedback:
-          'Membaca bergiliran di depan kelas kurang ramah secara emosional bagi pembaca pemula SD dan tidak efektif melatih pemahaman bacaan.',
+          'Membaca bergiliran di depan kelas kurang ramah secara emosional bagi pembaca pemula dan tidak efektif melatih pemahaman bacaan.',
       },
       {
         id: 'opt-sim3-audio',
@@ -616,7 +616,7 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 'eval-1',
     category: 'Konsep Dasar',
     question:
-      'Apa tujuan utama penerapan pembelajaran berdiferensiasi di sekolah dasar?',
+      'Apa tujuan utama penerapan pembelajaran berdiferensiasi di pendidikan dasar dan menengah?',
     options: [
       'Mengelompokkan siswa pintar dan kurang pintar di kelas terpisah permanen',
       'Memenuhi kebutuhan belajar setiap siswa agar dapat bertumbuh optimal mencapai tujuan pembelajaran',
@@ -646,7 +646,7 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 'eval-3',
     category: 'Jenis Diferensiasi',
     question:
-      'Bu Sari menyediakan bacaan bertingkat, kartu gambar, serta rekaman audio cerita untuk topik yang sama di kelas 3 SD. Strategi ini termasuk...',
+      'Bu Sari menyediakan bacaan bertingkat, kartu gambar, serta rekaman audio cerita untuk topik yang sama di kelas 3. Strategi ini termasuk...',
     options: [
       'Diferensiasi Konten',
       'Diferensiasi Proses',
@@ -661,7 +661,7 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
     id: 'eval-4',
     category: 'Diferensiasi Proses',
     question:
-      'Manakah aktivitas berikut yang merupakan contoh nyata Diferensiasi Proses di kelas SD?',
+      'Manakah aktivitas berikut yang merupakan contoh nyata Diferensiasi Proses di ruang kelas?',
     options: [
       'Mengubah judul mata pelajaran di rapor',
       'Menyediakan stasiun belajar dan pendampingan terfokus (scaffolding) sesuai tingkat kesiapan kelompok',
@@ -719,9 +719,9 @@ export const EVALUATION_QUESTIONS: EvaluationQuestion[] = [
   },
   {
     id: 'eval-8',
-    category: 'Praktik SD',
+    category: 'Praktik Nyata',
     question:
-      'Di kelas 1 SD, ada 5 siswa belum lancar mengenal huruf dan 6 siswa sudah lancar membaca kalimat. Langkah paling bijak guru adalah...',
+      'Di kelas 1, ada 5 siswa belum lancar mengenal huruf dan 6 siswa sudah lancar membaca kalimat. Langkah paling bijak guru adalah...',
     options: [
       'Mengajar dengan kecepatan sedang dan mengabaikan kedua kelompok ekstrem tersebut',
       'Memberi kartu suku kata bergambar dengan bimbingan singkat pada 5 siswa dan buku cerita mini pada 6 siswa mahir',
@@ -763,7 +763,7 @@ export const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
     role: 'Guru Kelas 5',
     school: 'SDN 12 Sukajadi, Bandung',
     category: 'Manajemen Kelas',
-    title: 'Mengatur Waktu Stasiun Belajar di Kelas Berisi 32 Siswa SD',
+    title: 'Mengatur Waktu Stasiun Belajar di Kelas Berisi 32 Peserta didik',
     content:
       'Awalnya saya kewalahan saat siswa berpindah antar 3 pos belajar. Kuncinya ternyata memakai pengatur waktu visual di proyektor (12 menit per pos) dan kartu aturan "Tanya 2 Teman Sebelum Angkat Tangan". Suasana kelas jauh lebih tertib dan saya leluasa membimbing kelompok yang perlu perhatian.',
     createdAt: 'Kemarin',
@@ -772,13 +772,13 @@ export const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
   },
   {
     id: 'post-3',
-    author: 'Ibu Dewi Lestari, S.Pd.SD',
+    author: 'Ibu Dewi Lestari, S.Pd.',
     role: 'Guru Kelas 2',
-    school: 'SD Muhammadiyah Sleman',
+    school: 'SMP / SMA Sleman',
     category: 'Asesmen Diagnostik',
     title: 'Cek Kesiapan Pagi Pakai Kartu Warna Merah-Kuning-Hijau',
     content:
-      'Untuk anak kelas rendah (kelas 1–2 SD), kuesioner tertulis terlalu lama. Saya tempel 3 gelas warna di sudut meja saat masuk kelas. Anak menaruh stik nama sesuai rasa percaya dirinya pada materi hari itu. Praktis sekali dan anak merasa senang!',
+      'Untuk anak kelas rendah (kelas awal), kuesioner tertulis terlalu lama. Saya tempel 3 gelas warna di sudut meja saat masuk kelas. Anak menaruh stik nama sesuai rasa percaya dirinya pada materi hari itu. Praktis sekali dan anak merasa senang!',
     createdAt: '3 hari lalu',
     likes: 31,
     replies: [
@@ -788,7 +788,7 @@ export const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
         school: 'SDN 07 Harapan Baru',
         createdAt: '2 hari lalu',
         content:
-          'Ide gelas warna dan stik nama sangat ramah anak SD kelas rendah. Izin saya adaptasi untuk hari Senin nanti, Bu!',
+          'Ide gelas warna dan stik nama sangat ramah peserta didik kelas rendah. Izin saya adaptasi untuk hari Senin nanti, Bu!',
       },
     ],
   },
@@ -797,9 +797,9 @@ export const INITIAL_COMMUNITY_POSTS: CommunityPost[] = [
 export const DEFAULT_TEACHER_PROFILE: TeacherProfile = {
   name: 'Ibu Siti Rahmawati, S.Pd.',
   nipOrId: '199104152019032008',
-  school: 'SD Negeri 07 Harapan Baru',
-  gradeTaught: 'Guru Kelas 4 SD',
-  bio: 'Pendidik sekolah dasar yang berfokus menciptakan ruang belajar ramah anak, inklusif, dan bermakna melalui pendekatan pembelajaran berdiferensiasi.',
+  school: 'Sekolah / Satuan Pendidikan 07 Harapan Baru',
+  gradeTaught: 'Guru Fase B (Kelas 4)',
+  bio: 'Pendidik pendidikan dasar dan menengah yang berfokus menciptakan ruang belajar ramah anak, inklusif, dan bermakna melalui pendekatan pembelajaran berdiferensiasi.',
 };
 
 export * from './extendedContent';

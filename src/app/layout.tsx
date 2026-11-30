@@ -17,9 +17,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: 'DIFERENSA - Laboratorium Belajar Berdiferensiasi Guru SD',
+  title: 'DIFERENSA - Laboratorium Belajar Berdiferensiasi Pendidik',
   description:
-    'Platform belajar interaktif khusus guru Sekolah Dasar untuk mengenali keragaman kebutuhan murid, berlatih simulasi kasus kelas nyata, dan menyusun rencana ajar berdiferensiasi yang ramah anak.',
+    'Platform belajar interaktif khusus guru Pendidikan Dasar & Menengah untuk mengenali keragaman kebutuhan murid, berlatih simulasi kasus kelas nyata, dan menyusun rencana ajar berdiferensiasi yang ramah anak.',
 };
 
 export default function RootLayout({

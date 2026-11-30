@@ -23,7 +23,7 @@ export default function LearnPage() {
           Komparasi Kasus: Miskonsepsi vs Praktik Diferensiasi Riil
         </h1>
         <p className="text-sm sm:text-base text-slate-700 max-w-2xl leading-relaxed">
-          Pelajari perbandingan sisi-ke-sisi antara kebiasaan yang kerap keliru diterapkan di kelas SD dengan solusi pedagogis yang tepat sesuai panduan Kurikulum Merdeka.
+          Pelajari perbandingan sisi-ke-sisi antara kebiasaan yang kerap keliru diterapkan di ruang kelas dengan solusi pedagogis yang tepat sesuai panduan Kurikulum Merdeka.
         </p>
       </div>
 

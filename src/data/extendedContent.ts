@@ -17,36 +17,36 @@ export const KONTEN_FORMAT_OPTIONS: FormatOptionDetail[] = [
     id: 'teks',
     label: 'Materi berupa teks atau bacaan',
     summary:
-      'Teks bacaan disusun bertingkat (kalimat pendek berilustrasi hingga bacaan pengayaan) dengan kosakata yang akrab bagi siswa SD.',
-    sdExample: 'Kelas 2 SD Bahasa Indonesia: Fabel dalam 3 versi panjang paragraf.',
+      'Teks bacaan disusun bertingkat (kalimat pendek berilustrasi hingga bacaan pengayaan) dengan kosakata yang akrab bagi peserta didik.',
+    sdExample: 'Fase A (Kelas 2) Bahasa Indonesia: Fabel dalam 3 versi panjang paragraf.',
   },
   {
     id: 'gambar',
     label: 'Materi berupa gambar dan infografis',
     summary:
       'Diagram alur berwarna, kartu gambar berseri, dan peta visual membantu siswa menangkap inti konsep dalam sekali pandang.',
-    sdExample: 'Kelas 4 SD IPAS: Poster tahapan metamorfosis kupu-kupu berlabel jelas.',
+    sdExample: 'Fase B (Kelas 4) IPAS: Poster tahapan metamorfosis kupu-kupu berlabel jelas.',
   },
   {
     id: 'video',
     label: 'Materi berupa video pembelajaran',
     summary:
       'Video animasi atau demonstrasi berdurasi 2–4 menit dilengkapi teks penjelas agar siswa dapat memutar ulang bagian penting.',
-    sdExample: 'Kelas 5 SD Matematika: Video singkat pembuktian volume kubus satuan.',
+    sdExample: 'Fase C (Kelas 5) Matematika: Video singkat pembuktian volume kubus satuan.',
   },
   {
     id: 'audio',
     label: 'Materi berupa audio atau penjelasan suara',
     summary:
       'Rekaman suara guru yang ramah anak, lagu pengingat konsep, atau cerita lisan bagi siswa dengan kekuatan auditori dan pembaca pemula.',
-    sdExample: 'Kelas 1 SD: Rekaman cerita suku kata yang dapat diputar di pojok dengar.',
+    sdExample: 'Fase A (Kelas 1): Rekaman cerita suku kata yang dapat diputar di pojok dengar.',
   },
   {
     id: 'kompleksitas',
     label: 'Materi dengan tingkat kompleksitas yang dapat disesuaikan',
     summary:
       'Materi inti yang sama dikemas dalam tingkat tantangan bertahap: konsep dasar konkret, latihan terstruktur, hingga pengayaan analitis.',
-    sdExample: 'Kelas 3 SD Matematika: Soal penjumlahan dengan balok satuan hingga soal cerita.',
+    sdExample: 'Fase B (Kelas 3) Matematika: Soal penjumlahan dengan balok satuan hingga soal cerita.',
   },
 ];
 
@@ -83,7 +83,7 @@ export const PROSES_ACTIVITY_OPTIONS: FormatOptionDetail[] = [
     id: 'permainan',
     label: 'Permainan edukatif',
     summary:
-      'Kartu pencocokan konsep, ular tangga berhitung, atau kuis papan kelompok yang membuat anak SD antusias tanpa merasa tertekan.',
+      'Kartu pencocokan konsep, ular tangga berhitung, atau kuis papan kelompok yang membuat peserta didik antusias tanpa merasa tertekan.',
     sdExample: 'Permainan kartu domino pecahan senilai atau tebak kata baku.',
   },
   {
@@ -101,7 +101,7 @@ export const PRODUK_OUTPUT_OPTIONS: FormatOptionDetail[] = [
     label: 'Poster atau gambar',
     summary:
       'Karya visual berisi ringkasan gagasan pokok, ilustrasi berlabel, dan alur konsep menggunakan kertas gambar atau kanvas mini.',
-    sdExample: 'Poster kampanye hemat air bersih di lingkungan sekolah SD.',
+    sdExample: 'Poster kampanye hemat air bersih di lingkungan sekolah.',
   },
   {
     id: 'presentasi',
@@ -115,7 +115,7 @@ export const PRODUK_OUTPUT_OPTIONS: FormatOptionDetail[] = [
     label: 'Peta konsep',
     summary:
       'Diagram cabang berwarna yang menghubungkan ide utama, sub-topik, dan contoh nyata secara logis.',
-    sdExample: 'Peta konsep bagian tumbuhan beserta fungsinya untuk kelas 4 SD.',
+    sdExample: 'Peta konsep bagian tumbuhan beserta fungsinya untuk kelas 4.',
   },
   {
     id: 'maket',
@@ -170,7 +170,7 @@ export const INCLUSIVE_PILLARS: {
     id: 'keberagaman',
     title: '3. Mengenali Keberagaman Kebutuhan Belajar',
     summary:
-      'Kebutuhan belajar anak SD sangat luas: perbedaan penglihatan, pendengaran, mobilitas fisik, kesulitan memproses teks bacaan, hingga kebutuhan pengaturan fokus dan emosi selama aktivitas kelas.',
+      'Kebutuhan belajar peserta didik sangat luas: perbedaan penglihatan, pendengaran, mobilitas fisik, kesulitan memproses teks bacaan, hingga kebutuhan pengaturan fokus dan emosi selama aktivitas kelas.',
     highlights: [
       'Amati cara siswa merespons instruksi visual, suara, maupun gerak.',
       'Fokus pada kekuatan yang dimiliki anak, bukan kekurangannya.',
@@ -198,7 +198,7 @@ export const INCLUSIVE_PILLARS: {
   },
   {
     id: 'contoh-sd',
-    title: '6. Contoh Penerapan Nyata di Sekolah Dasar',
+    title: '6. Contoh Penerapan Nyata di Pendidikan Dasar & Menengah',
     summary:
       'Dalam pelajaran IPAS Kelas 4 tentang Panca Indera, guru memutar video bersubtitle, menyediakan kartu timbul/gambar kontras tinggi, mengatur lorong kursi roda yang lega, dan memberi pilihan jawaban lisan atau kartu tempel.',
     highlights: [
@@ -214,7 +214,7 @@ export const INCLUSIVE_NEED_GUIDES: InclusiveNeedGuide[] = [
     title: 'Siswa dengan Hambatan Penglihatan',
     shortDesc: 'Membutuhkan akses non-visual, ukuran huruf besar, kontras tinggi, atau media taktil.',
     classroomExample:
-      'Siswa low vision atau tunanetra di kelas 3 SD tetap mengikuti pelajaran bangun datar bersama kelompoknya.',
+      'Siswa low vision atau tunanetra di kelas 3 tetap mengikuti pelajaran bangun datar bersama kelompoknya.',
     materialAdjustment:
       'Sediakan lembar kerja berhuruf besar (minimal 18pt) dengan kontras tinggi atau deskripsi audio yang jelas.',
     activityAdjustment:
@@ -229,7 +229,7 @@ export const INCLUSIVE_NEED_GUIDES: InclusiveNeedGuide[] = [
     title: 'Siswa dengan Hambatan Pendengaran',
     shortDesc: 'Membutuhkan dukungan visual kuat, teks tertulis jelas, dan posisi tatap muka guru.',
     classroomExample:
-      'Siswa pengguna alat bantu dengar di kelas 4 SD aktif mengikuti diskusi kelompok IPA.',
+      'Siswa pengguna alat bantu dengar di kelas 4 aktif mengikuti diskusi kelompok IPA.',
     materialAdjustment:
       'Lengkapi setiap penjelasan lisan dengan ringkasan poin tertulis dan gambar berlabel jelas.',
     activityAdjustment:
@@ -244,7 +244,7 @@ export const INCLUSIVE_NEED_GUIDES: InclusiveNeedGuide[] = [
     title: 'Siswa dengan Hambatan Mobilitas',
     shortDesc: 'Membutuhkan ruang gerak aman, akses meja terjangkau, dan adaptasi tugas motorik.',
     classroomExample:
-      'Siswa pengguna kursi roda di kelas 5 SD berpartisipasi penuh dalam kegiatan stasiun belajar.',
+      'Siswa pengguna kursi roda di kelas 5 berpartisipasi penuh dalam kegiatan stasiun belajar.',
     materialAdjustment:
       'Materi disiapkan dalam format ringkas yang mudah diletakkan di meja ergonomis atau perangkat tablet.',
     activityAdjustment:
@@ -259,7 +259,7 @@ export const INCLUSIVE_NEED_GUIDES: InclusiveNeedGuide[] = [
     title: 'Kesulitan Membaca & Memahami Informasi',
     shortDesc: 'Membutuhkan kalimat pendek, spasi lega, ikon penanda, serta bantuan audio.',
     classroomExample:
-      'Siswa dengan ciri disleksia atau keterlambatan literasi di kelas 3 SD mengerjakan soal cerita.',
+      'Siswa dengan ciri disleksia atau keterlambatan literasi di kelas 3 mengerjakan soal cerita.',
     materialAdjustment:
       'Pecah paragraf panjang menjadi poin pendek bernomor, gunakan font tanpa kait yang bersih dan spasi baris 1.6.',
     activityAdjustment:
@@ -274,7 +274,7 @@ export const INCLUSIVE_NEED_GUIDES: InclusiveNeedGuide[] = [
     title: 'Bantuan Konsentrasi & Pengaturan Belajar',
     shortDesc: 'Membutuhkan instruksi bertahap, target pendek terukur, dan jeda aktivitas terstruktur.',
     classroomExample:
-      'Siswa yang mudah teralihkan fokusnya di kelas 2 SD tetap tuntas menyelesaikan 3 bagian tugas.',
+      'Siswa yang mudah teralihkan fokusnya di kelas 2 tetap tuntas menyelesaikan 3 bagian tugas.',
     materialAdjustment:
       'Sajikan tugas dalam kartu-kartu mini (1 soal/tugas per kartu) agar tidak terasa menumpuk sekaligus.',
     activityAdjustment:
@@ -332,33 +332,15 @@ export const EVALUATION_TOPICS: {
 }[] = [
   {
     id: 'diferensiasi-konten',
-    title: 'Diferensiasi Konten',
-    shortDesc: 'Variasi sumber, format media, dan tingkat kompleksitas materi.',
-    targetRoute: 'diferensiasi-konten',
-  },
-  {
-    id: 'diferensiasi-proses',
-    title: 'Diferensiasi Proses',
-    shortDesc: 'Strategi aktivitas kelas, stasiun belajar, dan pendampingan siswa.',
-    targetRoute: 'diferensiasi-proses',
-  },
-  {
-    id: 'diferensiasi-produk',
-    title: 'Diferensiasi Produk',
-    shortDesc: 'Pilihan bentuk hasil karya siswa dan rubrik penilaian adil.',
-    targetRoute: 'diferensiasi-produk',
+    title: 'Kategori 1: Pembelajaran Berdiferensiasi',
+    shortDesc: 'Evaluasi bertingkat pemahaman esensi pilar Konten, Proses, dan Produk.',
+    targetRoute: 'materi-pembelajaran',
   },
   {
     id: 'pembelajaran-inklusif',
-    title: 'Pembelajaran Inklusif',
-    shortDesc: 'Akomodasi keberagaman kebutuhan dan akses belajar setara di SD.',
+    title: 'Kategori 2: Pembelajaran Berdiferensiasi dalam Kelas Inklusif',
+    shortDesc: 'Evaluasi bertingkat adaptasi aksesibilitas, akomodasi sensori, motorik & neurodivergen.',
     targetRoute: 'pembelajaran-inklusif',
-  },
-  {
-    id: 'konsep-umum',
-    title: 'Konsep Umum Diferensiasi',
-    shortDesc: 'Prinsip inti, asesmen diagnostik, dan pengelompokan fleksibel.',
-    targetRoute: 'materi-pembelajaran',
   },
 ];
 
@@ -380,7 +362,7 @@ export const LEVEL_METADATA: Record<
     title: 'Level 2 – Menengah',
     indicatorLabel: 'Penerapan Konsep',
     description:
-      'Mengukur kemampuan menerapkan konsep pada contoh kasus nyata di ruang kelas SD sehari-hari.',
+      'Mengukur kemampuan menerapkan konsep pada contoh kasus nyata di ruang ruang kelas sehari-hari.',
   },
   3: {
     title: 'Level 3 – Lanjutan',
@@ -397,7 +379,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     topicId: 'diferensiasi-konten',
     level: 1,
     kind: 'mcq',
-    prompt: 'Apa yang dimaksud dengan diferensiasi konten dalam pembelajaran di SD?',
+    prompt: 'Apa yang dimaksud dengan diferensiasi konten dalam pembelajaran di kelas?',
     stepHint: 'Ingat kata kunci: "Konten" merujuk pada materi atau sumber belajar yang diterima siswa.',
     options: [
       'Menyesuaikan materi atau sumber belajar sesuai kesiapan, minat, dan kebutuhan siswa',
@@ -426,7 +408,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     topicId: 'diferensiasi-konten',
     level: 1,
     kind: 'image-match',
-    prompt: 'Cocokkan ikon media penyajian materi berikut dengan kegunaannya di kelas SD:',
+    prompt: 'Cocokkan ikon media penyajian materi berikut dengan kegunaannya di ruang kelas:',
     stepHint: 'Perhatikan simbol telinga/audio, buku teks, dan bagan infografis.',
     matchItems: [
       {
@@ -498,7 +480,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     level: 3,
     kind: 'problem-solve',
     scenarioContext:
-      'Anda baru dipindahkan mengajar Kelas 5 SD di sekolah dengan keterbatasan proyektor. Di kelas ada siswa yang mudah bosan dengan teks panjang, ada yang penglihatannya agak kabur, dan ada siswa cepat paham.',
+      'Anda baru dipindahkan mengajar Fase C (Kelas 5) di sekolah dengan keterbatasan proyektor. Di kelas ada siswa yang mudah bosan dengan teks panjang, ada yang penglihatannya agak kabur, dan ada siswa cepat paham.',
     prompt:
       'Solusi diferensiasi konten apa yang paling realistis dan efektif tanpa bergantung pada proyektor?',
     stepHint: 'Pertimbangkan media cetak berhuruf besar, alat bantu benda sekitar, dan kartu baca bertingkat.',
@@ -550,7 +532,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     level: 1,
     kind: 'image-match',
     prompt: 'Pasangkan bentuk aktivitas proses belajar berikut dengan tujuan pedagogisnya:',
-    stepHint: 'Hubungkan aktivitas dengan manfaatnya bagi cara belajar anak SD.',
+    stepHint: 'Hubungkan aktivitas dengan manfaatnya bagi cara belajar peserta didik.',
     matchItems: [
       {
         id: 'pm-1',
@@ -585,7 +567,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     level: 2,
     kind: 'case-mcq',
     scenarioContext:
-      'Saat mempelajari perkalian di Kelas 2 SD, 8 siswa cepat bosan jika hanya mengerjakan soal tulis, sementara 7 siswa lain masih ragu menghitung penjumlahan berulang.',
+      'Saat mempelajari perkalian di Fase A (Kelas 2), 8 siswa cepat bosan jika hanya mengerjakan soal tulis, sementara 7 siswa lain masih ragu menghitung penjumlahan berulang.',
     prompt: 'Bagaimana penataan proses pembelajaran yang paling tepat?',
     stepHint: 'Gunakan stasiun belajar atau pendampingan terfokus (scaffolding) sesuai kesiapan.',
     options: [
@@ -605,7 +587,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     scenarioContext:
       'Dalam diskusi kelompok Bahasa Indonesia Kelas 5, ada 2 siswa pemalu yang jarang bicara di kelompok besar (6–8 orang).',
     prompt: 'Penyesuaian proses apa yang membantu siswa pemalu tersebut ikut aktif?',
-    stepHint: 'Ukuran kelompok dan peran yang jelas memengaruhi keberanian anak SD.',
+    stepHint: 'Ukuran kelompok dan peran yang jelas memengaruhi keberanian peserta didik.',
     options: [
       'Mengubah menjadi diskusi berpasangan (2 orang) dengan kartu giliran bicara bergantian',
       'Membiarkan siswa pemalu hanya mencatat tanpa perlu berpendapat',
@@ -642,7 +624,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     topicId: 'diferensiasi-produk',
     level: 1,
     kind: 'mcq',
-    prompt: 'Apa inti dari diferensiasi produk bagi siswa SD?',
+    prompt: 'Apa inti dari diferensiasi produk bagi peserta didik?',
     stepHint: 'Produk adalah hasil karya atau bukti pemahaman yang ditunjukkan siswa di akhir belajar.',
     options: [
       'Memberi pilihan bentuk karya kepada siswa untuk menunjukkan pemahamannya',
@@ -671,7 +653,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     topicId: 'diferensiasi-produk',
     level: 1,
     kind: 'image-match',
-    prompt: 'Cocokkan jenis produk berikut dengan kekuatan minat siswa SD yang paling sesuai:',
+    prompt: 'Cocokkan jenis produk berikut dengan kekuatan minat peserta didik yang paling sesuai:',
     stepHint: 'Amati perbedaan antara karya visual, model 3D, dan peta hubungan konsep.',
     matchItems: [
       {
@@ -707,7 +689,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     level: 2,
     kind: 'case-mcq',
     scenarioContext:
-      'Di Kelas 6 SD topik Energi Alternatif, seorang siswa membuat maket kincir angin sederhana dari kardus tetapi belum menulis penjelasan cara kerjanya, sedangkan siswa lain membuat laporan tulis lengkap.',
+      'Di Fase C (Kelas 6) topik Energi Alternatif, seorang siswa membuat maket kincir angin sederhana dari kardus tetapi belum menulis penjelasan cara kerjanya, sedangkan siswa lain membuat laporan tulis lengkap.',
     prompt: 'Bagaimana guru memastikan penilaian kedua produk tersebut tetap objektif?',
     stepHint: 'Cek apakah indikator kompetensi inti sudah tampak pada kedua karya.',
     options: [
@@ -727,7 +709,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     scenarioContext:
       'Guru kelas 4 memberi tugas produk "Pilihan Bebas" tanpa memberikan contoh atau kriteria keberhasilan sama sekali, sehingga banyak siswa bingung harus membuat apa.',
     prompt: 'Apa perbaikan paling penting yang perlu ditambahkan guru?',
-    stepHint: 'Anak SD butuh pilihan terstruktur (3–4 opsi) beserta indikator yang jelas.',
+    stepHint: 'Peserta didik butuh pilihan terstruktur (3–4 opsi) beserta indikator yang jelas.',
     options: [
       'Menyediakan menu 3–4 pilihan produk disertai daftar cek indikator keberhasilan yang ramah anak',
       'Menyerahkan sepenuhnya tanpa arahan agar siswa menebak sendiri',
@@ -735,7 +717,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Menu pilihan produk yang terarah dan indikator keberhasilan yang transparan membuat siswa SD percaya diri berkarya.',
+      'Menu pilihan produk yang terarah dan indikator keberhasilan yang transparan membuat peserta didik percaya diri berkarya.',
   },
   {
     id: 'pr-l3-1',
@@ -765,7 +747,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     topicId: 'pembelajaran-inklusif',
     level: 1,
     kind: 'mcq',
-    prompt: 'Apa prinsip utama pembelajaran inklusif di sekolah dasar?',
+    prompt: 'Apa prinsip utama pembelajaran inklusif di pendidikan dasar dan menengah?',
     stepHint: 'Inklusif berarti merangkul semua anak dalam lingkungan belajar yang setara.',
     options: [
       'Semua siswa dengan beragam kemampuan belajar bersama secara setara dengan dukungan penyesuaian yang sesuai',
@@ -830,7 +812,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     level: 2,
     kind: 'case-mcq',
     scenarioContext:
-      'Di Kelas 4 SD ada seorang siswa dengan kesulitan membaca (gejala disleksia) dan seorang siswa yang mudah kehilangan fokus jika instruksi diberikan panjang sekaligus.',
+      'Di Fase B (Kelas 4) ada seorang siswa dengan kesulitan membaca (gejala disleksia) dan seorang siswa yang mudah kehilangan fokus jika instruksi diberikan panjang sekaligus.',
     prompt: 'Penyesuaian lembar kerja manakah yang paling membantu kedua siswa tersebut?',
     stepHint: 'Gunakan pemecahan langkah kerja (chunking), huruf bersih, dan dukungan audio.',
     options: [
@@ -878,7 +860,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     reasonPrompt: 'Tuliskan atau pilih mengapa pendekatan multi-format tersebut menciptakan keadilan inklusif:',
     reasonKeywords: ['setara', 'akses', 'multi-format', 'kolaborasi', 'bersama', 'kebutuhan'],
     explanation:
-      'Ketika materi tersedia dalam multi-format dan setiap siswa memegang peran bermakna dalam kelompok yang sama, budaya saling menghargai tumbuh alami di kelas SD.',
+      'Ketika materi tersedia dalam multi-format dan setiap siswa memegang peran bermakna dalam kelompok yang sama, budaya saling menghargai tumbuh alami di ruang kelas.',
   },
 
   // ==================== 5. KONSEP UMUM DIFERENSIASI ====================
@@ -971,7 +953,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
     kind: 'problem-solve',
     scenarioContext:
       'Sebagian guru di sekolah Anda khawatir pembelajaran berdiferensiasi berarti harus membuat 30 RPP berbeda setiap hari sehingga kelelahan.',
-    prompt: 'Strategi paling efektif apa yang Anda rekomendasikan agar diferensiasi realistis diterapkan guru SD?',
+    prompt: 'Strategi paling efektif apa yang Anda rekomendasikan agar diferensiasi realistis diterapkan pendidik?',
     stepHint: 'Mulai bertahap dari 1 dimensi dan gunakan 3 tingkat kesiapan fleksibel, bukan 30 RPP.',
     options: [
       'Merancang satu tujuan belajar inti lalu menyiapkan 2–3 jalur aktivitas atau media fleksibel sesuai pemetaan kelas, dimulai dari satu mata pelajaran terlebih dahulu',
@@ -979,7 +961,7 @@ export const TIERED_EVALUATION_QUESTIONS: TieredQuestion[] = [
       'Menghentikan seluruh inovasi dan kembali memakai satu metode ceramah saja',
     ],
     correctIndex: 0,
-    reasonPrompt: 'Mengapa pendekatan 2–3 jalur fleksibel lebih berkelanjutan bagi guru SD?',
+    reasonPrompt: 'Mengapa pendekatan 2–3 jalur fleksibel lebih berkelanjutan bagi pendidik?',
     reasonKeywords: ['satu tujuan', 'jalur', 'fleksibel', 'bertahap', 'efisien', 'realistis'],
     explanation:
       'Diferensiasi bukanlah 30 RPP individual, melainkan merancang 2–3 jalur fleksibel menuju satu tujuan inti yang sama sehingga realistis dan berdampak tinggi.',

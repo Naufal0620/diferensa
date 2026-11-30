@@ -35,7 +35,7 @@ test('computeDiagnosticSummary determines dominant learning style and readiness'
 test('generateLessonPlan and Konten/Proses/Produk builders format teacher inputs cleanly', () => {
   const plan = generateLessonPlan(
     {
-      kelas: 'Kelas 4 SD',
+      kelas: 'Fase B (Kelas 4)',
       mataPelajaran: 'Matematika',
       materi: 'Pecahan Senilai',
       tujuanPembelajaran: 'Siswa dapat membandingkan dua pecahan senilai dengan benda konkret',
@@ -48,7 +48,7 @@ test('generateLessonPlan and Konten/Proses/Produk builders format teacher inputs
 
   const konten = generateKontenPlan({
     mataPelajaran: 'IPAS',
-    kelas: 'Kelas 5 SD',
+    kelas: 'Fase C (Kelas 5)',
     topik: 'Rantai Makanan',
     tujuanPembelajaran: 'Mengidentifikasi peran produsen dan konsumen',
     karakteristikSiswa: 'Beragam gaya belajar visual dan auditori',

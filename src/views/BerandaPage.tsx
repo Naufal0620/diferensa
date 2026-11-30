@@ -47,7 +47,7 @@ export function BerandaPage({
       step: '01',
       route: 'tes-diagnostik',
       title: 'Uji Refleksi & Tes Diagnostik',
-      desc: 'Tes 6 skenario kelas SD untuk memetakan profil belajar serta titik salah kaprah pada Konten, Proses, dan Produk.',
+      desc: 'Tes 6 skenario ruang kelas untuk memetakan profil belajar serta titik salah kaprah pada Konten, Proses, dan Produk.',
       icon: Compass,
       isDone: progress.diagnosticResult !== null,
     },
@@ -62,7 +62,7 @@ export function BerandaPage({
     {
       step: '03',
       route: 'simulasi-kelas',
-      title: 'Simulasi Keputusan Kelas SD',
+      title: 'Simulasi Keputusan Ruang Kelas',
       desc: 'Latihan mengambil keputusan instruksional langsung pada studi kasus kelas dengan beragam tingkat kesiapan murid.',
       icon: MonitorPlay,
       isDone: Object.keys(progress.completedSimulations).length >= totalSimulations,
@@ -99,7 +99,7 @@ export function BerandaPage({
                 DIFERENSA
               </span>
               <span className="text-[11px] font-medium text-slate-500 hidden sm:block">
-                Laboratorium Belajar Berdiferensiasi Guru SD
+                Laboratorium Belajar Berdiferensiasi Pendidik
               </span>
             </div>
           </div>
@@ -138,7 +138,7 @@ export function BerandaPage({
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           <div className="lg:col-span-6 space-y-6">
             <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-extrabold text-slate-900 leading-[1.18] tracking-tight text-balance">
-              Penerapan Pembelajaran Berdiferensiasi yang Realistis di Kelas SD.
+              Penerapan Pembelajaran Berdiferensiasi yang Realistis di Ruang Kelas.
             </h1>
 
             <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-xl">
@@ -171,9 +171,9 @@ export function BerandaPage({
               <div className="relative rounded-xl overflow-hidden aspect-[4/3] sm:aspect-[16/11]">
                 <SafeImage
                   src="/images/hero_teacher_students_1795500961365.jpg"
-                  alt="Guru SD mendampingi siswa belajar dengan ragam media di ruang kelas ramah anak"
+                  alt="Pendidik mendampingi siswa belajar dengan ragam media di ruang kelas ramah anak"
                   className="w-full h-full object-cover"
-                  fallbackTitle="Kelas Berdiferensiasi SD"
+                  fallbackTitle="Kelas Berdiferensiasi"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-900/40 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-3 left-3 right-3 p-3 rounded-lg bg-white/95 backdrop-blur-xs border border-white/40 shadow-xs flex items-center justify-between gap-3 text-xs">
@@ -237,7 +237,7 @@ export function BerandaPage({
               <div className="rounded-xl overflow-hidden aspect-[16/10] bg-slate-100">
                 <SafeImage
                   src="/images/konten_differentiation_1795505156521.jpg"
-                  alt="Ragam media pembelajaran diferensiasi konten di kelas SD"
+                  alt="Ragam media pembelajaran diferensiasi konten di ruang kelas"
                   className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                   fallbackTitle="Diferensiasi Konten"
                 />
@@ -246,7 +246,7 @@ export function BerandaPage({
                 Penyesuaian terhadap <strong>input materi pembelajaran</strong>. Murid yang membutuhkan bantuan konkret menggunakan alat manipulatif atau media bergambar, sedangkan murid mandiri dapat menelaah bacaan tingkat lanjut.
               </p>
               <div className="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
-                <strong>Contoh SD:</strong> Lembar cerita bergambar vs teks deskripsi bertingkat pada mata pelajaran IPAS.
+                <strong>Contoh Praktik:</strong> Lembar cerita bergambar vs teks deskripsi bertingkat pada mata pelajaran IPAS.
               </div>
             </div>
 
@@ -283,7 +283,7 @@ export function BerandaPage({
                 Penyesuaian terhadap <strong>aktivitas belajar murid</strong>. Mencakup variasi bimbingan berjenjang (scaffolding), stasiun belajar keliling, hingga tutor sebaya terencana di ruang kelas.
               </p>
               <div className="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
-                <strong>Contoh SD:</strong> Guru duduk bersama kelompok terbimbing saat menghitung perkalian bertingkat.
+                <strong>Contoh Praktik:</strong> Guru duduk bersama kelompok terbimbing saat menghitung perkalian bertingkat.
               </div>
             </div>
 
@@ -311,7 +311,7 @@ export function BerandaPage({
               <div className="rounded-xl overflow-hidden aspect-[16/10] bg-slate-100">
                 <SafeImage
                   src="/images/produk_differentiation_1795505159871.jpg"
-                  alt="Ragam unjuk kerja produk siswa SD"
+                  alt="Ragam unjuk kerja produk peserta didik"
                   className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
                   fallbackTitle="Diferensiasi Produk"
                 />
@@ -320,7 +320,7 @@ export function BerandaPage({
                 Penyesuaian terhadap <strong>cara murid menunjukkan bukti pemahaman</strong>. Bentuk karya akhir dapat beragam (lisan, gambar, catatan), asalkan dinilai dengan kriteria rubrik esensial yang sama.
               </p>
               <div className="text-[11px] text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100 leading-relaxed">
-                <strong>Contoh SD:</strong> Pilihan menyajikan siklus air lewat poster, drama mini, atau rekaman suara.
+                <strong>Contoh Praktik:</strong> Pilihan menyajikan siklus air lewat poster, drama mini, atau rekaman suara.
               </div>
             </div>
           </div>
@@ -336,7 +336,7 @@ export function BerandaPage({
                   <span>Langkah Awal yang Disarankan</span>
                 </div>
                 <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-white leading-snug">
-                  Kenali Profil &amp; Kebutuhan Belajar Murid SD Anda
+                  Kenali Profil &amp; Kebutuhan Belajar Peserta didik Anda
                 </h2>
                 <p className="text-xs sm:text-sm text-sky-100/90 leading-relaxed max-w-xl">
                   Ambil tes diagnostik interaktif singkat untuk memetakan kecenderungan gaya belajar (Visual, Auditori, Kinestetik) serta tingkat kesiapan murid di kelas Anda.
@@ -356,7 +356,7 @@ export function BerandaPage({
                 <div className="rounded-xl overflow-hidden border border-white/20 shadow-md">
                   <SafeImage
                     src="/images/banner_diagnostic_lab_1795500960016.jpg"
-                    alt="Stasiun belajar interaktif murid SD"
+                    alt="Stasiun belajar interaktif peserta didik"
                     className="w-full h-48 sm:h-56 object-cover"
                     fallbackTitle="Stasiun Belajar Diagnostik"
                   />
@@ -428,7 +428,7 @@ export function BerandaPage({
           <div className="flex items-center gap-2">
             <span className="font-display font-bold text-slate-900 text-sm">DIFERENSA</span>
             <span>&bull;</span>
-            <span>Laboratorium Belajar Berdiferensiasi Guru SD</span>
+            <span>Laboratorium Belajar Berdiferensiasi Pendidik</span>
           </div>
           <div className="flex items-center gap-4">
             <button
