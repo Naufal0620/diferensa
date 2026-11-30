@@ -173,7 +173,7 @@ export function EvaluasiAkhirPage({
             </h1>
             <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
               Setiap materi pembelajaran dilengkapi 3 level evaluasi bertahap mulai dari pemahaman
-              dasar, penerapan kasus nyata SD, hingga analisis pemecahan masalah.
+              dasar, penerapan kasus nyata pembelajaran, hingga analisis pemecahan masalah.
             </p>
           </div>
 
@@ -260,7 +260,7 @@ export function EvaluasiAkhirPage({
         <h2 className="font-display text-base font-bold text-slate-900">
           1. Pilih Materi Pembelajaran yang Akan Dievaluasi
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
           {EVALUATION_TOPICS.map((topic) => {
             const active = topic.id === selectedTopicId;
             const completedForTopic = ([1, 2, 3] as EvaluationLevel[]).filter(
@@ -545,7 +545,7 @@ export function EvaluasiAkhirPage({
             const instantCorrect = isTieredQuestionCorrect(q, entry);
 
             return (
-              <fieldset
+              <div
                 key={q.id}
                 className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4"
               >
@@ -583,13 +583,13 @@ export function EvaluasiAkhirPage({
                   </div>
                 )}
 
-                <legend
-                  className={`font-display font-bold text-slate-900 ${
+                <h3
+                  className={`font-display font-bold text-slate-900 block ${
                     largeText ? 'text-lg sm:text-xl leading-relaxed' : 'text-base leading-snug'
                   }`}
                 >
                   {q.prompt}
-                </legend>
+                </h3>
 
                 {showStepHints && (
                   <div className="rounded-xl bg-violet-50 border border-violet-200 px-3.5 py-2.5 text-xs text-violet-900">
@@ -726,7 +726,7 @@ export function EvaluasiAkhirPage({
                     {q.explanation}
                   </div>
                 )}
-              </fieldset>
+              </div>
             );
           })}
 

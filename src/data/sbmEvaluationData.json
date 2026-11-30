@@ -1,0 +1,1626 @@
+{
+  "kategori1": [
+    {
+      "id": "pem-lvl1-1",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Diferensiasi Konten",
+      "prompt": "Ibu Sari mengajar IPAS kelas V dengan materi ekosistem. Berdasarkan asesmen awal, beberapa siswa lebih mudah memahami materi melalui gambar dan diagram, sebagian lainnya terbantu dengan bacaan singkat, sedangkan siswa yang sudah memahami konsep dasar membutuhkan sumber informasi yang lebih mendalam. Ibu Sari selama ini hanya menggunakan satu buku teks sebagai sumber belajar seluruh siswa. Rancangan pembelajaran manakah yang paling tepat diterapkan Ibu Sari?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan buku teks yang sama kepada seluruh siswa, kemudian meminta siswa yang lebih cepat memahami materi membaca bab tambahan, sedangkan siswa yang belum memahami materi diminta mengulang bacaan yang sama."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan materi ekosistem dengan tingkat kesulitan yang berbeda dan tujuan pembelajaran yang berbeda pula. Siswa yang dianggap kurang mampu cukup mengenali nama makhluk hidup, sementara siswa yang lebih mampu diminta menganalisis hubungan antarmakhluk hidup."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan beberapa sumber belajar berupa diagram ekosistem, teks penjelasan, gambar rantai makanan, dan bacaan pengayaan. Seluruh siswa mempelajari konsep ekosistem yang sama, tetapi dapat mengakses informasi melalui sumber yang sesuai dengan kebutuhan belajarnya."
+        },
+        {
+          "id": "D",
+          "text": "Membebaskan setiap siswa memilih topik yang ingin dipelajari, misalnya hewan, tumbuhan, atau lingkungan, tanpa mengarahkan seluruh materi pada kompetensi dan tujuan pembelajaran yang telah ditetapkan. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Diferensiasi konten dapat dilakukan dengan menyediakan berbagai sumber dan cara mengakses materi. Penyesuaian tersebut tidak harus mengubah tujuan pembelajaran atau memisahkan kompetensi siswa berdasarkan kemampuan."
+    },
+    {
+      "id": "pem-lvl1-2",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Diferensiasi Proses",
+      "prompt": "Pak Andi mengajar Matematika kelas IV pada materi pecahan. Hasil asesmen menunjukkan bahwa beberapa siswa masih kesulitan membandingkan nilai pecahan, sebagian sudah mampu mengerjakan soal dengan bantuan, sedangkan siswa lainnya dapat menyelesaikan soal secara mandiri. Pak Andi ingin mengatur aktivitas pembelajaran agar seluruh siswa dapat memahami perbandingan pecahan. Rancangan pembelajaran manakah yang paling tepat diterapkan Pak Andi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membuat aktivitas yang sepenuhnya berbeda untuk setiap siswa. Pak Andi menyiapkan satu jenis permainan, satu lembar kerja, dan satu bentuk pendampingan khusus untuk masing- masing anak agar tidak ada siswa yang memperoleh aktivitas sama."
+        },
+        {
+          "id": "B",
+          "text": "Membagi siswa ke dalam kelompok belajar berdasarkan kebutuhan saat ini. Siswa yang belum memahami konsep menggunakan potongan kertas pecahan dengan pendampingan guru, siswa yang mulai memahami mengerjakan latihan perbandingan dengan panduan, sedangkan siswa yang sudah menguasai konsep menyelesaikan soal pemecahan masalah. Pengelompokan dapat diubah berdasarkan perkembangan siswa."
+        },
+        {
+          "id": "C",
+          "text": "Membentuk kelompok berdasarkan hasil asesmen awal dan mempertahankan kelompok tersebut selama satu semester agar guru lebih mudah menentukan aktivitas pembelajaran tanpa perlu melakukan penilaian ulang."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan lembar kerja dengan soal dan tingkat kesulitan yang sama kepada seluruh siswa, kemudian memberikan waktu tambahan kepada siswa yang belum selesai tanpa mengubah bentuk aktivitas maupun bantuan pembelajaran. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Diferensiasi proses berhubungan dengan penyesuaian aktivitas, pendampingan, dan cara siswa mempelajari materi. Guru tidak harus membuat aktivitas individual untuk setiap siswa. Penyesuaian dapat dilakukan melalui beberapa bentuk aktivitas dan pengelompokan fleksibel."
+    },
+    {
+      "id": "pem-lvl1-3",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Mengidentifikasi Diferensiasi Konten",
+      "prompt": "Ibu Nisa mengajar Bahasa Indonesia kelas IV dengan materi teks deskripsi. Hasil pengamatan menunjukkan bahwa beberapa siswa lebih mudah memahami materi melalui contoh teks yang disertai gambar, sedangkan siswa lainnya lebih nyaman membaca teks penjelasan secara langsung. Ibu Nisa ingin memastikan seluruh siswa memahami ciri-ciri teks deskripsi. Strategi pembelajaran manakah yang paling tepat diterapkan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan teks yang berbeda kepada setiap siswa dengan tujuan pembelajaran yang berbeda sesuai kemampuan masing-masing."
+        },
+        {
+          "id": "B",
+          "text": "Meminta seluruh siswa membaca satu teks yang sama tanpa menyediakan media pendukung agar pembelajaran berjalan seragam."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan contoh teks deskripsi dengan gambar pendukung dan teks bacaan lainnya, tetapi tetap mengarahkan seluruh siswa untuk memahami tujuan pembelajaran yang sama."
+        },
+        {
+          "id": "D",
+          "text": "Membebaskan siswa mempelajari jenis teks apa pun yang mereka sukai tanpa mengarahkan kegiatan pada materi teks deskripsi. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Diferensiasi konten memberikan variasi materi atau sumber informasi agar peserta didik dapat mengakses pembelajaran sesuai kebutuhannya. Tujuan pembelajaran tetap mengarah pada kompetensi yang sama."
+    },
+    {
+      "id": "pem-lvl1-4",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Mengidentifikasi Diferensiasi Proses",
+      "prompt": "Pak Rudi mengajar Matematika kelas III dengan materi perkalian. Setelah memberikan latihan awal, ia menemukan bahwa beberapa siswa masih membutuhkan benda konkret untuk memahami perkalian, sebagian lainnya sudah dapat menggunakan gambar, sedangkan siswa yang lain mampu menyelesaikan soal secara langsung. Strategi pembelajaran manakah yang paling sesuai?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan kegiatan menggunakan benda konkret kepada siswa yang membutuhkan, latihan berbasis gambar kepada siswa yang mulai memahami, dan soal pemecahan masalah kepada siswa yang sudah menguasai konsep."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan seluruh siswa soal perkalian dengan jumlah dan tingkat kesulitan yang sama tanpa memperhatikan hasil asesmen awal."
+        },
+        {
+          "id": "C",
+          "text": "Meminta siswa yang belum memahami perkalian untuk mengamati teman yang sudah mampu menyelesaikan soal."
+        },
+        {
+          "id": "D",
+          "text": "Membagi siswa menjadi kelompok berdasarkan nilai awal dan mempertahankan kelompok tersebut sampai akhir semester. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Diferensiasi proses dilakukan dengan menyesuaikan aktivitas, strategi, dan tingkat pendampingan berdasarkan kebutuhan peserta didik. Guru dapat menggunakan aktivitas yang berbeda agar setiap siswa memperoleh kesempatan memahami materi."
+    },
+    {
+      "id": "pem-lvl1-5",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Mengidentifikasi Diferensiasi Produk",
+      "prompt": "Pada pembelajaran IPAS kelas V, guru meminta siswa menunjukkan pemahaman mengenai proses daur air. Sebagian siswa senang menggambar, sebagian lebih nyaman menulis, dan siswa lainnya mampu menjelaskan materi melalui presentasi. Apa yang sebaiknya dilakukan guru?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meminta seluruh siswa membuat gambar daur air karena gambar merupakan media yang mudah dinilai."
+        },
+        {
+          "id": "B",
+          "text": "Membebaskan siswa membuat produk apa pun tanpa menetapkan kriteria penilaian."
+        },
+        {
+          "id": "C",
+          "text": "Menentukan bentuk produk berdasarkan anggapan guru mengenai kemampuan masing- masing siswa."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan pilihan kepada siswa untuk membuat diagram, laporan singkat, atau presentasi tentang daur air dengan menggunakan kriteria penilaian yang mengukur pemahaman konsep yang sama. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Diferensiasi produk memberikan kesempatan kepada peserta didik untuk menunjukkan pemahaman melalui bentuk hasil belajar yang beragam. Meskipun produknya berbeda, kriteria penilaian tetap harus sesuai dengan tujuan pembelajaran."
+    },
+    {
+      "id": "pem-lvl1-6",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Asesmen Diagnostik",
+      "prompt": "Sebelum memulai pembelajaran tentang pecahan, Bu Rara ingin mengetahui kemampuan awal siswa. Ia perlu mengetahui siapa yang sudah memahami konsep pecahan dan siapa yang masih membutuhkan bantuan. Kegiatan manakah yang paling tepat dilakukan Bu Rara?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Langsung memberikan materi pecahan dengan tingkat kesulitan tinggi agar kemampuan siswa terlihat."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan asesmen awal berupa pertanyaan sederhana atau aktivitas mengidentifikasi pecahan untuk mengetahui kesiapan belajar siswa."
+        },
+        {
+          "id": "C",
+          "text": "Menentukan kemampuan siswa berdasarkan nilai rapor semester sebelumnya saja."
+        },
+        {
+          "id": "D",
+          "text": "Meminta siswa yang memperoleh nilai rendah untuk mengulang seluruh materi tanpa melakukan pemeriksaan pemahaman terlebih dahulu. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Asesmen diagnostik membantu guru mengenali kesiapan, pengetahuan awal, dan kebutuhan belajar peserta didik sebelum merancang pembelajaran berdiferensiasi."
+    },
+    {
+      "id": "pem-lvl1-7",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Pengelompokan Fleksibel",
+      "prompt": "Dalam pembelajaran membaca, Pak Dimas membagi siswa menjadi beberapa kelompok berdasarkan hasil asesmen. Setelah beberapa pertemuan, beberapa siswa menunjukkan perkembangan yang cukup baik, sedangkan sebagian lainnya masih membutuhkan pendampingan. Apa tindakan yang paling tepat dilakukan Pak Dimas?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mempertahankan seluruh kelompok karena pembagian awal sudah didasarkan pada hasil asesmen."
+        },
+        {
+          "id": "B",
+          "text": "Memindahkan seluruh siswa ke kelompok yang sama agar tidak terjadi perbedaan perlakuan."
+        },
+        {
+          "id": "C",
+          "text": "Mengevaluasi perkembangan siswa dan menyesuaikan kembali kelompok berdasarkan kebutuhan belajar terbaru."
+        },
+        {
+          "id": "D",
+          "text": "Mengeluarkan siswa yang belum berkembang dari kegiatan kelompok agar pembelajaran tidak terhambat. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Pengelompokan dalam pembelajaran berdiferensiasi bersifat fleksibel. Kelompok dapat berubah sesuai perkembangan dan kebutuhan peserta didik, bukan menjadi label kemampuan yang permanen."
+    },
+    {
+      "id": "pem-lvl1-8",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Pilihan Belajar yang Terarah",
+      "prompt": "Ibu Sinta meminta siswa kelas IV mempelajari materi sumber energi. Ia ingin memberikan kebebasan kepada siswa untuk memilih kegiatan belajar, tetapi tetap memastikan seluruh siswa mencapai tujuan pembelajaran. Tindakan manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan beberapa pilihan aktivitas, seperti membaca teks, mengamati gambar, atau menyimak video, yang semuanya berkaitan dengan tujuan pembelajaran tentang sumber energi."
+        },
+        {
+          "id": "B",
+          "text": "Membebaskan siswa memilih kegiatan apa pun tanpa menghubungkannya dengan materi yang sedang dipelajari."
+        },
+        {
+          "id": "C",
+          "text": "Meminta siswa yang memiliki nilai tinggi memilih materi sendiri, sementara siswa lainnya mengikuti penjelasan guru."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan aktivitas yang berbeda dengan tujuan pembelajaran yang berbeda kepada setiap kelompok. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Pilihan dalam pembelajaran berdiferensiasi tetap harus terarah. Guru memberikan ruang bagi peserta didik untuk belajar melalui cara yang bervariasi tanpa menghilangkan tujuan pembelajaran."
+    },
+    {
+      "id": "pem-lvl1-9",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Memahami Kebutuhan Belajar Peserta Didik",
+      "prompt": "Seorang guru mengetahui bahwa beberapa siswa senang menggunakan gambar, beberapa lebih nyaman membaca, dan siswa lainnya senang berdiskusi. Guru kemudian menyimpulkan bahwa setiap siswa hanya boleh belajar melalui satu cara tersebut. Bagaimana sebaiknya guru menyikapi kondisi tersebut?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menetapkan satu gaya belajar untuk setiap siswa dan mempertahankannya selama proses pembelajaran."
+        },
+        {
+          "id": "B",
+          "text": "Meminta siswa mengikuti cara belajar yang paling disukai guru agar pembelajaran lebih mudah dikelola."
+        },
+        {
+          "id": "C",
+          "text": "Mengelompokkan siswa secara permanen berdasarkan kebiasaan belajar yang terlihat."
+        },
+        {
+          "id": "D",
+          "text": "Menggunakan informasi mengenai ketertarikan dan kebutuhan siswa sebagai salah satu pertimbangan dalam menyediakan variasi kegiatan belajar, tanpa membatasi siswa pada satu cara belajar saja. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Guru perlu mengenali kebutuhan dan preferensi belajar siswa, tetapi tidak seharusnya memberikan label bahwa seorang siswa hanya mampu belajar melalui satu gaya tertentu. Variasi pengalaman belajar tetap penting diberikan."
+    },
+    {
+      "id": "pem-lvl1-10",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Prinsip Keadilan dalam Pembelajaran",
+      "prompt": "Di kelas Pak Bayu, terdapat siswa yang dapat mengerjakan latihan secara mandiri dan siswa yang masih membutuhkan petunjuk tambahan. Pak Bayu beranggapan bahwa memberikan bantuan yang berbeda kepada siswa merupakan bentuk ketidakadilan. Pernyataan manakah yang paling tepat mengenai kondisi tersebut?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Semua siswa harus memperoleh bantuan yang sama agar tidak ada perbedaan perlakuan."
+        },
+        {
+          "id": "B",
+          "text": "Setiap siswa dapat memperoleh bentuk bantuan yang berbeda sesuai kebutuhannya agar memiliki kesempatan yang adil dalam mencapai tujuan pembelajaran"
+        },
+        {
+          "id": "C",
+          "text": "Siswa yang membutuhkan bantuan sebaiknya diberikan tugas lebih sedikit tanpa memperhatikan tujuan pembelajaran."
+        },
+        {
+          "id": "D",
+          "text": "Guru sebaiknya hanya memberikan perhatian kepada siswa yang mengalami kesulitan agar mereka dapat mengejar teman-temannya. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Keadilan dalam pembelajaran tidak selalu berarti memberikan perlakuan yang sama. Guru dapat memberikan dukungan yang berbeda sesuai kebutuhan agar setiap peserta didik memperoleh kesempatan belajar yang bermakna."
+    },
+    {
+      "id": "pem-lvl2-11",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Diferensiasi Produk",
+      "prompt": "Ibu Maya mengajar IPAS kelas V dengan materi energi dan pemanfaatannya dalam kehidupan sehari-hari. Pada akhir pembelajaran, siswa diminta menjelaskan contoh penggunaan energi dan cara menghematnya. Ibu Maya mengetahui bahwa sebagian siswa lebih nyaman menyampaikan pemahaman melalui tulisan, sebagian senang membuat gambar, sedangkan lainnya lebih percaya diri menjelaskan secara lisan. Rancangan pembelajaran manakah yang paling tepat diterapkan Ibu Maya?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meminta seluruh siswa membuat poster tentang penghematan energi karena penggunaan satu bentuk tugas akan mempermudah guru memberikan penilaian dengan standar yang sama."
+        },
+        {
+          "id": "B",
+          "text": "Membebaskan siswa menghasilkan karya apa pun sesuai keinginan, baik berupa puisi, gambar, permainan, maupun cerita, tanpa menetapkan kriteria penilaian yang berkaitan dengan tujuan pembelajaran."
+        },
+        {
+          "id": "C",
+          "text": "Menentukan produk berdasarkan anggapan mengenai gaya belajar setiap siswa, misalnya siswa visual wajib membuat gambar, siswa auditori wajib melakukan presentasi, dan siswa kinestetik wajib membuat karya tiga dimensi."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan pilihan kepada siswa untuk membuat poster, menyusun laporan singkat, atau melakukan presentasi mengenai pemanfaatan energi. Seluruh pilihan tetap mengukur pemahaman tentang jenis energi, contoh pemanfaatannya, dan upaya penghematan energi dengan rubrik penilaian yang sama. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Diferensiasi produk memberikan pilihan cara siswa menunjukkan pemahamannya. Perbedaan bentuk hasil belajar tidak berarti perbedaan kompetensi atau tujuan pembelajaran yang dinilai."
+    },
+    {
+      "id": "pem-lvl2-12",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Pengelompokan Fleksibel",
+      "prompt": "Pak Budi mengajar Bahasa Indonesia kelas III pada materi memahami isi bacaan. Berdasarkan asesmen, ditemukan siswa dengan kemampuan memahami informasi tersurat, siswa yang masih membutuhkan bimbingan menemukan informasi penting, dan siswa yang sudah mampu menyimpulkan isi bacaan. Selama ini Pak Budi membagi siswa berdasarkan hasil tes awal dan mempertahankan kelompok yang sama sepanjang semester. Rancangan pengelolaan pembelajaran manakah yang paling tepat diterapkan Pak Budi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membentuk kelompok belajar sementara berdasarkan kebutuhan keterampilan membaca yang sedang dipelajari. Siswa yang membutuhkan bantuan berlatih menemukan informasi penting dengan panduan pertanyaan, sedangkan siswa yang lebih siap berlatih menyimpulkan isi bacaan. Setelah pembelajaran, guru menggunakan hasil latihan untuk mengevaluasi dan mengatur kembali kelompok."
+        },
+        {
+          "id": "B",
+          "text": "Menetapkan kelompok berdasarkan nilai tes awal dan memberikan tugas yang sama kepada setiap anggota kelompok selama satu semester agar guru dapat mempertahankan pembagian kemampuan secara konsisten."
+        },
+        {
+          "id": "C",
+          "text": "Mengubah kelompok secara acak setiap pertemuan tanpa mempertimbangkan hasil asesmen maupun kemampuan yang sedang dikembangkan karena pengelompokan acak dianggap cukup memberikan pengalaman belajar yang beragam."
+        },
+        {
+          "id": "D",
+          "text": "Memisahkan siswa dengan kemampuan membaca rendah dalam satu kelompok khusus dan memberikan seluruh pendampingan kepada kelompok tersebut, sedangkan kelompok siswa yang lebih mampu dibiarkan belajar mandiri sepanjang pembelajaran. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Pengelompokan sebaiknya bersifat fleksibel dan berdasarkan kebutuhan belajar yang sedang dihadapi. Kemampuan awal tidak boleh menjadi label permanen. Guru perlu memantau perkembangan dan menyesuaikan kelompok berdasarkan hasil asesmen berikutnya."
+    },
+    {
+      "id": "pem-lvl2-13",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Diferensiasi Berdasarkan Minat",
+      "prompt": "Pak Fajar mengajarkan materi keberagaman budaya Indonesia kepada siswa kelas V. Berdasarkan pengamatan, beberapa siswa tertarik pada tarian daerah, sebagian tertarik pada rumah adat, sedangkan siswa lainnya lebih menyukai makanan tradisional. Pak Fajar ingin memanfaatkan ketertarikan tersebut dalam pembelajaran. Strategi manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membentuk kelompok berdasarkan minat dan memberikan tujuan pembelajaran yang sepenuhnya berbeda kepada setiap kelompok."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan pilihan topik sesuai minat siswa, tetapi seluruh kegiatan tetap mengarahkan mereka memahami keberagaman budaya Indonesia melalui kompetensi yang sama."
+        },
+        {
+          "id": "C",
+          "text": "Meminta seluruh siswa mempelajari tarian daerah karena dianggap paling menarik untuk dibahas."
+        },
+        {
+          "id": "D",
+          "text": "Membebaskan siswa mempelajari budaya daerah yang disukai tanpa meminta mereka menghubungkannya dengan materi keberagaman budaya. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Diferensiasi berdasarkan minat dapat meningkatkan keterlibatan peserta didik. Guru dapat menggunakan ketertarikan siswa sebagai pintu masuk pembelajaran, tetapi tetap menjaga ketercapaian tujuan pembelajaran."
+    },
+    {
+      "id": "pem-lvl2-14",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penggunaan Asesmen Formatif",
+      "prompt": "Ibu Dewi sedang mengajarkan materi pecahan. Ketika melakukan pemeriksaan pemahaman di tengah pembelajaran, ia menemukan bahwa sebagian siswa masih belum memahami konsep penyebut, sedangkan siswa lainnya sudah mampu menyelesaikan soal cerita. Apa yang sebaiknya dilakukan Ibu Dewi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Melanjutkan pembelajaran sesuai rencana awal karena perubahan aktivitas dapat mengganggu waktu pembelajaran."
+        },
+        {
+          "id": "B",
+          "text": "Menghentikan seluruh kegiatan dan mengulang materi dari awal untuk semua siswa."
+        },
+        {
+          "id": "C",
+          "text": "Memberikan soal tambahan yang sama kepada seluruh siswa agar kemampuan mereka dapat dibandingkan."
+        },
+        {
+          "id": "D",
+          "text": "Menyesuaikan kegiatan pembelajaran dengan memberikan pendampingan kepada siswa yang belum memahami konsep dan tantangan lanjutan kepada siswa yang sudah menguasainya. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Asesmen formatif digunakan untuk memantau perkembangan peserta didik selama proses pembelajaran. Hasilnya dapat menjadi dasar bagi guru untuk menyesuaikan aktivitas dan pendampingan."
+    },
+    {
+      "id": "pem-lvl2-15",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penerapan Diferensiasi Proses melalui Aktivitas Belajar",
+      "prompt": "Pak Arman mengajar materi perubahan wujud benda. Dalam satu kelas, terdapat siswa yang masih membutuhkan pengamatan langsung, siswa yang sudah mampu menjelaskan melalui gambar, dan siswa yang mampu menganalisis peristiwa perubahan wujud dalam kehidupan sehari-hari. Rancangan aktivitas manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menugaskan siswa yang belum memahami materi untuk membaca buku berulang kali, sedangkan siswa lainnya bebas melakukan kegiatan."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan seluruh siswa kegiatan percobaan yang sama tanpa pendampingan karena materi perubahan wujud dapat dipahami melalui pengamatan."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan beberapa aktivitas, seperti percobaan sederhana dengan bimbingan, pengamatan gambar dan diagram, serta analisis kasus. Guru memantau hasil kegiatan untuk menentukan pendampingan berikutnya."
+        },
+        {
+          "id": "D",
+          "text": "Membuat kelompok berdasarkan nilai tertinggi dan terendah tanpa melakukan pemeriksaan terhadap kebutuhan belajar setiap siswa. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Diferensiasi proses dapat dilakukan melalui variasi aktivitas, tingkat bimbingan, dan tantangan. Guru perlu menyesuaikan proses pembelajaran berdasarkan kesiapan peserta didik."
+    },
+    {
+      "id": "pem-lvl2-16",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Memberikan Tantangan bagi Peserta Didik yang Sudah Menguasai Materi",
+      "prompt": "Dalam pembelajaran Matematika, Bu Mira menemukan beberapa siswa sudah menguasai materi luas bangun datar sebelum pembelajaran selesai. Namun, ia tetap memberikan latihan dengan tingkat kesulitan yang sama seperti siswa lainnya. Tindakan manakah yang lebih tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan kegiatan pengayaan berupa soal pemecahan masalah yang membutuhkan penerapan konsep luas bangun datar dalam situasi berbeda."
+        },
+        {
+          "id": "B",
+          "text": "Meminta siswa yang sudah memahami materi mengerjakan seluruh soal tambahan dari buku tanpa tujuan yang jelas."
+        },
+        {
+          "id": "C",
+          "text": "Meminta siswa tersebut membantu mengerjakan seluruh tugas teman-temannya."
+        },
+        {
+          "id": "D",
+          "text": "Menghentikan kegiatan belajar siswa tersebut karena sudah mencapai tujuan pembelajaran. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Peserta didik yang sudah menguasai materi tetap membutuhkan tantangan belajar. Pengayaan sebaiknya memperdalam atau memperluas pemahaman, bukan sekadar menambah jumlah pekerjaan."
+    },
+    {
+      "id": "pem-lvl2-17",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Konsistensi Kriteria Penilaian Produk",
+      "prompt": "Ibu Rani memberikan pilihan produk akhir pada pembelajaran ekosistem. Siswa dapat membuat poster, laporan tertulis, atau presentasi. Namun, ia masih merasa kesulitan menentukan cara menilai produk yang berbeda tersebut. Apa yang sebaiknya dilakukan Ibu Rani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menilai produk berdasarkan tingkat kerumitan pembuatannya tanpa memperhatikan isi materi."
+        },
+        {
+          "id": "B",
+          "text": "Menggunakan rubrik yang memiliki indikator kompetensi sama, seperti ketepatan konsep, kelengkapan informasi, dan kemampuan menjelaskan hubungan dalam ekosistem."
+        },
+        {
+          "id": "C",
+          "text": "Memberikan nilai tertinggi kepada produk yang menggunakan media paling menarik."
+        },
+        {
+          "id": "D",
+          "text": "Menentukan standar penilaian yang berbeda sepenuhnya untuk setiap bentuk produk tanpa menghubungkannya dengan tujuan pembelajaran. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Walaupun bentuk produk berbeda, penilaian tetap perlu mengacu pada tujuan pembelajaran dan kompetensi yang sama. Rubrik membantu menjaga konsistensi penilaian."
+    },
+    {
+      "id": "pem-lvl2-18",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Menyesuaikan Pembelajaran Berdasarkan Kesiapan Belajar",
+      "prompt": "Pak Ilham mengajar Bahasa Indonesia dengan materi menemukan gagasan pokok. Hasil asesmen menunjukkan bahwa sebagian siswa sudah mampu menemukan gagasan pokok secara mandiri, sebagian masih membutuhkan pertanyaan panduan, dan beberapa siswa perlu contoh langsung. Strategi yang paling tepat adalah ...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan materi yang berbeda untuk setiap kelompok tanpa tujuan pembelajaran yang sama."
+        },
+        {
+          "id": "B",
+          "text": "Meminta seluruh siswa menggunakan satu cara pengerjaan agar guru tidak perlu menyiapkan aktivitas tambahan."
+        },
+        {
+          "id": "C",
+          "text": "Memberikan tugas yang paling sulit kepada siswa dengan nilai tinggi dan tugas yang paling mudah kepada siswa dengan nilai rendah sepanjang semester."
+        },
+        {
+          "id": "D",
+          "text": "Menyesuaikan tingkat bantuan dan tantangan berdasarkan kesiapan belajar siswa serta melakukan pemeriksaan pemahaman secara berkala. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Kesiapan belajar dapat menjadi dasar guru dalam menentukan tingkat bantuan dan tantangan. Pengelompokan maupun pemberian tugas perlu dievaluasi secara berkala berdasarkan perkembangan siswa."
+    },
+    {
+      "id": "pem-lvl2-19",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Mengevaluasi Keberhasilan Diferensiasi",
+      "prompt": "Setelah menerapkan pembelajaran berdiferensiasi, Pak Joko ingin mengetahui apakah strategi yang digunakan sudah membantu siswa memahami materi. Ia memiliki hasil pekerjaan siswa, catatan pengamatan, dan hasil asesmen formatif. Langkah evaluasi manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menilai keberhasilan pembelajaran hanya berdasarkan jumlah siswa yang menyelesaikan tugas lebih cepat."
+        },
+        {
+          "id": "B",
+          "text": "Membandingkan seluruh produk siswa dan menentukan siswa terbaik berdasarkan tampilan hasil pekerjaannya."
+        },
+        {
+          "id": "C",
+          "text": "Menganalisis perkembangan pemahaman setiap siswa berdasarkan tujuan pembelajaran, hasil pekerjaan, dan asesmen, kemudian menentukan perbaikan pembelajaran."
+        },
+        {
+          "id": "D",
+          "text": "Menganggap pembelajaran berhasil apabila seluruh siswa menyukai kegiatan yang diberikan. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Keberhasilan pembelajaran berdiferensiasi perlu dilihat dari perkembangan dan ketercapaian tujuan belajar peserta didik. Hasil asesmen dan pengamatan menjadi dasar untuk menentukan tindak lanjut."
+    },
+    {
+      "id": "pem-lvl2-20",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penerapan Diferensiasi dalam Keterbatasan Sarana",
+      "prompt": "Sebuah sekolah memiliki fasilitas pembelajaran digital yang terbatas. Dalam satu kelas, guru menemukan perbedaan kebutuhan belajar siswa. Beberapa siswa membutuhkan gambar, sebagian membutuhkan penjelasan tertulis, dan sebagian lainnya membutuhkan contoh konkret. Apa yang sebaiknya dilakukan guru?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memanfaatkan media sederhana yang tersedia, seperti gambar cetak, benda di sekitar kelas, teks bacaan, dan diskusi kelompok untuk menyediakan variasi akses belajar."
+        },
+        {
+          "id": "B",
+          "text": "Menunda pembelajaran berdiferensiasi sampai sekolah memiliki fasilitas digital yang lengkap."
+        },
+        {
+          "id": "C",
+          "text": "Menggunakan satu metode ceramah karena keterbatasan fasilitas membuat diferensiasi tidak dapat diterapkan."
+        },
+        {
+          "id": "D",
+          "text": "Meminta seluruh siswa membawa perangkat digital masing-masing meskipun tidak semua siswa memilikinya. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Pembelajaran berdiferensiasi tidak selalu membutuhkan teknologi atau fasilitas mahal. Guru dapat memanfaatkan sumber belajar sederhana dan lingkungan sekitar untuk menyesuaikan pembelajaran."
+    },
+    {
+      "id": "pem-lvl3-21",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Studi Kasus",
+      "prompt": "Ibu Rina mengajar IPAS kelas VI dengan materi pelestarian lingkungan. Hasil asesmen diagnostik menunjukkan bahwa sebagian siswa belum mampu mengidentifikasi penyebab pencemaran lingkungan, sebagian sudah dapat menjelaskan dampaknya, sedangkan siswa lainnya mampu menganalisis hubungan antara aktivitas manusia dan kerusakan lingkungan. Ibu Rina ingin merancang pembelajaran yang memberikan kesempatan kepada seluruh siswa mencapai tujuan pembelajaran melalui kegiatan yang sesuai dengan kesiapan masing-masing. Rancangan pembelajaran manakah yang paling tepat diterapkan Ibu Rina?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan materi dengan tingkat kesulitan berbeda kepada setiap kelompok, menetapkan kompetensi akhir yang berbeda, dan menggunakan bentuk penilaian yang berbeda tanpa menghubungkan seluruh kegiatan pada tujuan pembelajaran yang sama."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan materi, aktivitas, serta tugas yang sama kepada seluruh siswa karena penggunaan hasil asesmen diagnostik dapat mempersulit penyusunan perencanaan pembelajaran dan pengelolaan kelas."
+        },
+        {
+          "id": "C",
+          "text": "Menetapkan tujuan pembelajaran mengenai pelestarian lingkungan yang sama, menyediakan teks dan infografis sesuai kebutuhan akses materi, mengatur kegiatan melalui diskusi terbimbing dan analisis kasus berdasarkan kesiapan siswa, serta memberikan pilihan poster, laporan, atau presentasi dengan rubrik penilaian yang mengukur kompetensi yang sama. Hasil asesmen formatif digunakan untuk menyesuaikan pendampingan berikutnya."
+        },
+        {
+          "id": "D",
+          "text": "Membuat rancangan pembelajaran individual yang sepenuhnya berbeda bagi setiap siswa, mulai dari tujuan, materi, aktivitas, produk, hingga penilaian, sehingga seluruh kebutuhan dapat dipenuhi secara terpisah. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Rancangan ini menghubungkan hasil asesmen dengan penyesuaian konten, proses, dan produk. Guru tetap mengarahkan pembelajaran pada tujuan yang telah ditentukan, memberikan dukungan sesuai kebutuhan, dan menggunakan hasil asesmen formatif untuk memperbaiki kegiatan selanjutnya."
+    },
+    {
+      "id": "pem-lvl3-22",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Perencanaan Terpadu Diferensiasi Konten, Proses, dan Produk",
+      "prompt": "Seorang guru akan mengajarkan materi tentang pelestarian lingkungan. Hasil asesmen diagnostik menunjukkan bahwa sebagian peserta didik belum mampu mengidentifikasi penyebab pencemaran, sebagian sudah dapat menjelaskan dampaknya, sedangkan peserta didik lainnya mampu menganalisis hubungan antara aktivitas manusia dan kerusakan lingkungan. Guru ingin menyusun pembelajaran yang dapat mengakomodasi perbedaan kebutuhan tersebut. Rancangan pembelajaran manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan materi dan tujuan pembelajaran yang berbeda untuk setiap kelompok serta menggunakan standar penilaian yang tidak sama karena kemampuan awal peserta didik berbeda."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan materi, aktivitas, dan tugas yang sama kepada seluruh peserta didik karena pembelajaran berdiferensiasi dianggap terlalu sulit diterapkan dalam kelas."
+        },
+        {
+          "id": "C",
+          "text": "Menetapkan tujuan pembelajaran yang jelas, menyediakan sumber belajar yang bervariasi sesuai kebutuhan akses informasi, mengatur aktivitas dan pendampingan berdasarkan kesiapan peserta didik, serta memberikan pilihan produk dengan rubrik yang mengukur kompetensi yang sama. Guru juga menggunakan asesmen formatif untuk menyesuaikan pembelajaran berikutnya."
+        },
+        {
+          "id": "D",
+          "text": "Membuat rancangan pembelajaran yang sepenuhnya berbeda bagi setiap peserta didik, mulai dari tujuan, materi, aktivitas, hingga penilaian, tanpa menghubungkan seluruh kegiatan dengan tujuan pembelajaran bersama. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Pembelajaran berdiferensiasi perlu dirancang secara terpadu melalui tiga pilar utama, yaitu konten, proses, dan produk. Guru menggunakan asesmen untuk mengenali kebutuhan peserta didik, memberikan penyesuaian yang relevan, dan tetap mengarahkan pembelajaran pada tujuan yang telah ditetapkan. Asesmen formatif juga digunakan untuk melihat perkembangan dan menentukan tindak lanjut."
+    },
+    {
+      "id": "pem-lvl3-23",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Analisis Perencanaan Pembelajaran Berdiferensiasi",
+      "prompt": "Ibu Lestari akan mengajarkan materi perubahan lingkungan kepada siswa kelas VI. Hasil asesmen diagnostik menunjukkan tiga kondisi berbeda. Sebagian siswa belum memahami penyebab perubahan lingkungan, sebagian sudah dapat menjelaskan dampaknya, sedangkan siswa lainnya mampu menganalisis solusi untuk mengatasi permasalahan lingkungan.Ibu Lestari ingin menyusun pembelajaran yang mencakup diferensiasi konten, proses, dan produk. Rancangan manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan tujuan pembelajaran yang berbeda kepada setiap kelompok, kemudian menggunakan penilaian yang tidak saling berhubungan."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan satu jenis materi dan aktivitas kepada seluruh siswa agar guru dapat menjaga keseragaman kegiatan."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan sumber informasi yang bervariasi, mengatur aktivitas berdasarkan kesiapan siswa, memberikan pilihan produk, dan menggunakan rubrik yang mengukur pemahaman tentang perubahan lingkungan berdasarkan tujuan pembelajaran yang sama."
+        },
+        {
+          "id": "D",
+          "text": "Membuat pembelajaran individual sepenuhnya berbeda untuk setiap siswa, termasuk menentukan kompetensi akhir yang berbeda tanpa mempertimbangkan tujuan pembelajaran kelas. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Pembelajaran berdiferensiasi perlu menghubungkan hasil asesmen dengan penyesuaian konten, proses, dan produk. Perbedaan kegiatan tetap diarahkan pada tujuan pembelajaran yang telah ditetapkan."
+    },
+    {
+      "id": "pem-lvl3-24",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menyesuaikan Pembelajaran Berdasarkan Perkembangan Siswa",
+      "prompt": "Pak Adi menerapkan pembelajaran berdiferensiasi pada materi keliling dan luas bangun datar. Pada awal pembelajaran, ia membagi siswa ke dalam tiga kelompok berdasarkan kesiapan belajar. Setelah beberapa kegiatan, hasil asesmen formatif menunjukkan bahwa beberapa siswa dari kelompok yang awalnya membutuhkan bantuan sudah mampu mengerjakan soal secara mandiri. Sebaliknya, beberapa siswa yang awalnya sudah menguasai konsep mulai mengalami kesulitan ketika mengerjakan soal cerita. Tindakan terbaik yang perlu dilakukan Pak Adi adalah...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengatur ulang kelompok dan bentuk pendampingan berdasarkan hasil asesmen terbaru serta memberikan kesempatan kepada siswa untuk memperoleh tantangan atau bantuan sesuai kebutuhan saat ini."
+        },
+        {
+          "id": "B",
+          "text": "Mempertahankan kelompok awal agar siswa tidak mengalami perubahan pola belajar."
+        },
+        {
+          "id": "C",
+          "text": "Memindahkan seluruh siswa yang berhasil ke kelompok paling tinggi tanpa memeriksa pemahaman mereka terhadap materi berikutnya."
+        },
+        {
+          "id": "D",
+          "text": "Mengulang seluruh materi dari awal karena hasil asesmen menunjukkan kemampuan siswa tidak sama. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Kebutuhan belajar peserta didik dapat berubah seiring perkembangan pembelajaran. Guru perlu menggunakan asesmen secara berkelanjutan dan menyesuaikan kelompok, aktivitas, serta pendampingan."
+    },
+    {
+      "id": "pem-lvl3-25",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengembangkan Pembelajaran bagi Siswa dengan Kesiapan Tinggi",
+      "prompt": "Dalam pembelajaran IPAS tentang rantai makanan, beberapa siswa telah menguasai materi lebih cepat dibandingkan teman-temannya. Mereka mulai kehilangan ketertarikan karena aktivitas yang diberikan terlalu mudah. Guru ingin tetap memberikan pembelajaran yang bermakna tanpa mengabaikan siswa lainnya. Strategi manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meminta siswa tersebut menjadi asisten guru sepanjang pembelajaran agar tidak merasa bosan."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan tugas yang sama dengan jumlah lebih banyak agar mereka tetap sibuk."
+        },
+        {
+          "id": "C",
+          "text": "Meminta siswa mengulang seluruh materi dari awal untuk memperkuat pemahaman."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan kegiatan pengayaan berupa analisis dampak perubahan populasi salah satu organisme terhadap keseimbangan ekosistem dan meminta siswa menyampaikan alasan berdasarkan konsep yang dipelajari. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Diferensiasi juga perlu memperhatikan peserta didik dengan kesiapan belajar tinggi. Mereka dapat diberikan tantangan yang mendorong pemikiran lebih mendalam, bukan hanya tambahan pekerjaan yang bersifat repetitif."
+    },
+    {
+      "id": "pem-lvl3-26",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menganalisis Hasil Asesmen untuk Menentukan Strategi",
+      "prompt": "Pada pembelajaran tentang teks narasi, Pak Surya memperoleh hasil asesmen awal berupa nilai tes tertulis, pengamatan aktivitas membaca, dan wawancara singkat. Hasilnya menunjukkan beberapa siswa memiliki nilai tes yang baik, tetapi masih kesulitan menjelaskan isi cerita secara lisan. Sementara itu, terdapat siswa dengan nilai tes sedang yang mampu menyampaikan pemahamannya melalui diskusi. Apa keputusan pembelajaran yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menggunakan nilai tes tertulis sebagai satu-satunya dasar pengelompokan karena hasil tersebut lebih mudah dibandingkan."
+        },
+        {
+          "id": "B",
+          "text": "Menggabungkan informasi dari berbagai hasil asesmen untuk mengenali kebutuhan siswa secara lebih menyeluruh, kemudian merancang aktivitas dan pendampingan yang sesuai.Menempatkan siswa dengan kemampuan berbicara baik ke kelompok tinggi dan siswa lainnya ke kelompok rendah."
+        },
+        {
+          "id": "C",
+          "text": "Memberikan materi yang sama kepada seluruh siswa karena hasil asesmen yang berbeda menunjukkan bahwa kemampuan mereka sulit dipetakan."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan materi yang sama kepada seluruh siswa karena hasil asesmen yang berbeda menunjukkan bahwa kemampuan mereka sulit dipetakan. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Guru sebaiknya tidak menentukan kebutuhan belajar hanya berdasarkan satu jenis asesmen. Informasi dari tes, observasi, dan komunikasi dengan siswa dapat memberikan gambaran yang lebih menyeluruh."
+    },
+    {
+      "id": "pem-lvl3-27",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menjaga Validitas Penilaian Produk",
+      "prompt": "Ibu Fitri memberikan tugas akhir tentang pelestarian lingkungan. Siswa dapat membuat poster, laporan, atau video presentasi. Ketika menilai hasilnya, Ibu Fitri memberikan nilai lebih tinggi kepada siswa yang membuat video karena dianggap membutuhkan keterampilan lebih kompleks dibandingkan poster. Apa yang sebaiknya dilakukan Ibu Fitri?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mempertahankan penilaian tersebut karena produk yang lebih sulit dibuat seharusnya memperoleh nilai lebih tinggi."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan nilai yang sama kepada seluruh siswa tanpa memeriksa isi produk."
+        },
+        {
+          "id": "C",
+          "text": "Menilai semua produk berdasarkan kompetensi yang ditargetkan, seperti ketepatan informasi, pemahaman masalah lingkungan, dan kelayakan solusi yang disampaikan."
+        },
+        {
+          "id": "D",
+          "text": "Mengubah seluruh tugas menjadi laporan tertulis agar guru lebih mudah menentukan nilai. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Penilaian produk harus mengukur kompetensi yang menjadi tujuan pembelajaran, bukan hanya bentuk, tampilan, atau tingkat kerumitan media yang digunakan."
+    },
+    {
+      "id": "pem-lvl3-28",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengatasi Hambatan Pelaksanaan Diferensiasi",
+      "prompt": "Pak Reza mengajar kelas dengan jumlah siswa yang cukup banyak. Ia menemukan bahwa kebutuhan belajar siswa beragam, tetapi waktu pembelajaran dan fasilitas yang dimiliki terbatas. Ia khawatir pembelajaran berdiferensiasi mengharuskannya membuat rencana individual untuk setiap siswa. Tindakan yang paling realistis dan tepat adalah ...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyusun beberapa variasi aktivitas dan bentuk pendampingan berdasarkan kebutuhan belajar yang ditemukan, menggunakan pengelompokan fleksibel, serta memanfaatkan media yang tersedia."
+        },
+        {
+          "id": "B",
+          "text": "Menghentikan penerapan pembelajaran berdiferensiasi karena jumlah siswa terlalu banyak."
+        },
+        {
+          "id": "C",
+          "text": "Membuat satu rencana pembelajaran individual untuk setiap siswa tanpa mempertimbangkan kemampuan pengelolaan kelas."
+        },
+        {
+          "id": "D",
+          "text": "Memusatkan pembelajaran pada siswa yang paling cepat memahami materi agar target pembelajaran dapat diselesaikan tepat waktu. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Pembelajaran berdiferensiasi tidak mengharuskan guru membuat pembelajaran yang sepenuhnya berbeda untuk setiap individu. Guru dapat menggunakan kelompok fleksibel, aktivitas bertingkat, serta sumber belajar sederhana."
+    },
+    {
+      "id": "pem-lvl3-29",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengintegrasikan Tiga Pilar Diferensiasi",
+      "prompt": "Dalam pembelajaran tentang sistem pencernaan manusia, Ibu Maya telah menyediakan materi berupa bacaan, gambar organ, dan video. Namun, semua siswa masih diminta melakukan aktivitas yang sama dan menghasilkan laporan tertulis yang sama. Berdasarkan hasil asesmen, beberapa siswa membutuhkan pendampingan dalam memahami urutan proses pencernaan, sedangkan siswa lainnya telah mampu menjelaskan fungsi setiap organ. Apa perbaikan yang paling tepat dilakukan Ibu Maya?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menambahkan lebih banyak sumber bacaan tanpa mengubah aktivitas dan bentuk tugas yang diberikan."
+        },
+        {
+          "id": "B",
+          "text": "Membuat tujuan pembelajaran berbeda untuk setiap siswa berdasarkan hasil asesmen awal."
+        },
+        {
+          "id": "C",
+          "text": "Meminta seluruh siswa mengerjakan laporan dengan jumlah halaman yang berbeda berdasarkan kemampuan masing-masing."
+        },
+        {
+          "id": "D",
+          "text": "Mempertahankan variasi sumber belajar, menyesuaikan aktivitas dan pendampingan berdasarkan kesiapan siswa, serta memberikan pilihan bentuk produk yang tetap mengukur pemahaman sistem pencernaan. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Diferensiasi konten saja belum mencakup seluruh aspek pembelajaran berdiferensiasi. Guru juga perlu memperhatikan proses dan produk agar kebutuhan belajar peserta didik dapat diakomodasi secara lebih menyeluruh."
+    },
+    {
+      "id": "pem-lvl3-30",
+      "category": "Pembelajaran Berdiferensiasi",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengevaluasi dan Memperbaiki Pembelajaran Berdiferensiasi",
+      "prompt": "Setelah satu semester menerapkan pembelajaran berdiferensiasi, Bu Ratna ingin mengevaluasi keberhasilannya. Ia menemukan bahwa keterlibatan siswa meningkat, tetapi beberapa siswa masih belum mencapai tujuan pembelajaran. Sementara itu, sebagian siswa sudah mampu menguasai materi lebih awal. Langkah tindak lanjut manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyimpulkan bahwa pembelajaran sudah berhasil karena sebagian besar siswa terlihat aktif."
+        },
+        {
+          "id": "B",
+          "text": "Menganalisis hasil asesmen dan perkembangan setiap siswa, mengidentifikasi bagian pembelajaran yang belum efektif, serta memperbaiki konten, proses, dan produk untuk pembelajaran selanjutnya."
+        },
+        {
+          "id": "C",
+          "text": "Menghentikan pembelajaran berdiferensiasi karena belum seluruh siswa memperoleh hasil yang sama."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan tugas tambahan kepada seluruh siswa tanpa mempertimbangkan hasil evaluasi sebelumnya. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Penerapan diferensiasi memperhatikan kesiapan dan akses belajar."
+    }
+  ],
+  "kategori2": [
+    {
+      "id": "pem-lvl1-1",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Aksesibilitas Pembelajaran",
+      "prompt": "Pak Dedi mengajar IPAS kelas IV dengan materi bagian-bagian tumbuhan. Di kelasnya terdapat seorang siswa bernama Rafi (nama samaran) yang memiliki hambatan pendengaran. Berdasarkan profil kebutuhan belajarnya, Rafi lebih mudah memahami penjelasan melalui gambar, tulisan, dan demonstrasi visual. Namun, selama ini Pak Dedi lebih banyak menjelaskan materi secara lisan sambil sesekali menulis poin penting di papan tulis. Rancangan pembelajaran manakah yang paling tepat diterapkan Pak Dedi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tetap menggunakan penjelasan lisan sebagai metode utama, kemudian meminta Rafi menyalin catatan teman sebangkunya agar memperoleh informasi yang sama dengan siswa lainnya."
+        },
+        {
+          "id": "B",
+          "text": "Menyajikan materi melalui gambar bagian tumbuhan yang dilengkapi label dan keterangan tertulis, menggunakan video dengan subtitle, serta demonstrasi langsung. Guru memastikan posisi dan arah wajahnya mudah dilihat Rafi ketika memberikan penjelasan, sekaligus melibatkan Rafi dalam kegiatan pengamatan dan diskusi kelompok dengan dukungan komunikasi yang sesuai."
+        },
+        {
+          "id": "C",
+          "text": "Memindahkan Rafi ke kelompok khusus dan memberikan lembar kerja berupa kegiatan mewarnai gambar bagian tumbuhan, sedangkan siswa lainnya tetap melakukan pengamatan dan diskusi mengenai fungsi setiap bagian."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan tugas membaca buku secara mandiri kepada Rafi selama guru menjelaskan materi kepada siswa lainnya, kemudian menilai Rafi hanya berdasarkan kelengkapan gambar yang diwarnainya. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Guru perlu menyediakan akses informasi melalui media visual dan tertulis, memastikan komunikasi dapat diakses, serta tetap melibatkan peserta didik dalam kegiatan pembelajaran. Hambatan pendengaran tidak berarti siswa tidak mampu memahami materi atau harus dipisahkan dari kegiatan kelas."
+    },
+    {
+      "id": "pem-lvl1-2",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Adaptasi Media Pembelajaran",
+      "prompt": "Ibu Lina mengajar Matematika kelas III dengan materi bangun datar. Di kelasnya terdapat seorang siswa bernama Fajar (nama samaran) yang memiliki hambatan penglihatan berupa low vision. Berdasarkan profil kebutuhannya, Fajar lebih mudah mengenali bentuk dan perbedaan bangun datar melalui objek berukuran cukup besar, warna dengan kontras yang jelas, serta bentuk yang dapat diraba. Namun, Ibu Lina selama ini menggunakan gambar-gambar kecil pada lembar kerja yang sama untuk seluruh siswa. Rancangan pembelajaran manakah yang paling tepat diterapkan Ibu Lina?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Tetap menggunakan lembar kerja bergambar berukuran kecil seperti siswa lainnya, kemudian meminta teman sebangku Fajar membacakan nama setiap bangun datar yang ditunjukkan guru."
+        },
+        {
+          "id": "B",
+          "text": "Mengizinkan Fajar hanya mendengarkan penjelasan guru tanpa mengikuti kegiatan identifikasi bangun datar karena kegiatan pengamatan visual dianggap kurang sesuai untuk dirinya."
+        },
+        {
+          "id": "C",
+          "text": "Meminta Fajar mengerjakan latihan di ruang terpisah menggunakan materi yang berbeda, sedangkan siswa lainnya melakukan kegiatan mengidentifikasi bentuk bangun datar melalui gambar."
+        },
+        {
+          "id": "D",
+          "text": "Menyediakan gambar bangun datar dengan ukuran lebih besar dan kontras yang jelas, menggunakan model bangun datar yang dapat diraba, menjelaskan karakteristik bentuk secara lisan, serta mengatur posisi belajar Fajar agar dapat mengakses media dengan lebih mudah. Fajar tetap mengikuti kegiatan pengamatan dan pengelompokan bangun datar bersama teman-temannya. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Media perlu disesuaikan dengan kemampuan penglihatan peserta didik. Penggunaan bahan berukuran besar, kontras yang jelas, pengalaman taktil, dan penjelasan verbal dapat membantu akses terhadap materi tanpa menghilangkan kesempatan siswa untuk terlibat dalam pembelajaran bersama."
+    },
+    {
+      "id": "pem-lvl1-3",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Diferensiasi Konten",
+      "prompt": "Seorang guru mengajarkan materi tentang ekosistem. Setelah melakukan asesmen awal, guru menemukan bahwa peserta didik memiliki kebutuhan yang berbeda dalam mengakses informasi. Sebagian lebih mudah memahami materi melalui gambar dan diagram, sebagian lainnya terbantu dengan bacaan, sedangkan peserta didik yang sudah memahami konsep dasar membutuhkan informasi pengayaan. Selama ini, guru hanya menggunakan satu buku sebagai sumber belajar seluruh peserta didik. Rancangan pembelajaran manakah yang paling tepat diterapkan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan buku yang sama kepada seluruh peserta didik dan meminta mereka mempelajari materi dengan cara yang seragam."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan materi dan tujuan pembelajaran yang berbeda sepenuhnya berdasarkan kemampuan peserta didik sehingga setiap kelompok memiliki kompetensi akhir yang tidak sama."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan beberapa sumber belajar, seperti diagram, teks penjelasan, gambar, dan bacaan pengayaan. Seluruh peserta didik tetap mempelajari konsep dan tujuan pembelajaran yang sama, tetapi dapat mengakses materi melalui sumber yang sesuai dengan kebutuhannya."
+        },
+        {
+          "id": "D",
+          "text": "Membebaskan peserta didik memilih topik apa pun yang ingin dipelajari tanpa menghubungkannya dengan tujuan pembelajaran. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Diferensiasi konten berkaitan dengan penyesuaian materi dan cara peserta didik mengakses informasi. Guru dapat menyediakan sumber belajar yang bervariasi tanpa harus mengubah tujuan pembelajaran. Diferensiasi bukan berarti setiap kelompok harus mempelajari kompetensi yang berbeda."
+    },
+    {
+      "id": "pem-lvl1-4",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Diferensiasi Proses",
+      "prompt": "Dalam suatu pembelajaran, guru menemukan bahwa sebagian peserta didik membutuhkan contoh konkret dan pendampingan bertahap untuk memahami materi. Sebagian lainnya sudah mampu mengerjakan latihan dengan sedikit bantuan, sedangkan peserta didik lainnya dapat menyelesaikan persoalan secara mandiri. Strategi diferensiasi proses manakah yang paling tepat dilakukan guru?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan aktivitas dan tingkat pendampingan yang sama kepada seluruh peserta didik agar tidak terjadi perbedaan perlakuan."
+        },
+        {
+          "id": "B",
+          "text": "Membuat pembelajaran individual yang sepenuhnya berbeda untuk setiap peserta didik sehingga guru harus menyiapkan aktivitas khusus bagi masing-masing orang."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan aktivitas dan pendampingan berdasarkan kebutuhan belajar, kemudian melakukan pemeriksaan pemahaman untuk menyesuaikan kembali bantuan atau tantangan yang diberikan."
+        },
+        {
+          "id": "D",
+          "text": "Membagi peserta didik berdasarkan hasil asesmen awal dan mempertahankan kelompok tersebut selama satu semester agar pembelajaran lebih mudah dikelola. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Diferensiasi proses berhubungan dengan penyesuaian aktivitas, strategi, dan pendampingan selama peserta didik mempelajari materi. Guru tidak harus membuat aktivitas yang sepenuhnya berbeda untuk setiap individu. Pengelompokan juga sebaiknya fleksibel dan dapat berubah sesuai perkembangan belajar."
+    },
+    {
+      "id": "pem-lvl1-5",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Akses Informasi bagi Peserta Didik dengan Hambatan Pendengaran",
+      "prompt": "Bu Siska mengajar Bahasa Indonesia kelas IV dengan materi cerita rakyat. Di kelasnya terdapat peserta didik dengan hambatan pendengaran yang membutuhkan dukungan visual untuk memahami informasi. Selama pembelajaran, guru biasanya hanya membacakan cerita secara lisan. Apa yang sebaiknya dilakukan Bu Siska?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyajikan cerita melalui teks tertulis, gambar pendukung, dan video dengan teks terjemahan atau subtitle yang sesuai, serta memastikan instruksi pembelajaran dapat dipahami."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik tersebut membaca buku secara mandiri tanpa mengikuti kegiatan kelas."
+        },
+        {
+          "id": "C",
+          "text": "Mengurangi materi yang diberikan karena peserta didik dengan hambatan pendengaran dianggap sulit memahami cerita."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sebangkunya mengerjakan seluruh tugas dan menjelaskan hasilnya setelah pembelajaran selesai. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Guru perlu menyediakan akses informasi yang sesuai dengan kebutuhan komunikasi peserta didik. Dukungan visual dan tertulis dapat membantu peserta didik memahami materi sekaligus tetap berpartisipasi dalam pembelajaran."
+    },
+    {
+      "id": "pem-lvl1-6",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Penyesuaian Media bagi Peserta Didik dengan Hambatan Penglihatan",
+      "prompt": "Pak Anton mengajar Matematika tentang bangun ruang. Terdapat seorang peserta didik dengan hambatan penglihatan yang mengalami kesulitan mengenali gambar bangun ruang berukuran kecil pada buku pelajaran. Media manakah yang paling tepat digunakan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan soal yang lebih sedikit tanpa menggunakan media tambahan."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik hanya mendengarkan penjelasan guru tanpa mengikuti kegiatan."
+        },
+        {
+          "id": "C",
+          "text": "Memisahkan peserta didik dari kelompok agar dapat mengerjakan tugas secara mandiri."
+        },
+        {
+          "id": "D",
+          "text": "Menyediakan model bangun ruang yang dapat diraba, menggunakan ukuran media yang sesuai, dan memberikan penjelasan mengenai karakteristik setiap bangun ruang. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Guru dapat menyesuaikan media pembelajaran melalui benda konkret, pengalaman taktil, dan penjelasan verbal agar peserta didik dapat mengakses materi sesuai kebutuhannya."
+    },
+    {
+      "id": "pem-lvl1-7",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Penyesuaian Instruksi bagi Peserta Didik Autistik",
+      "prompt": "Dalam pembelajaran kelompok, Ibu Wulan menemukan seorang peserta didik autistik yang membutuhkan instruksi jelas dan urutan kegiatan yang terstruktur. Peserta didik tersebut terlihat kebingungan ketika guru langsung mengubah aktivitas tanpa pemberitahuan. Apa tindakan yang sebaiknya dilakukan Ibu Wulan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meminta peserta didik mengikuti perubahan kegiatan secara spontan agar terbiasa dengan situasi yang tidak terduga."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan jadwal visual, instruksi secara bertahap, serta pemberitahuan sebelum pergantian kegiatan."
+        },
+        {
+          "id": "C",
+          "text": "Mengeluarkan peserta didik dari kegiatan kelompok agar pembelajaran berjalan lebih cepat."
+        },
+        {
+          "id": "D",
+          "text": "Membiarkan teman sekelompoknya mengambil alih seluruh tugas yang diberikan. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Peserta didik autistik dapat memiliki kebutuhan yang berbeda-beda. Guru perlu memahami profil kebutuhan individual dan memberikan struktur kegiatan yang sesuai, bukan menerapkan asumsi yang sama kepada semua peserta didik autistik."
+    },
+    {
+      "id": "pem-lvl1-8",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Aksesibilitas Lingkungan Belajar",
+      "prompt": "Bu Rika mengajar di kelas yang memiliki seorang peserta didik pengguna kursi roda. Ketika melakukan kegiatan kelompok, meja yang digunakan terlalu tinggi dan beberapa bahan pembelajaran sulit dijangkau oleh peserta didik tersebut. Apa tindakan yang tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Meminta peserta didik mengamati kegiatan dari tempat duduk tanpa ikut terlibat."
+        },
+        {
+          "id": "B",
+          "text": "Memindahkan peserta didik ke ruangan lain agar kegiatan kelompok tidak terganggu."
+        },
+        {
+          "id": "C",
+          "text": "Menyesuaikan posisi meja dan bahan pembelajaran agar dapat dijangkau, serta memastikan peserta didik tetap memperoleh peran aktif dalam kelompok."
+        },
+        {
+          "id": "D",
+          "text": "Mengganti seluruh kegiatan peserta didik dengan tugas tertulis yang lebih mudah. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Aksesibilitas lingkungan merupakan bagian penting dalam pembelajaran inklusif. Peserta didik dengan hambatan fisik perlu memperoleh kesempatan untuk terlibat aktif melalui penyesuaian lingkungan dan aktivitas."
+    },
+    {
+      "id": "pem-lvl1-9",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Penyesuaian Bahan Bacaan",
+      "prompt": "Pak Danu mengajar IPAS dengan materi jenis-jenis hewan. Seorang peserta didik mengalami kesulitan membaca teks yang terlalu padat dan membutuhkan waktu lebih lama untuk memahami informasi tertulis. Guru ingin memastikan peserta didik tetap memahami materi. Strategi yang paling tepat adalah ...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyediakan teks dengan tata letak yang lebih mudah dibaca, membagi informasi menjadi bagian-bagian yang jelas, serta menggunakan gambar pendukung atau bantuan audio sesuai kebutuhan peserta didik."
+        },
+        {
+          "id": "B",
+          "text": "Mengurangi seluruh isi materi agar peserta didik hanya mempelajari beberapa nama hewan."
+        },
+        {
+          "id": "C",
+          "text": "Meminta peserta didik mengerjakan tugas lain yang tidak berkaitan dengan materi."
+        },
+        {
+          "id": "D",
+          "text": "Mengharuskan peserta didik membaca dengan kecepatan yang sama seperti teman-temannya tanpa bantuan tambahan. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Penyesuaian bahan bacaan dapat membantu peserta didik mengakses informasi. Guru perlu tetap memperhatikan tujuan pembelajaran agar dukungan yang diberikan tidak menghilangkan kompetensi yang seharusnya dipelajari."
+    },
+    {
+      "id": "pem-lvl1-10",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 1,
+      "levelLabel": "Mudah",
+      "title": "Partisipasi Peserta Didik dalam Kegiatan Kelas",
+      "prompt": "Pada pembelajaran Seni Budaya, Pak Hadi memberikan tugas membuat karya sederhana secara berkelompok. Terdapat seorang peserta didik dengan kebutuhan khusus yang sering hanya menjadi pengamat karena teman-temannya mengambil alih seluruh pekerjaan. Apa yang sebaiknya dilakukan Pak Hadi?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membiarkan kondisi tersebut karena peserta didik sudah berada dalam kelompok."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik mengerjakan tugas secara terpisah agar tidak memperlambat teman- temannya."
+        },
+        {
+          "id": "C",
+          "text": "Meminta teman kelompok mengerjakan seluruh tugas dan mencantumkan nama peserta didik tersebut pada hasil karya."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan peran yang bermakna berdasarkan kemampuan dan kebutuhannya, serta memastikan ia terlibat dalam proses pengambilan keputusan dan kegiatan kelompok. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Pembelajaran inklusif bukan sekadar menempatkan semua peserta didik dalam satu kelas. Guru juga perlu memastikan setiap peserta didik memiliki kesempatan berpartisipasi secara aktif dan bermakna."
+    },
+    {
+      "id": "pem-lvl2-11",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Aktivitas dan Lingkungan",
+      "prompt": "Pak Arif mengajar IPAS kelas V dengan kegiatan proyek pengelompokan sampah organik dan anorganik. Di kelasnya terdapat seorang siswa bernama Naufal (nama samaran) yang merupakan peserta didik autistik. Berdasarkan profil kebutuhan belajarnya, Naufal lebih nyaman dengan instruksi yang jelas, urutan kegiatan yang dapat diprediksi, dan suasana belajar yang tidak terlalu bising. Ia terkadang mengalami kesulitan ketika kegiatan kelompok berubah secara tiba-tiba dan seluruh siswa berbicara bersamaan. Rancangan pembelajaran manakah yang paling tepat diterapkan Pak Arif?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyampaikan urutan kegiatan menggunakan jadwal visual dan instruksi tertulis yang bertahap, memberikan pemberitahuan sebelum pergantian aktivitas, mengatur kegiatan kelompok dengan pembagian peran yang jelas, serta menyediakan alternatif tempat yang lebih tenang ketika diperlukan. Naufal tetap dilibatkan dalam kegiatan kelompok sesuai kenyamanan dan kebutuhan komunikasinya."
+        },
+        {
+          "id": "B",
+          "text": "Mengeluarkan Naufal dari kegiatan kelompok dan memberikan tugas individu di luar kelas agar ia tidak terganggu oleh aktivitas teman-temannya."
+        },
+        {
+          "id": "C",
+          "text": "Meminta Naufal mengikuti seluruh kegiatan kelompok secara spontan tanpa pemberitahuan sebelumnya agar terbiasa menghadapi perubahan situasi dan mampu beradaptasi seperti siswa lainnya."
+        },
+        {
+          "id": "D",
+          "text": "Meminta salah satu siswa mengerjakan seluruh bagian proyek untuk Naufal, sedangkan Naufal cukup mengamati agar tidak mengalami kesulitan ketika kegiatan kelompok berlangsung. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Guru perlu menyesuaikan struktur kegiatan, cara memberikan instruksi, transisi aktivitas, dan kondisi lingkungan berdasarkan kebutuhan individual peserta didik. Penyesuaian tersebut tidak berarti mengeluarkan siswa dari kegiatan sosial atau menghilangkan kesempatan berpartisipasi. Peserta didik autistik memiliki karakteristik dan kebutuhan yang beragam. Karena itu, guru perlu menggunakan informasi hasil identifikasi dan asesmen, bukan menganggap semua peserta didik autistik membutuhkan penanganan yang sama."
+    },
+    {
+      "id": "pem-lvl2-12",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Materi dan Pendampingan",
+      "prompt": "Ibu Tika mengajar Matematika kelas IV dengan materi mengenal nilai uang dan penggunaannya dalam kehidupan sehari-hari. Di kelasnya terdapat seorang siswa bernama Bima (nama samaran) yang memiliki hambatan intelektual. Berdasarkan hasil asesmen dan profil belajarnya, Bima membutuhkan instruksi sederhana secara bertahap, pengulangan, serta penggunaan benda konkret untuk memahami konsep bilangan dan nilai uang. Sementara itu, siswa lainnya sudah mulai mempelajari penyelesaian soal transaksi sederhana. Rancangan pembelajaran manakah yang paling tepat diterapkan Ibu Tika?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan seluruh soal transaksi yang sama kepada Bima tanpa bantuan tambahan agar ia dapat mengikuti target dan kecepatan belajar teman-temannya."
+        },
+        {
+          "id": "B",
+          "text": "Memisahkan Bima dari kelompok belajar dan memberinya tugas mewarnai gambar uang, sementara siswa lain mengerjakan kegiatan mengenali nilai uang dan simulasi jual beli."
+        },
+        {
+          "id": "C",
+          "text": "Menggunakan uang mainan atau benda konkret untuk membantu Bima mengenali nilai uang, memberikan instruksi satu per satu disertai contoh langsung dan pengulangan, serta memberi kesempatan berlatih transaksi sederhana. Bima tetap terlibat dalam kegiatan simulasi jual beli bersama teman-temannya dengan target belajar dan tingkat bantuan yang disusun berdasarkan hasil asesmen individualnya."
+        },
+        {
+          "id": "D",
+          "text": "Menyerahkan seluruh proses belajar Bima kepada temannya dan hanya menilai Bima berdasarkan kemampuan mengikuti kelompok tanpa memberikan pendampingan atau instruksi khusus. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Guru perlu menggunakan media konkret, instruksi bertahap, pengulangan, dan pendampingan yang sesuai dengan kebutuhan peserta didik. Penyesuaian tujuan atau target belajar dapat dilakukan berdasarkan asesmen individual, tetapi peserta didik tetap perlu memperoleh kesempatan berpartisipasi dalam pembelajaran yang bermakna."
+    },
+    {
+      "id": "pem-lvl2-13",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Seorang guru mengajarkan materi tentang nilai uang dan penggunaannya dalam kehidupan",
+      "prompt": "sehari-hari. Di kelasnya terdapat peserta didik dengan hambatan intelektual yang membutuhkan instruksi sederhana, pengulangan, dan penggunaan benda konkret untuk memahami konsep. Sementara itu, peserta didik lainnya sudah mulai mempelajari penyelesaian transaksi sederhana. Rancangan pembelajaran manakah yang paling tepat dilakukan guru?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan seluruh soal transaksi dengan tingkat kesulitan yang sama tanpa bantuan tambahan agar peserta didik tersebut dapat mengikuti kecepatan belajar teman-temannya."
+        },
+        {
+          "id": "B",
+          "text": "Memisahkan peserta didik dari kegiatan kelas dan memberikan tugas mewarnai gambar uang, sementara peserta didik lainnya melakukan simulasi transaksi."
+        },
+        {
+          "id": "C",
+          "text": "Menggunakan benda konkret seperti uang mainan, memberikan instruksi secara bertahap disertai contoh dan pengulangan, serta menyediakan kesempatan untuk berlatih transaksi sederhana. Peserta didik tetap dilibatkan dalam kegiatan bersama dengan target dan tingkat bantuan yang disesuaikan berdasarkan hasil asesmen individual."
+        },
+        {
+          "id": "D",
+          "text": "Menyerahkan seluruh proses pembelajaran kepada teman sekelompok dan menilai peserta didik hanya berdasarkan kemampuannya mengikuti kegiatan kelompok. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Guru dapat menyesuaikan materi, media, instruksi, dan pendampingan berdasarkan kebutuhan individual. Penggunaan benda konkret, pengulangan, dan langkah pembelajaran yang terstruktur dapat membantu peserta didik memahami materi. Penyesuaian target belajar perlu didasarkan pada asesmen, bukan asumsi bahwa semua peserta didik dengan hambatan intelektual memiliki kemampuan yang sama."
+    },
+    {
+      "id": "pem-lvl2-14",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Aktivitas dan Lingkungan bagi Peserta Didik Autistik",
+      "prompt": "Seorang guru mengadakan proyek kelompok. Di kelasnya terdapat peserta didik autistik yang membutuhkan instruksi jelas, urutan kegiatan yang dapat diprediksi, dan lingkungan belajar yang tidak terlalu bising. Peserta didik tersebut terkadang mengalami kesulitan ketika kegiatan berubah secara tiba-tiba atau ketika banyak orang berbicara bersamaan. Rancangan pembelajaran manakah yang paling tepat diterapkan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menyampaikan urutan kegiatan melalui jadwal visual, memberikan instruksi secara bertahap, memberitahukan perubahan kegiatan sebelumnya, membagi peran kelompok dengan jelas, dan menyediakan pilihan tempat yang lebih tenang ketika diperlukan. Peserta didik tetap dilibatkan dalam kegiatan sesuai kebutuhan dan kenyamanannya."
+        },
+        {
+          "id": "B",
+          "text": "Mengeluarkan peserta didik dari kegiatan kelompok dan memberikan tugas individu di luar kelas agar tidak terganggu oleh aktivitas teman-temannya."
+        },
+        {
+          "id": "C",
+          "text": "Meminta peserta didik mengikuti seluruh kegiatan secara spontan tanpa pemberitahuan agar terbiasa menghadapi perubahan situasi."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sekelompok mengerjakan seluruh tugas untuk peserta didik tersebut agar kegiatan dapat berlangsung tanpa hambatan. Kunci Jawaban: A"
+        }
+      ],
+      "explanation": "Penerapan diferensiasi memperhatikan kesiapan dan akses belajar."
+    },
+    {
+      "id": "pem-lvl2-15",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Komunikasi dalam Aktivitas Kelompok",
+      "prompt": "Pak Bima mengajar IPAS kelas V dengan kegiatan diskusi mengenai pencemaran air. Di kelasnya terdapat peserta didik dengan hambatan pendengaran yang dapat berkomunikasi melalui tulisan dan dukungan visual. Namun, kegiatan diskusi biasanya berlangsung dengan banyak siswa berbicara secara bersamaan. Strategi manakah yang paling tepat diterapkan?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengeluarkan peserta didik tersebut dari diskusi dan memberikan tugas tertulis secara terpisah."
+        },
+        {
+          "id": "B",
+          "text": "Meminta teman sekelompoknya menyampaikan seluruh pendapat atas nama peserta didik tersebut."
+        },
+        {
+          "id": "C",
+          "text": "Mengatur diskusi dengan giliran berbicara, menyediakan pertanyaan dan informasi tertulis, menggunakan dukungan komunikasi visual, serta memberikan kesempatan kepada peserta didik untuk menyampaikan pendapatnya."
+        },
+        {
+          "id": "D",
+          "text": "Meminta peserta didik mengikuti diskusi seperti biasa tanpa penyesuaian karena semua siswa memiliki hak yang sama. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Penyesuaian komunikasi diperlukan agar seluruh peserta didik dapat mengikuti kegiatan diskusi. Guru dapat mengatur giliran berbicara dan menyediakan dukungan visual maupun tertulis tanpa menghilangkan kesempatan berpartisipasi."
+    },
+    {
+      "id": "pem-lvl2-16",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Aktivitas bagi Peserta Didik dengan Kebutuhan Pengaturan Perhatian",
+      "prompt": "Ibu Sari mengajar Matematika kelas III. Salah satu peserta didik sering kesulitan mempertahankan perhatian ketika guru memberikan instruksi panjang dan kegiatan berlangsung dalam waktu yang lama. Peserta didik tersebut dapat menyelesaikan tugas dengan lebih baik ketika diberikan arahan singkat dan kegiatan yang terstruktur. Apa strategi yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan hukuman setiap kali peserta didik kehilangan perhatian agar ia terbiasa mengikuti pembelajaran."
+        },
+        {
+          "id": "B",
+          "text": "Membagi instruksi menjadi langkah-langkah singkat, menggunakan pengingat visual, memberikan jeda aktivitas yang sesuai, dan memantau perkembangan pengerjaan tugas."
+        },
+        {
+          "id": "C",
+          "text": "Meminta peserta didik mengerjakan seluruh tugas sendiri di luar kelas."
+        },
+        {
+          "id": "D",
+          "text": "Mengurangi seluruh materi pembelajaran karena peserta didik dianggap tidak mampu mengikuti kegiatan kelas. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Guru dapat menyesuaikan instruksi, durasi aktivitas, dan dukungan belajar berdasarkan kebutuhan peserta didik. Penyesuaian tidak berarti menghilangkan kesempatan belajar atau memberikan hukuman atas kesulitan yang dialami."
+    },
+    {
+      "id": "pem-lvl2-17",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Alternatif Cara Menyampaikan Pemahaman",
+      "prompt": "Pak Dedi mengajar IPAS dengan materi siklus air. Di kelasnya terdapat peserta didik yang mengalami hambatan dalam menyampaikan jawaban secara lisan, tetapi mampu menunjukkan pemahaman melalui gambar, pilihan simbol, dan tulisan sederhana. Bagaimana sebaiknya Pak Dedi melakukan penilaian?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan nilai rendah karena peserta didik tidak dapat menjawab pertanyaan secara lisan."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik menghafalkan penjelasan agar dapat memberikan jawaban seperti teman-temannya."
+        },
+        {
+          "id": "C",
+          "text": "Mengganti penilaian dengan tugas mewarnai yang tidak berkaitan dengan tujuan pembelajaran."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan alternatif cara untuk menunjukkan pemahaman, seperti menyusun gambar urutan siklus air atau menggunakan simbol dan tulisan, selama tetap mengukur kompetensi yang dituju. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Guru perlu memperhatikan apakah kemampuan berbicara merupakan kompetensi yang sedang dinilai atau hanya cara untuk menyampaikan jawaban. Apabila tujuan pembelajaran adalah memahami siklus air, peserta didik dapat diberikan alternatif komunikasi yang sesuai."
+    },
+    {
+      "id": "pem-lvl2-18",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Adaptasi Materi Geografi bagi Peserta Didik dengan Hambatan Penglihatan",
+      "prompt": "Ibu Rina mengajar materi peta Indonesia. Salah satu peserta didik memiliki hambatan penglihatan dan kesulitan membaca informasi pada peta yang dicetak biasa. Guru ingin peserta didik tersebut tetap memahami letak wilayah dan hubungan antardaerah. Strategi yang paling tepat adalah ...",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan tugas yang berbeda dan tidak berkaitan dengan materi peta."
+        },
+        {
+          "id": "B",
+          "text": "Meminta teman sekelompoknya menjelaskan peta tanpa melibatkan peserta didik tersebut dalam kegiatan."
+        },
+        {
+          "id": "C",
+          "text": "Menggunakan peta timbul atau peta dengan penanda taktil, memberikan deskripsi verbal, serta melibatkan peserta didik dalam kegiatan mengidentifikasi wilayah."
+        },
+        {
+          "id": "D",
+          "text": "Meminta peserta didik hanya mendengarkan materi tanpa mengikuti kegiatan pengamatan. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Guru dapat menggunakan media taktil dan deskripsi verbal sebagai alternatif akses terhadap informasi visual. Peserta didik tetap dapat terlibat dalam kegiatan yang mengarah pada tujuan pembelajaran."
+    },
+    {
+      "id": "pem-lvl2-19",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Penyesuaian Lingkungan Psikologis dan Sosial",
+      "prompt": "Dalam pembelajaran Bahasa Indonesia, Ibu Yani meminta siswa mempresentasikan hasil pekerjaannya di depan kelas. Salah satu peserta didik terlihat sangat cemas ketika harus berbicara di hadapan banyak orang, tetapi mampu menunjukkan pemahamannya melalui diskusi kelompok kecil. Apa yang sebaiknya dilakukan Ibu Yani?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan pilihan bentuk penyampaian, misalnya presentasi kelompok kecil atau penjelasan langsung kepada guru, dengan tetap mengukur kompetensi yang menjadi tujuan pembelajaran."
+        },
+        {
+          "id": "B",
+          "text": "Menghapus seluruh tugas presentasi untuk peserta didik tersebut tanpa mempertimbangkan tujuan pembelajaran."
+        },
+        {
+          "id": "C",
+          "text": "Memaksa peserta didik melakukan presentasi di depan kelas agar memiliki kemampuan yang sama dengan teman-temannya."
+        },
+        {
+          "id": "D",
+          "text": "Memberikan nilai berdasarkan keberanian tampil tanpa memperhatikan isi informasi yang disampaikan. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Guru dapat mempertimbangkan kebutuhan emosional dan kenyamanan peserta didik. Bentuk partisipasi dapat disesuaikan selama kompetensi yang dinilai tetap diperhatikan."
+    },
+    {
+      "id": "pem-lvl2-20",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 2,
+      "levelLabel": "Menengah",
+      "title": "Evaluasi Penyesuaian Pembelajaran Inklusif",
+      "prompt": "Pak Hasan telah memberikan penyesuaian pembelajaran kepada seorang peserta didik yang membutuhkan pendampingan khusus. Namun, setelah beberapa pertemuan, peserta didik tersebut masih belum menunjukkan perkembangan yang diharapkan. Apa tindakan yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menghentikan penyesuaian karena strategi yang digunakan belum memberikan hasil."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik mengikuti pembelajaran seperti siswa lainnya tanpa bantuan tambahan."
+        },
+        {
+          "id": "C",
+          "text": "Menyimpulkan bahwa peserta didik tidak mampu mencapai tujuan pembelajaran."
+        },
+        {
+          "id": "D",
+          "text": "Mengevaluasi efektivitas penyesuaian bersama peserta didik dan pihak terkait, memeriksa hambatan yang masih muncul, serta memperbaiki dukungan berdasarkan kebutuhan aktualnya. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Penyesuaian pembelajaran perlu dipantau dan dievaluasi secara berkala. Jika strategi belum efektif, guru perlu mencari penyebab dan menyesuaikan dukungan berdasarkan hasil pengamatan serta informasi dari pihak terkait."
+    },
+    {
+      "id": "pem-lvl3-21",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Aksesibilitas dan Partisipasi",
+      "prompt": "Pak Hendra mengajar IPAS kelas V dengan kegiatan proyek membuat model sederhana siklus air secara berkelompok. Di kelasnya terdapat seorang siswa bernama Beni (nama samaran) yang memiliki hambatan fisik dan menggunakan kursi roda. Berdasarkan profil kebutuhan belajarnya, Beni dapat memahami materi dan menyampaikan gagasannya secara lisan, tetapi mengalami keterbatasan dalam menjangkau alat pada meja yang terlalu tinggi dan melakukan beberapa aktivitas yang memerlukan keterampilan motorik halus. Kegiatan proyek dirancang menggunakan beberapa bahan yang harus dipotong, ditempel, dan disusun oleh siswa. Rancangan pembelajaran manakah yang paling tepat diterapkan Pak Hendra?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memindahkan Beni ke kelompok khusus yang hanya bertugas mengamati proses pembuatan model, sementara teman-temannya menyelesaikan seluruh pekerjaan dan menjelaskan hasilnya kepada Beni setelah proyek selesai."
+        },
+        {
+          "id": "B",
+          "text": "Mengatur lingkungan belajar agar dapat diakses kursi roda, menempatkan bahan pada posisi yang mudah dijangkau, menggunakan alat bantu yang sesuai untuk aktivitas yang sulit dilakukan, dan memberikan peran aktif kepada Beni dalam menentukan susunan model, menjelaskan tahapan siklus air, serta melakukan evaluasi hasil proyek. Penilaian tetap berfokus pada pemahaman konsep siklus air dengan mempertimbangkan cara partisipasi yang aksesibel."
+        },
+        {
+          "id": "C",
+          "text": "Mengganti seluruh kegiatan pembelajaran Beni dengan tugas tertulis yang jauh lebih sederhana dan tidak berkaitan dengan pembuatan model siklus air karena keterbatasan motorik dianggap membuatnya tidak mampu memahami materi proyek."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sekelompok Beni membantu mengerjakan seluruh bagian proyek atas nama Beni tanpa melibatkan Beni dalam pengambilan keputusan, kemudian memberikan nilai kelompok yang sama kepada seluruh anggota. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Hambatan fisik atau motorik tidak otomatis menunjukkan keterbatasan pemahaman terhadap materi. Guru perlu memastikan aksesibilitas lingkungan, alat, dan aktivitas serta memberikan kesempatan kepada peserta didik untuk mengambil peran bermakna. Penilaian harus mengukur kompetensi pembelajaran, bukan semata-mata kemampuan melakukan pekerjaan motorik yang bukan sasaran utama pembelajaran."
+    },
+    {
+      "id": "pem-lvl3-22",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Aksesibilitas dan Partisipasi Peserta Didik dengan Hambatan Fisik",
+      "prompt": "Seorang guru mengadakan proyek kelompok untuk membuat model sederhana tentang siklus air. Di kelasnya terdapat peserta didik dengan hambatan fisik yang menggunakan kursi roda. Peserta didik tersebut mampu memahami materi dan menyampaikan gagasannya secara lisan, tetapi mengalami kesulitan menjangkau alat pada meja yang terlalu tinggi dan melakukan beberapa aktivitas yang membutuhkan keterampilan motorik halus. Rancangan pembelajaran manakah yang paling tepat diterapkan guru?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memindahkan peserta didik ke kelompok khusus yang hanya bertugas mengamati proses pembuatan model, sementara teman-temannya menyelesaikan seluruh pekerjaan."
+        },
+        {
+          "id": "B",
+          "text": "Mengatur lingkungan belajar agar dapat diakses kursi roda, menempatkan bahan pada posisi yang mudah dijangkau, menyediakan alat bantu yang sesuai, dan memberikan peran aktif kepada peserta didik dalam menentukan susunan model, menjelaskan tahapan siklus air, serta mengevaluasi hasil proyek. Penilaian tetap berfokus pada pemahaman konsep dengan mempertimbangkan cara partisipasi yang aksesibel."
+        },
+        {
+          "id": "C",
+          "text": "Mengganti seluruh kegiatan pembelajaran dengan tugas tertulis yang jauh lebih sederhana dan tidak berkaitan dengan proyek karena keterbatasan motorik dianggap membuat peserta didik tidak mampu memahami materi."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sekelompok mengerjakan seluruh bagian proyek atas nama peserta didik tersebut tanpa melibatkannya dalam pengambilan keputusan, kemudian memberikan nilai kelompok yang sama. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Hambatan fisik atau motorik tidak otomatis menunjukkan keterbatasan pemahaman terhadap materi. Guru perlu memastikan aksesibilitas lingkungan, alat, dan aktivitas serta memberi kesempatan kepada peserta didik untuk mengambil peran bermakna. Penilaian seharusnya mengukur kompetensi yang menjadi tujuan pembelajaran, bukan semata- mata kemampuan melakukan aktivitas motorik yang bukan sasaran utama pembelajaran."
+    },
+    {
+      "id": "pem-lvl3-23",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Perencanaan Pembelajaran Inklusif secara Terpadu",
+      "prompt": "Pak Rahmat mengajar IPAS kelas V dengan materi ekosistem. Di kelasnya terdapat peserta didik dengan hambatan pendengaran, peserta didik dengan low vision, dan peserta didik yang membutuhkan instruksi bertahap serta lingkungan belajar yang lebih terstruktur. Sementara itu, peserta didik lainnya memiliki kesiapan belajar yang beragam. Pak Rahmat ingin merancang pembelajaran yang dapat diikuti seluruh peserta didik tanpa memisahkan mereka dari kegiatan kelas. Rancangan manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan kegiatan yang sama kepada seluruh siswa tanpa penyesuaian agar tidak terjadi perbedaan perlakuan."
+        },
+        {
+          "id": "B",
+          "text": "Menyediakan bahan ajar visual, tertulis, dan audio yang dapat diakses sesuai kebutuhan, menggunakan media dengan ukuran serta kontras yang sesuai, menyusun instruksi secara bertahap, dan memberikan pilihan aktivitas berdasarkan kesiapan belajar. Seluruh peserta didik tetap diarahkan pada tujuan pembelajaran yang relevan."
+        },
+        {
+          "id": "C",
+          "text": "Memisahkan seluruh peserta didik berkebutuhan khusus ke dalam kelompok tersendiri dan memberikan materi yang berbeda dari peserta didik lainnya."
+        },
+        {
+          "id": "D",
+          "text": "Membuat tujuan pembelajaran yang sepenuhnya berbeda untuk setiap peserta didik tanpa mempertimbangkan kompetensi yang sedang dipelajari di kelas. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Pembelajaran inklusif perlu dirancang dengan memperhatikan aksesibilitas, partisipasi, dan kebutuhan individual. Guru dapat menggabungkan penyesuaian konten, proses, dan produk agar seluruh peserta didik memperoleh kesempatan belajar yang bermakna."
+    },
+    {
+      "id": "pem-lvl3-24",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menyesuaikan Penilaian tanpa Menghilangkan Kompetensi",
+      "prompt": "Ibu Dina mengajar IPAS dengan materi sistem pernapasan manusia. Terdapat seorang peserta didik dengan hambatan fisik yang mengalami kesulitan melakukan aktivitas menulis dalam waktu lama. Namun, peserta didik tersebut mampu memahami materi dan menjelaskan fungsi organ pernapasan secara lisan. Guru ingin melakukan penilaian terhadap pemahaman konsepnya. Tindakan manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Mengurangi seluruh materi yang harus dipelajari karena peserta didik mengalami hambatan fisik."
+        },
+        {
+          "id": "B",
+          "text": "Memberikan nilai berdasarkan kemampuan menulis agar standar penilaian seluruh kelas tetap sama."
+        },
+        {
+          "id": "C",
+          "text": "Memberikan alternatif cara menjawab, seperti penjelasan lisan, rekaman suara, atau penggunaan diagram berlabel, dengan tetap menggunakan kriteria penilaian yang mengukur pemahaman sistem pernapasan."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sekelas mengerjakan penilaian atas nama peserta didik tersebut. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Penilaian harus mengukur kompetensi yang menjadi tujuan pembelajaran. Jika kemampuan menulis bukan kompetensi utama yang dinilai, guru dapat menyediakan alternatif cara untuk menunjukkan pemahaman tanpa menghilangkan standar kompetensi."
+    },
+    {
+      "id": "pem-lvl3-25",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengatasi Hambatan Partisipasi dalam Kerja Kelompok",
+      "prompt": "Dalam kegiatan proyek membuat poster kebersihan lingkungan, Pak Tono menemukan bahwa seorang peserta didik dengan kebutuhan dukungan khusus selalu mendapatkan bagian yang paling sederhana. Teman-temannya mengambil keputusan dan menyelesaikan hampir seluruh pekerjaan tanpa meminta pendapatnya. Padahal, peserta didik tersebut mampu memberikan ide dan memahami materi proyek. Apa tindakan terbaik yang harus dilakukan Pak Tono?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Membiarkan pembagian tugas tersebut karena kelompok telah menyelesaikan pekerjaan tepat waktu."
+        },
+        {
+          "id": "B",
+          "text": "Memindahkan peserta didik ke kelompok lain yang seluruh anggotanya memiliki kebutuhan serupa."
+        },
+        {
+          "id": "C",
+          "text": "Meminta peserta didik mengamati proses kerja agar tidak mengalami kesulitan selama proyek berlangsung."
+        },
+        {
+          "id": "D",
+          "text": "Membantu kelompok membagi tugas secara lebih adil, memberikan kesempatan kepada peserta didik untuk menyampaikan ide dan mengambil keputusan, serta memastikan peran yang diberikan sesuai dengan kemampuan dan kebutuhannya. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Partisipasi dalam pembelajaran inklusif tidak hanya ditandai dengan kehadiran peserta didik di dalam kelompok. Guru perlu memastikan setiap peserta didik memperoleh peran yang bermakna dan kesempatan untuk menyampaikan gagasan."
+    },
+    {
+      "id": "pem-lvl3-26",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menjamin Aksesibilitas dalam Pembelajaran di Luar Kelas",
+      "prompt": "Ibu Sari merencanakan kegiatan kunjungan belajar ke taman sekolah untuk mengamati jenis tumbuhan. Di kelasnya terdapat peserta didik pengguna kursi roda dan peserta didik yang membutuhkan instruksi visual secara terstruktur. Lokasi pengamatan memiliki beberapa jalur yang tidak mudah dilalui kursi roda, sedangkan kegiatan dirancang tanpa panduan tertulis. Apa perencanaan yang paling tepat dilakukan Ibu Sari?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memastikan jalur pengamatan dapat diakses, menyediakan alternatif area pengamatan yang setara, menyiapkan panduan tertulis atau visual, serta mengatur peran setiap peserta didik dalam kegiatan observasi."
+        },
+        {
+          "id": "B",
+          "text": "Meminta peserta didik pengguna kursi roda tetap berada di kelas dan mengerjakan tugas dari buku."
+        },
+        {
+          "id": "C",
+          "text": "Menghapus kegiatan pengamatan dan menggantinya dengan ceramah agar seluruh peserta didik melakukan aktivitas yang sama."
+        },
+        {
+          "id": "D",
+          "text": "Membiarkan peserta didik memilih untuk tidak mengikuti kegiatan apabila mengalami kesulitan mengakses lokasi. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Aksesibilitas perlu dipertimbangkan sejak tahap perencanaan, bukan hanya ketika hambatan muncul. Guru perlu memastikan lingkungan, petunjuk, dan aktivitas dapat diakses seluruh peserta didik melalui penyesuaian yang relevan."
+    },
+    {
+      "id": "pem-lvl3-27",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengakomodasi Kekuatan dan Hambatan Belajar secara Bersamaan",
+      "prompt": "Pak Agus mengajar Bahasa Indonesia. Salah seorang peserta didik memiliki kemampuan memahami isi cerita yang sangat baik, tetapi mengalami kesulitan dalam membaca teks panjang secara mandiri. Guru mengetahui bahwa peserta didik tersebut membutuhkan dukungan untuk mengakses bacaan sekaligus tetap memerlukan tantangan intelektual. Strategi manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan cerita yang jauh lebih sederhana karena peserta didik masih mengalami kesulitan membaca."
+        },
+        {
+          "id": "B",
+          "text": "Menggunakan teks dengan dukungan akses yang sesuai, seperti pembagian paragraf dan bantuan audio jika sesuai dengan tujuan pembelajaran, sekaligus menyediakan pertanyaan analisis yang menantang berdasarkan kemampuan pemahamannya."
+        },
+        {
+          "id": "C",
+          "text": "Membebaskan peserta didik dari seluruh kegiatan membaca dan menggantinya dengan tugas menggambar."
+        },
+        {
+          "id": "D",
+          "text": "Meminta peserta didik mengerjakan materi tingkat dasar saja sampai seluruh hambatan membaca dapat diatasi. Kunci jawaban: B"
+        }
+      ],
+      "explanation": "Guru perlu melihat kekuatan dan kebutuhan peserta didik secara bersamaan. Hambatan dalam mengakses teks tidak selalu menunjukkan bahwa peserta didik membutuhkan materi yang lebih rendah tingkat pemahamannya."
+    },
+    {
+      "id": "pem-lvl3-28",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Kolaborasi dalam Menentukan Penyesuaian Pembelajaran",
+      "prompt": "Bu Nita mengajar kelas inklusif dan memiliki seorang peserta didik dengan kebutuhan dukungan tertentu. Ia memperoleh informasi dari orang tua, hasil pengamatan di kelas, serta rekomendasi dari tenaga profesional yang mendampingi peserta didik tersebut. Beberapa informasi menunjukkan kebutuhan dukungan yang berbeda dalam kegiatan pembelajaran. Apa langkah yang sebaiknya dilakukan Bu Nita?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Menggunakan pendapat orang tua saja karena mereka paling mengenal peserta didik."
+        },
+        {
+          "id": "B",
+          "text": "Mengikuti seluruh rekomendasi tanpa mempertimbangkan kondisi nyata di kelas."
+        },
+        {
+          "id": "C",
+          "text": "Mengabaikan informasi dari pihak lain dan menentukan penyesuaian hanya berdasarkan perkiraan pribadi."
+        },
+        {
+          "id": "D",
+          "text": "Menggabungkan informasi dari berbagai pihak, mengamati kebutuhan peserta didik dalam kegiatan nyata, menyusun penyesuaian yang relevan, dan memantau efektivitasnya secara berkala. Kunci jawaban: D"
+        }
+      ],
+      "explanation": "Penyesuaian pembelajaran yang tepat membutuhkan pemahaman terhadap kebutuhan individual peserta didik. Kolaborasi dengan orang tua dan pihak terkait dapat membantu guru memperoleh informasi yang lebih lengkap, sedangkan hasil pengamatan kelas menjadi dasar evaluasi pelaksanaan."
+    },
+    {
+      "id": "pem-lvl3-29",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Menentukan Prinsip Penilaian yang Adil di Kelas Inklusif",
+      "prompt": "Dalam pembelajaran Seni Budaya, Pak Damar meminta seluruh siswa membuat karya kolase. Seorang peserta didik memiliki hambatan motorik halus sehingga mengalami kesulitan menggunting dan menempel bahan. Namun, ia memahami konsep komposisi warna dan mampu menentukan susunan karya dengan baik. Bagaimana sebaiknya Pak Damar melakukan penilaian?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Memberikan nilai lebih rendah karena peserta didik tidak dapat menyelesaikan seluruh kegiatan dengan cara yang sama seperti teman-temannya."
+        },
+        {
+          "id": "B",
+          "text": "Mengganti seluruh tujuan pembelajaran peserta didik tersebut tanpa melakukan asesmen terhadap kemampuannya."
+        },
+        {
+          "id": "C",
+          "text": "Menyediakan alat bantu atau bentuk partisipasi alternatif agar peserta didik dapat menunjukkan pemahaman mengenai komposisi warna dan susunan karya, lalu menilai berdasarkan kompetensi yang memang dituju."
+        },
+        {
+          "id": "D",
+          "text": "Meminta teman sekelompok menyelesaikan seluruh karya dan memberikan nilai kelompok yang sama tanpa melihat kontribusi peserta didik. Kunci jawaban: C"
+        }
+      ],
+      "explanation": "Penilaian yang adil mempertimbangkan kompetensi yang menjadi tujuan pembelajaran. Hambatan dalam melakukan aktivitas motorik tidak otomatis menunjukkan bahwa peserta didik tidak memahami konsep yang sedang dipelajari."
+    },
+    {
+      "id": "pem-lvl3-30",
+      "category": "Pembelajaran Berdiferensiasi dalam Kelas Inklusif",
+      "level": 3,
+      "levelLabel": "Kompleks",
+      "title": "Mengevaluasi Keberhasilan Pembelajaran Inklusif",
+      "prompt": "Sebuah sekolah telah menerapkan pembelajaran inklusif dengan menempatkan seluruh peserta didik dalam kelas yang sama. Namun, hasil evaluasi menunjukkan bahwa beberapa peserta didik dengan kebutuhan dukungan khusus masih jarang terlibat dalam diskusi, kesulitan mengakses media pembelajaran, dan belum memperoleh kesempatan yang sama dalam kegiatan kelompok. Kesimpulan dan tindak lanjut manakah yang paling tepat?",
+      "options": [
+        {
+          "id": "A",
+          "text": "Sekolah perlu mengevaluasi aksesibilitas, partisipasi, dukungan pembelajaran, dan perkembangan setiap peserta didik, kemudian memperbaiki strategi agar kehadiran di kelas diikuti keterlibatan yang bermakna."
+        },
+        {
+          "id": "B",
+          "text": "Pembelajaran inklusif sudah berhasil karena seluruh peserta didik telah ditempatkan dalam kelas yang sama."
+        },
+        {
+          "id": "C",
+          "text": "Peserta didik yang masih mengalami kesulitan sebaiknya dipindahkan ke kelas terpisah agar pembelajaran lebih mudah dikelola."
+        },
+        {
+          "id": "D",
+          "text": "Sekolah cukup mengevaluasi nilai akhir tanpa perlu memperhatikan proses partisipasi dan akses pembelajaran. Kunci jawaban: A"
+        }
+      ],
+      "explanation": "Keberhasilan pendidikan inklusif tidak cukup diukur dari keberadaan peserta didik dalam kelas yang sama. Sekolah juga perlu memperhatikan aksesibilitas, keterlibatan, penerimaan, perkembangan, dan kesempatan belajar yang bermakna bagi setiap peserta didik."
+    }
+  ]
+}
