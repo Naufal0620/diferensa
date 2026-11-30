@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Award,
   BookOpen,
@@ -9,6 +10,7 @@ import {
   Database,
   GraduationCap,
   Home,
+  LogOut,
   MonitorPlay,
   RotateCcw,
   ShieldCheck,
@@ -26,15 +28,21 @@ interface AdminStats {
 }
 
 export default function AdminDashboardPage() {
+  const router = useRouter();
   const [stats, setStats] = useState<AdminStats | null>(null);
   const [usersList, setUsersList] = useState<any[]>([]);
   const [certList, setCertList] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [loggingOut, setLoggingOut] = useState(false);
 
   const fetchStats = async () => {
     setLoading(true);
     try {
       const res = await fetch('/api/admin/stats');
+      if (res.status === 401) {
+        router.push('/admin/login');
+        return;
+      }
       const data = await res.json();
       if (data.success) {
         setStats(data.stats);
@@ -45,6 +53,17 @@ export default function AdminDashboardPage() {
       console.error('Gagal mengambil data admin:', err);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+      router.push('/admin/login');
+      router.refresh();
+    } catch {
+      router.push('/admin/login');
     }
   };
 
@@ -91,6 +110,16 @@ export default function AdminDashboardPage() {
             <Home className="w-3.5 h-3.5" />
             <span>Kembali ke Beranda</span>
           </Link>
+          <button
+            type="button"
+            onClick={handleLogout}
+            disabled={loggingOut}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition-colors cursor-pointer"
+            title="Keluar dari Admin"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span className="hidden sm:inline">{loggingOut ? 'Keluar...' : 'Keluar'}</span>
+          </button>
         </div>
       </header>
 

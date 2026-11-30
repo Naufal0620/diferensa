@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useRouter } from 'next/navigation';
 import {
   Award,
   BookOpen,
@@ -8,6 +9,7 @@ import {
   Edit3,
   FileSpreadsheet,
   HeartHandshake,
+  LogOut,
   MonitorPlay,
   RotateCcw,
   Save,
@@ -28,6 +30,7 @@ interface ProfilSayaPageProps {
   onUpdateProfile: (profile: TeacherProfile) => void;
   onResetProgress: () => void;
   onNavigate: (route: NavRoute) => void;
+  onLogout?: () => void;
 }
 
 export function ProfilSayaPage({
@@ -36,11 +39,27 @@ export function ProfilSayaPage({
   onUpdateProfile,
   onResetProgress,
   onNavigate,
+  onLogout,
 }: ProfilSayaPageProps) {
+  const router = useRouter();
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<TeacherProfile>(profile);
   const [confirmReset, setConfirmReset] = useState(false);
   const [showCertificate, setShowCertificate] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
+
+  const handleLogout = async () => {
+    setLoggingOut(true);
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch {}
+    if (onLogout) {
+      onLogout();
+    } else {
+      router.push('/login');
+      router.refresh();
+    }
+  };
 
   const summary = calculateOverallProgress(
     progress,
@@ -257,17 +276,30 @@ export function ProfilSayaPage({
           </div>
 
           {!editing && (
-            <button
-              type="button"
-              onClick={() => {
-                setDraft(profile);
-                setEditing(true);
-              }}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap shrink-0 self-start cursor-pointer"
-            >
-              <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Edit Profil</span>
-            </button>
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 self-start shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  setDraft(profile);
+                  setEditing(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 whitespace-nowrap cursor-pointer"
+              >
+                <Edit3 className="w-3.5 h-3.5" aria-hidden="true" />
+                <span>Edit Profil</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleLogout}
+                disabled={loggingOut}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-xs font-semibold text-rose-700 whitespace-nowrap transition-colors cursor-pointer"
+                title="Keluar dari akun"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>{loggingOut ? 'Keluar...' : 'Keluar (Logout)'}</span>
+              </button>
+            </div>
           )}
         </div>
       </section>

@@ -21,8 +21,10 @@ import {
   X,
   BookMarked,
   ShieldCheck,
+  LogOut,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import type { NavRoute } from '../types/diferensa';
 
 interface SidebarProps {
@@ -34,6 +36,7 @@ interface SidebarProps {
   teacherName: string;
   mobileOpen: boolean;
   onToggleMobile: (open: boolean) => void;
+  onLogout?: () => void;
 }
 
 export interface NavCategory {
@@ -130,13 +133,29 @@ export function Sidebar({
   teacherName,
   mobileOpen,
   onToggleMobile,
+  onLogout,
 }: SidebarProps) {
+  const router = useRouter();
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
 
   const handleNavClick = (route: NavRoute) => {
     onNavigate(route);
     setOpenDropdown(null);
     onToggleMobile(false);
+  };
+
+  const handleLogoutClick = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch {
+      // ignore
+    }
+    if (onLogout) {
+      onLogout();
+    } else {
+      router.push('/login');
+      router.refresh();
+    }
   };
 
   const activeCategory = NAV_CATEGORIES.find((cat) =>
@@ -256,9 +275,18 @@ export function Sidebar({
           </nav>
         </div>
 
-        {/* Footer Credit */}
-        <div className="p-4 border-t border-slate-100 text-center text-[11px] text-slate-400">
-          DIFERENSA · Kurikulum Merdeka
+        {/* Footer Credit & Logout */}
+        <div className="p-4 border-t border-slate-100 flex items-center justify-between">
+          <button
+            type="button"
+            onClick={handleLogoutClick}
+            className="flex items-center gap-2 text-xs font-semibold text-rose-600 hover:text-rose-700 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition-colors cursor-pointer"
+            title="Keluar dari Akun"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Keluar (Logout)</span>
+          </button>
+          <span className="text-[11px] text-slate-400">v2.0</span>
         </div>
       </aside>
 
@@ -364,7 +392,14 @@ export function Sidebar({
             </div>
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <span>Platform Pembelajaran Berdiferensiasi</span>
+              <button
+                type="button"
+                onClick={handleLogoutClick}
+                className="flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 py-1 cursor-pointer"
+              >
+                <LogOut className="w-3.5 h-3.5" />
+                <span>Keluar (Logout)</span>
+              </button>
               <span>DIFERENSA v2.0</span>
             </div>
           </div>

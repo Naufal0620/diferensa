@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import {
   ArrowRight,
   Bot,
@@ -17,6 +19,9 @@ import {
   CheckCircle2,
   Users2,
   Lightbulb,
+  LogIn,
+  LogOut,
+  User,
 } from 'lucide-react';
 import { SafeImage } from '@/components/SafeImage';
 import type { LearningProgress, NavRoute } from '@/types/diferensa';
@@ -27,6 +32,8 @@ interface BerandaPageProps {
   totalSimulations: number;
   onNavigate: (route: NavRoute) => void;
   onOpenGuide: () => void;
+  currentUser?: { name: string; email: string; role: string } | null;
+  onLogout?: () => void;
 }
 
 export function BerandaPage({
@@ -35,7 +42,22 @@ export function BerandaPage({
   totalSimulations,
   onNavigate,
   onOpenGuide,
+  currentUser,
+  onLogout,
 }: BerandaPageProps) {
+  const router = useRouter();
+
+  const handleLogoutClick = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST' });
+    } catch {}
+    if (onLogout) {
+      onLogout();
+    } else {
+      router.push('/login');
+      router.refresh();
+    }
+  };
   const learningStages: {
     step: string;
     route: NavRoute;
@@ -121,14 +143,46 @@ export function BerandaPage({
             >
               Petunjuk Alur
             </button>
-            <button
-              type="button"
-              onClick={() => onNavigate('tes-diagnostik')}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs"
-            >
-              <span>Masuk Aplikasi</span>
-              <ArrowRight className="w-4 h-4" aria-hidden="true" />
-            </button>
+
+            {currentUser ? (
+              <div className="flex items-center gap-2 pl-1 border-l border-slate-200">
+                <button
+                  type="button"
+                  onClick={() => onNavigate('profil-saya')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/80 text-blue-900 text-xs sm:text-sm font-bold hover:bg-blue-100 transition-colors cursor-pointer"
+                  title="Buka Profil Saya"
+                >
+                  <User className="w-3.5 h-3.5 text-blue-800" />
+                  <span className="max-w-[120px] truncate">{currentUser.name.split(' ')[0]}</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogoutClick}
+                  className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                  title="Keluar (Logout)"
+                >
+                  <LogOut className="w-4 h-4" />
+                </button>
+              </div>
+            ) : (
+              <div className="flex items-center gap-2 pl-1 border-l border-slate-200">
+                <Link
+                  href="/login"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-blue-900/40 text-slate-700 hover:text-blue-900 text-xs sm:text-sm font-semibold transition-colors"
+                >
+                  <LogIn className="w-4 h-4" />
+                  <span>Masuk</span>
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => onNavigate('tes-diagnostik')}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs"
+                >
+                  <span>Mulai Belajar</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </header>
@@ -502,6 +556,12 @@ export function BerandaPage({
             >
               Tanya AI
             </button>
+            <Link
+              href="/admin/login"
+              className="hover:text-blue-950 font-semibold text-slate-400 hover:underline"
+            >
+              Admin Portal
+            </Link>
           </div>
         </div>
       </footer>

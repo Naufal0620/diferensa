@@ -95,6 +95,13 @@ export default function DiferensaDashboard() {
   const [activeRoute, setActiveRoute] = useState<NavRoute>('beranda');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
+  const [currentUser, setCurrentUser] = useState<{
+    id: string;
+    name: string;
+    email: string;
+    school: string;
+    role: string;
+  } | null>(null);
 
   const [progress, setProgress] = useState<LearningProgress>(() => loadProgressFromStorage());
   const [posts, setPosts] = useState<CommunityPost[]>(() =>
@@ -103,6 +110,30 @@ export default function DiferensaDashboard() {
   const [profile, setProfile] = useState<TeacherProfile>(() =>
     loadFromStorage<TeacherProfile>(STORAGE_KEYS.PROFILE, DEFAULT_TEACHER_PROFILE)
   );
+
+  // Ambil data session saat pertama kali mount
+  useEffect(() => {
+    fetch('/api/auth/session')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data.authenticated && data.user) {
+          setCurrentUser(data.user);
+          setProfile((prev) => ({
+            ...prev,
+            name: data.user.name,
+            school: data.user.school || prev.school,
+          }));
+        }
+      })
+      .catch(() => {});
+  }, []);
+
+  const handleLogout = () => {
+    setCurrentUser(null);
+    setProfile(DEFAULT_TEACHER_PROFILE);
+    setProgress(EMPTY_PROGRESS);
+    setActiveRoute('beranda');
+  };
 
   useEffect(() => {
     try {
@@ -308,6 +339,8 @@ export default function DiferensaDashboard() {
           totalSimulations={CLASSROOM_SCENARIOS.length}
           onNavigate={handleNavigate}
           onOpenGuide={() => setGuideOpen(true)}
+          currentUser={currentUser}
+          onLogout={handleLogout}
         />
         <GuideModal
           isOpen={guideOpen}
@@ -384,6 +417,7 @@ export default function DiferensaDashboard() {
         teacherName={profile.name}
         mobileOpen={mobileMenuOpen}
         onToggleMobile={setMobileMenuOpen}
+        onLogout={handleLogout}
       />
 
       <main className={`flex-1 min-w-0 ${activeRoute === 'konsultasi-ai' ? 'h-screen flex flex-col' : ''}`}>
@@ -491,6 +525,7 @@ export default function DiferensaDashboard() {
               onUpdateProfile={setProfile}
               onResetProgress={handleResetProgress}
               onNavigate={handleNavigate}
+              onLogout={handleLogout}
             />
           )}
         </div>
