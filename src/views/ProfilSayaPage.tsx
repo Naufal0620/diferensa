@@ -4,6 +4,7 @@ import {
   BookOpen,
   CheckCircle2,
   ClipboardList,
+  Download,
   Edit3,
   FileSpreadsheet,
   HeartHandshake,
@@ -12,6 +13,7 @@ import {
   Save,
 } from 'lucide-react';
 import { SafeImage } from '../components/SafeImage';
+import { CertificateModal } from '../components/CertificateModal';
 import { CLASSROOM_SCENARIOS, LEARNING_MODULES } from '../data/educationalContent';
 import { EVALUATION_TOPICS } from '../data/extendedContent';
 import type { LearningProgress, NavRoute, TeacherProfile } from '../types/diferensa';
@@ -38,6 +40,7 @@ export function ProfilSayaPage({
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState<TeacherProfile>(profile);
   const [confirmReset, setConfirmReset] = useState(false);
+  const [showCertificate, setShowCertificate] = useState(false);
 
   const summary = calculateOverallProgress(
     progress,
@@ -71,7 +74,7 @@ export function ProfilSayaPage({
     {
       label: 'Tes Diagnostik Kelas',
       detail: progress.diagnosticResult
-        ? `Selesai · Dominan ${progress.diagnosticResult.dominantStyle} (${progress.diagnosticResult.readinessCategory})`
+        ? `Selesai · Kategori ${progress.diagnosticResult.readinessCategory} (Indeks ${progress.diagnosticResult.readinessAverage}/3.0)`
         : 'Belum dikerjakan',
       done: progress.diagnosticResult !== null,
       route: 'tes-diagnostik',
@@ -94,7 +97,7 @@ export function ProfilSayaPage({
       icon: HeartHandshake,
     },
     {
-      label: 'Simulasi Kelas SD',
+      label: 'Simulasi Ruang Kelas',
       detail: `${Object.keys(progress.completedSimulations).length} dari ${CLASSROOM_SCENARIOS.length} kasus diselesaikan`,
       done: Object.keys(progress.completedSimulations).length >= CLASSROOM_SCENARIOS.length,
       route: 'simulasi-kelas',
@@ -293,7 +296,7 @@ export function ProfilSayaPage({
 
         <div className="rounded-2xl bg-white border border-slate-200 p-5">
           <div className="text-xs font-semibold text-slate-500">Rata-rata Evaluasi Bertingkat</div>
-          <div className="font-display text-3xl font-extrabold text-violet-700 mt-1 tabular-nums">
+          <div className="font-display text-3xl font-extrabold text-blue-900 mt-1 tabular-nums">
             {tieredSummary.completedLevelsCount > 0 ? `${tieredSummary.averageScore}` : '—'}
           </div>
           <p className="text-xs text-slate-600 mt-1 tabular-nums">
@@ -301,6 +304,37 @@ export function ProfilSayaPage({
           </p>
         </div>
       </section>
+
+      {/* Banner Hak Akses Sertifikat Kelulusan */}
+      {summary.percent >= 100 || summary.completedStages >= 5 ? (
+        <section className="rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-white to-sky-50 p-6 sm:p-8 flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+          <div className="flex items-start gap-4">
+            <div className="w-14 h-14 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md">
+              <Award className="w-8 h-8" />
+            </div>
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-amber-700">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600" />
+                Seluruh 5 Tahap Selesai (100%)
+              </span>
+              <h2 className="font-display text-xl sm:text-2xl font-bold text-slate-900 mt-1">
+                Selamat! Anda Berhak Memperoleh Sertifikat Kelulusan
+              </h2>
+              <p className="text-xs sm:text-sm text-slate-600 mt-1 max-w-xl leading-relaxed">
+                Anda telah membuktikan penguasaan strategi pembelajaran berdiferensiasi tingkat Pendidikan Dasar & Menengah. Unduh sertifikat resmi berformat PDF sekarang.
+              </p>
+            </div>
+          </div>
+          <button
+            type="button"
+            onClick={() => setShowCertificate(true)}
+            className="w-full md:w-auto inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-md hover:shadow-lg transition-all shrink-0 cursor-pointer"
+          >
+            <Download className="w-4 h-4" />
+            <span>Klaim & Unduh Sertifikat (PDF)</span>
+          </button>
+        </section>
+      ) : null}
 
       {/* Level Breakdown */}
       <section className="rounded-2xl bg-white border border-slate-200 p-6 space-y-3">
@@ -419,6 +453,15 @@ export function ProfilSayaPage({
           })}
         </div>
       </section>
+
+      {/* Modal Unduh Sertifikat */}
+      <CertificateModal
+        isOpen={showCertificate}
+        onClose={() => setShowCertificate(false)}
+        teacherName={profile.name}
+        schoolName={profile.school}
+        score={tieredSummary.averageScore > 0 ? tieredSummary.averageScore : 100}
+      />
     </div>
   );
 }
