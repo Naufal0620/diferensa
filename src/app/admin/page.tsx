@@ -5,9 +5,10 @@ import {
   Award,
   BookOpen,
   ClipboardList,
+  Compass,
   Database,
   GraduationCap,
-  LayoutDashboard,
+  Home,
   MonitorPlay,
   RotateCcw,
   ShieldCheck,
@@ -52,127 +53,161 @@ export default function AdminDashboardPage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800">
-      {/* Top Header */}
-      <header className="bg-slate-900 text-white border-b border-slate-800 px-6 py-4 flex items-center justify-between">
+    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col justify-between font-sans">
+      {/* App Topbar - Clean White Style with Brand Identity */}
+      <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 px-4 sm:px-8 py-3.5 flex items-center justify-between">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-blue-600 flex items-center justify-center font-bold text-white shadow-sm">
-            <ShieldCheck className="w-5 h-5" />
+          <div className="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-xs shrink-0">
+            <Compass className="w-5 h-5 text-white" aria-hidden="true" />
           </div>
           <div>
-            <h1 className="text-base font-bold">DIFERENSA · Panel Administrator</h1>
-            <p className="text-xs text-slate-400">Pusat Kelola Konten Dinamis &amp; Peserta Pelatihan Guru</p>
+            <div className="flex items-center gap-2">
+              <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 leading-none">
+                DIFERENSA
+              </span>
+              <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-blue-100 text-blue-950 uppercase tracking-wider">
+                Admin Panel
+              </span>
+            </div>
+            <span className="text-[11px] font-medium text-slate-500 block mt-0.5">
+              Pusat Manajemen Konten &amp; Peserta Pelatihan
+            </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           <button
+            type="button"
             onClick={fetchStats}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-200 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            <span>Segarkan Data</span>
+            <span className="hidden sm:inline">Segarkan Data</span>
           </button>
           <Link
             href="/"
-            className="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs font-bold shadow-xs transition-colors"
           >
-            Kembali ke Beranda
+            <Home className="w-3.5 h-3.5" />
+            <span>Kembali ke Beranda</span>
           </Link>
         </div>
       </header>
 
-      {/* Main Container */}
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 space-y-8">
-        {/* Metric Cards */}
-        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <Users className="w-4 h-4 text-blue-600" /> Guru Terdaftar
-            </span>
-            <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.totalUsers ?? '—'}
+      {/* Main Content Area */}
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 flex-1 w-full">
+        {/* Banner Identitas & Cloud Connection */}
+        <section className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 shadow-xs">
+          <div className="space-y-1 max-w-2xl">
+            <div className="inline-flex items-center gap-2 text-xs font-bold text-blue-900 uppercase tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-blue-900" />
+              <span>Sistem Manajemen Pembelajaran Berdiferensiasi</span>
             </div>
+            <h1 className="font-display text-2xl sm:text-3xl font-extrabold text-slate-900">
+              Panel Pengelolaan &amp; Monitoring
+            </h1>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed pt-1">
+              Pantau partisipasi pendidik, penerbitan sertifikat kelulusan resmi, serta status sinkronisasi materi dinamis yang tersimpan di cloud database Neon.
+            </p>
           </div>
 
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <Award className="w-4 h-4 text-amber-600" /> Sertifikat Terbit
-            </span>
-            <div className="text-2xl font-extrabold text-amber-700 tabular-nums">
-              {stats?.totalCertificates ?? '—'}
-            </div>
-          </div>
-
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <ClipboardList className="w-4 h-4 text-emerald-600" /> Soal Diagnostik
-            </span>
-            <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.totalDiagnosticQuestions ?? '—'}
-            </div>
-          </div>
-
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <BookOpen className="w-4 h-4 text-indigo-600" /> Modul Belajar
-            </span>
-            <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.totalModules ?? '—'}
-            </div>
-          </div>
-
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <MonitorPlay className="w-4 h-4 text-teal-600" /> Simulasi Kelas
-            </span>
-            <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.totalSimulations ?? '—'}
-            </div>
-          </div>
-
-          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5 mb-1">
-              <GraduationCap className="w-4 h-4 text-rose-600" /> Soal Evaluasi
-            </span>
-            <div className="text-2xl font-extrabold text-slate-900 tabular-nums">
-              {stats?.totalEvaluationQuestions ?? '—'}
-            </div>
-          </div>
-        </section>
-
-        {/* Dynamic Database Status Banner */}
-        <section className="bg-gradient-to-r from-blue-900 to-indigo-950 text-white rounded-2xl p-6 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
-              <Database className="w-6 h-6 text-sky-400" />
+          <div className="p-4 rounded-xl bg-slate-50 border border-slate-200 flex items-center gap-3 self-start md:self-auto shrink-0">
+            <div className="w-10 h-10 rounded-xl bg-blue-100/70 text-blue-900 flex items-center justify-center shrink-0">
+              <Database className="w-5 h-5 text-blue-900" />
             </div>
             <div>
-              <span className="text-xs font-bold text-sky-400 uppercase tracking-widest">
-                Neon Cloud Postgres Terhubung
-              </span>
-              <h2 className="text-lg font-bold">Seluruh Konten 5 Tahap Bersifat Dinamis</h2>
-              <p className="text-xs text-slate-300 mt-0.5">
-                Data soal, modul, simulasi, dan rubrik tersimpan secara tersentralisasi di cloud database.
-              </p>
+              <p className="text-xs font-bold text-slate-900">Neon Cloud PostgreSQL</p>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="text-[11px] text-slate-500 font-mono">Branch: production</span>
+              </div>
             </div>
-          </div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold border border-emerald-500/30">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-              Sistem Aktif (Production Branch)
-            </span>
           </div>
         </section>
 
-        {/* Data Tables Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-          {/* Guru Terdaftar */}
+        {/* 6 Metric Cards */}
+        <section className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <Users className="w-4 h-4 text-blue-900" /> Pendidik
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                {stats?.totalUsers ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Akun terdaftar</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <Award className="w-4 h-4 text-amber-600" /> Sertifikat
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-amber-700 tabular-nums">
+                {stats?.totalCertificates ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Telah diterbitkan</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <ClipboardList className="w-4 h-4 text-teal-700" /> Diagnostik
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                {stats?.totalDiagnosticQuestions ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Soal aktif SBM</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <BookOpen className="w-4 h-4 text-blue-900" /> Modul Ajar
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                {stats?.totalModules ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Materi &amp; Flipbook</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <MonitorPlay className="w-4 h-4 text-indigo-700" /> Simulasi
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                {stats?.totalSimulations ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Kasus bercabang</p>
+            </div>
+          </div>
+
+          <div className="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs flex flex-col justify-between">
+            <span className="text-xs font-semibold text-slate-500 flex items-center gap-1.5">
+              <GraduationCap className="w-4 h-4 text-slate-700" /> Evaluasi
+            </span>
+            <div className="mt-2">
+              <div className="font-display text-2xl font-extrabold text-slate-900 tabular-nums">
+                {stats?.totalEvaluationQuestions ?? '—'}
+              </div>
+              <p className="text-[11px] text-slate-400 mt-0.5">Soal Level 1–3</p>
+            </div>
+          </div>
+        </section>
+
+        {/* Data Tables */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          {/* Pendidik Terdaftar */}
           <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Users className="w-4 h-4 text-blue-900" />
-                <span>Daftar Guru &amp; Akun Terdaftar</span>
+                <span>Daftar Pendidik &amp; Akun</span>
               </h2>
               <span className="text-xs font-mono text-slate-500 tabular-nums">
                 {usersList.length} akun
@@ -185,19 +220,19 @@ export default function AdminDashboardPage() {
                   <tr>
                     <th className="py-2.5 px-3">Nama</th>
                     <th className="py-2.5 px-3">Peran</th>
-                    <th className="py-2.5 px-3">Instansi / Sekolah</th>
+                    <th className="py-2.5 px-3">Satuan Pendidikan</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-100">
                   {usersList.map((u) => (
                     <tr key={u.id} className="hover:bg-slate-50/60">
-                      <td className="py-2.5 px-3 font-medium text-slate-900">{u.name}</td>
+                      <td className="py-2.5 px-3 font-semibold text-slate-900">{u.name}</td>
                       <td className="py-2.5 px-3">
                         <span
                           className={`px-2 py-0.5 rounded-md text-[10px] font-bold uppercase ${
                             u.role === 'admin'
-                              ? 'bg-rose-100 text-rose-800'
-                              : 'bg-blue-100 text-blue-800'
+                              ? 'bg-blue-900 text-white'
+                              : 'bg-slate-100 text-slate-700'
                           }`}
                         >
                           {u.role}
@@ -211,12 +246,12 @@ export default function AdminDashboardPage() {
             </div>
           </section>
 
-          {/* Sertifikat Resmi */}
+          {/* Log Sertifikat Resmi */}
           <section className="bg-white rounded-2xl border border-slate-200 p-6 shadow-xs space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
               <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
                 <Award className="w-4 h-4 text-amber-600" />
-                <span>Log Sertifikat Kelulusan Terbit</span>
+                <span>Log Sertifikat Kelulusan Resmi</span>
               </h2>
               <span className="text-xs font-mono text-slate-500 tabular-nums">
                 {certList.length} sertifikat
@@ -254,6 +289,11 @@ export default function AdminDashboardPage() {
           </section>
         </div>
       </main>
+
+      {/* Footer */}
+      <footer className="border-t border-slate-200 bg-white py-4 px-6 text-center text-xs text-slate-500">
+        DIFERENSA · Platform Pembelajaran Berdiferensiasi &amp; Pendidikan Inklusif
+      </footer>
     </div>
   );
 }

@@ -156,13 +156,6 @@ export function Sidebar({
           {/* Logo Brand */}
           <div className="pb-5 border-b border-slate-100 flex items-center justify-between">
             <DiferensaLogo />
-            <Link
-              href="/admin"
-              title="Panel Admin"
-              className="p-1.5 rounded-lg text-slate-400 hover:text-blue-900 hover:bg-slate-100 transition-colors"
-            >
-              <ShieldCheck className="w-4 h-4" />
-            </Link>
           </div>
 
           {/* Teacher Badge & Progress Bar */}
@@ -371,9 +364,7 @@ export function Sidebar({
             </div>
 
             <div className="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
-              <Link href="/admin" className="font-semibold text-blue-900 hover:underline">
-                Panel Administrator
-              </Link>
+              <span>Platform Pembelajaran Berdiferensiasi</span>
               <span>DIFERENSA v2.0</span>
             </div>
           </div>
