@@ -55,3 +55,6 @@ FIX.md
 # Dev & reference folder
 development/
 .neon
+
+# local impeccable config
+.impeccable/
