@@ -130,59 +130,19 @@ export function BerandaPage({
           <div className="flex items-center gap-2 sm:gap-3">
             <button
               type="button"
-              onClick={() => onNavigate('konsultasi-ai')}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#1e3a8a] hover:bg-[#f0f4f8] transition-colors cursor-pointer"
-            >
-              <Bot className="w-4 h-4 text-[#1e3a8a]" />
-              <span className="hidden sm:inline">Tanya AI</span>
-            </button>
-            <button
-              type="button"
               onClick={onOpenGuide}
               className="px-3 py-1.5 sm:px-3.5 sm:py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 hover:bg-slate-100 transition-colors cursor-pointer"
             >
-              Petunjuk Alur
+              Petunjuk
             </button>
-
-            {currentUser ? (
-              <div className="flex items-center gap-2 pl-1 border-l border-slate-200">
-                <button
-                  type="button"
-                  onClick={() => onNavigate('profil-saya')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-blue-200 bg-blue-50/80 text-blue-900 text-xs sm:text-sm font-bold hover:bg-blue-100 transition-colors cursor-pointer"
-                  title="Buka Profil Saya"
-                >
-                  <User className="w-3.5 h-3.5 text-blue-800" />
-                  <span className="max-w-[120px] truncate">{currentUser.name.split(' ')[0]}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogoutClick}
-                  className="p-2 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
-                  title="Keluar (Logout)"
-                >
-                  <LogOut className="w-4 h-4" />
-                </button>
-              </div>
-            ) : (
-              <div className="flex items-center gap-2 pl-1 border-l border-slate-200">
-                <Link
-                  href="/login"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:border-blue-900/40 text-slate-700 hover:text-blue-900 text-xs sm:text-sm font-semibold transition-colors"
-                >
-                  <LogIn className="w-4 h-4" />
-                  <span>Masuk</span>
-                </Link>
-                <button
-                  type="button"
-                  onClick={() => onNavigate('tes-diagnostik')}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs"
-                >
-                  <span>Mulai Belajar</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </div>
-            )}
+            <button
+              type="button"
+              onClick={() => onNavigate('tes-diagnostik')}
+              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs"
+            >
+              <span>Mulai Belajar</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
           </div>
         </div>
       </header>

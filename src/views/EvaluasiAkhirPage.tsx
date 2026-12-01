@@ -1,6 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import {
   Accessibility,
+  ArrowLeft,
   ArrowRight,
   Award,
   BarChart3,
@@ -40,6 +42,7 @@ interface EvaluasiAkhirPageProps {
   tieredEvaluations: Record<string, TieredLevelResult>;
   onSaveTieredResult: (result: TieredLevelResult) => void;
   onNavigate: (route: NavRoute) => void;
+  isExamView?: boolean;
 }
 
 const MATCH_ICON_MAP: Record<ImageMatchItem['iconKey'], typeof BookOpen> = {
@@ -56,7 +59,10 @@ export function EvaluasiAkhirPage({
   tieredEvaluations,
   onSaveTieredResult,
   onNavigate,
+  isExamView = false,
 }: EvaluasiAkhirPageProps) {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [selectedTopicId, setSelectedTopicId] = useState<EvaluationTopicId>('diferensiasi-konten');
   const [selectedLevel, setSelectedLevel] = useState<EvaluationLevel>(1);
   const [answers, setAnswers] = useState<Record<string, TieredAnswerEntry>>({});
@@ -66,9 +72,21 @@ export function EvaluasiAkhirPage({
 
   // Inclusive accessibility controls (never alter measured competency)
   const [largeText, setLargeText] = useState<boolean>(false);
-  const [showStepHints, setShowStepHints] = useState<boolean>(false);
+  const [speakingQuestionId, setSpeakingQuestionId] = useState<string | null>(null);
   const [audioStatus, setAudioStatus] = useState<string>('');
   const [spokenMode, setSpokenMode] = useState<boolean>(false);
+
+  useEffect(() => {
+    if (!isExamView) return;
+    const topicParam = searchParams.get('topic') as EvaluationTopicId | null;
+    const levelParam = Number(searchParams.get('level')) as EvaluationLevel;
+    if (topicParam && EVALUATION_TOPICS.some((t) => t.id === topicParam)) {
+      setSelectedTopicId(topicParam);
+    }
+    if (levelParam === 1 || levelParam === 2 || levelParam === 3) {
+      setSelectedLevel(levelParam);
+    }
+  }, [isExamView, searchParams]);
 
   const activeKey = `${selectedTopicId}-L${selectedLevel}`;
   const savedLevelResult = tieredEvaluations[activeKey] ?? null;
@@ -102,6 +120,19 @@ export function EvaluasiAkhirPage({
   };
 
   const handleSpeakQuestion = (q: TieredQuestion) => {
+    if (speakingQuestionId === q.id) {
+      if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+        } catch {
+          // Ignore cancel errors
+        }
+      }
+      setSpeakingQuestionId(null);
+      setAudioStatus('');
+      return;
+    }
+
     const fullText = [
       q.scenarioContext ? `Situasi: ${q.scenarioContext}` : '',
       q.prompt,
@@ -110,12 +141,21 @@ export function EvaluasiAkhirPage({
       .filter(Boolean)
       .join('. ');
 
+    setSpeakingQuestionId(q.id);
+
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       try {
         window.speechSynthesis.cancel();
         const utter = new SpeechSynthesisUtterance(fullText);
+        const voices = window.speechSynthesis.getVoices();
+        const idVoice = voices.find((v) => v.lang.toLowerCase().startsWith('id'));
+        if (idVoice) {
+          utter.voice = idVoice;
+        }
         utter.lang = 'id-ID';
         utter.rate = 0.92;
+        utter.onend = () => setSpeakingQuestionId((curr) => (curr === q.id ? null : curr));
+        utter.onerror = () => setSpeakingQuestionId((curr) => (curr === q.id ? null : curr));
         window.speechSynthesis.speak(utter);
         setAudioStatus(`Membacakan soal: "${q.prompt}"`);
         return;
@@ -162,6 +202,7 @@ export function EvaluasiAkhirPage({
   return (
     <div className="space-y-6">
       {/* Header & Overall Level Indicators */}
+      {!isExamView && (
       <header className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 space-y-5">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div>
@@ -213,6 +254,7 @@ export function EvaluasiAkhirPage({
           })}
         </div>
       </header>
+      )}
 
       {/* Recommendations for Weak Topics (if any) */}
       {mastery.weakTopics.length > 0 && (
@@ -255,65 +297,63 @@ export function EvaluasiAkhirPage({
         </section>
       )}
 
-      {/* Topic Selector */}
-      <section className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-4">
-        <h2 className="font-display text-base font-bold text-slate-900">
-          1. Pilih Materi Pembelajaran yang Akan Dievaluasi
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-          {EVALUATION_TOPICS.map((topic) => {
-            const active = topic.id === selectedTopicId;
-            const completedForTopic = ([1, 2, 3] as EvaluationLevel[]).filter(
-              (l) => Boolean(tieredEvaluations[`${topic.id}-L${l}`])
-            ).length;
-            return (
-              <button
-                key={topic.id}
-                type="button"
-                onClick={() => handleSelectTopic(topic.id)}
-                aria-pressed={active}
-                className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
-                  active
-                    ? 'bg-sky-50 border-blue-900 ring-1 ring-blue-900'
-                    : 'bg-slate-50/70 border-slate-200 hover:bg-slate-50'
-                }`}
-              >
-                <div>
-                  <div className="text-xs font-bold text-slate-900">{topic.title}</div>
-                  <p className="text-[11px] text-slate-600 mt-1 leading-snug">{topic.shortDesc}</p>
-                </div>
-                <div className="text-[11px] font-semibold text-teal-700 tabular-nums">
-                  {completedForTopic}/3 level selesai
-                </div>
-              </button>
-            );
-          })}
-        </div>
+      {/* Topic & Level Selector (Hidden during focused quiz mode) */}
+      {!isExamView && (
+        <section className="rounded-2xl bg-white border border-slate-200 p-5 sm:p-6 space-y-5">
+          <div>
+            <h2 className="font-display text-base font-bold text-slate-900 mb-3">
+              1. Pilih Kategori Materi
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+              {EVALUATION_TOPICS.map((topic) => {
+                const active = topic.id === selectedTopicId;
+                const completedForTopic = ([1, 2, 3] as EvaluationLevel[]).filter(
+                  (l) => Boolean(tieredEvaluations[`${topic.id}-L${l}`])
+                ).length;
+                return (
+                  <button
+                    key={topic.id}
+                    type="button"
+                    onClick={() => handleSelectTopic(topic.id)}
+                    aria-pressed={active}
+                    className={`text-left p-3.5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                      active
+                        ? 'bg-sky-50 border-blue-900 ring-1 ring-blue-900'
+                        : 'bg-slate-50/70 border-slate-200 hover:bg-slate-50'
+                    }`}
+                  >
+                    <div className="text-xs font-bold text-slate-900">{topic.title}</div>
+                    <div className="text-[11px] font-semibold text-teal-700 tabular-nums">
+                      {completedForTopic}/3 level selesai
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
 
-        {/* 3 Visual Level Cards for Active Topic */}
-        <div className="pt-2">
-          <h2 className="font-display text-base font-bold text-slate-900 mb-3">
-            2. Pilih Tahapan Level untuk {activeTopic.title}
-          </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-            {([1, 2, 3] as EvaluationLevel[]).map((lvl) => {
-              const meta = LEVEL_METADATA[lvl];
-              const res = tieredEvaluations[`${selectedTopicId}-L${lvl}`];
-              const isSelected = selectedLevel === lvl;
-              return (
-                <button
-                  key={lvl}
-                  type="button"
-                  onClick={() => handleSelectLevel(lvl)}
-                  aria-pressed={isSelected}
-                  className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-3 ${
-                    isSelected
-                      ? 'bg-blue-900 text-white border-blue-900'
-                      : 'bg-slate-50 border-slate-200 text-slate-900 hover:border-slate-300'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1">
+          <div>
+            <h2 className="font-display text-base font-bold text-slate-900 mb-3">
+              2. Pilih Level Evaluasi
+            </h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              {([1, 2, 3] as EvaluationLevel[]).map((lvl) => {
+                const meta = LEVEL_METADATA[lvl];
+                const res = tieredEvaluations[`${selectedTopicId}-L${lvl}`];
+                const isSelected = selectedLevel === lvl;
+                return (
+                  <button
+                    key={lvl}
+                    type="button"
+                    onClick={() => handleSelectLevel(lvl)}
+                    aria-pressed={isSelected}
+                    className={`text-left p-4 rounded-xl border transition-all cursor-pointer flex flex-col justify-between gap-2 ${
+                      isSelected
+                        ? 'bg-blue-900 text-white border-blue-900'
+                        : 'bg-slate-50 border-slate-200 text-slate-900 hover:border-slate-300'
+                    }`}
+                  >
+                    <div className="flex items-center justify-between gap-2">
                       <span className="font-display text-sm font-bold">{meta.title}</span>
                       {res && (
                         <span
@@ -325,27 +365,47 @@ export function EvaluasiAkhirPage({
                         </span>
                       )}
                     </div>
-                    <p
-                      className={`text-xs font-semibold ${
-                        isSelected ? 'text-sky-200' : 'text-violet-700'
-                      }`}
-                    >
+                    <p className={`text-xs font-semibold ${isSelected ? 'text-sky-200' : 'text-violet-700'}`}>
                       {meta.indicatorLabel}
                     </p>
-                    <p
-                      className={`text-xs mt-1.5 leading-relaxed ${
-                        isSelected ? 'text-sky-100' : 'text-slate-600'
-                      }`}
-                    >
-                      {meta.description}
-                    </p>
-                  </div>
-                </button>
-              );
-            })}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
-      </section>
+
+          <div className="pt-3 border-t border-slate-100 flex justify-end">
+            <button
+              type="button"
+              onClick={() => {
+                setIsReviewingResult(false);
+                router.push(`/dashboard/evaluation/exam?topic=${selectedTopicId}&level=${selectedLevel}`);
+              }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-xs sm:text-sm font-semibold transition-colors cursor-pointer shadow-xs"
+            >
+              <span>{savedLevelResult ? 'Lihat Hasil / Ulangi Evaluasi' : 'Mulai Evaluasi'}</span>
+              <ArrowRight className="w-4 h-4" aria-hidden="true" />
+            </button>
+          </div>
+        </section>
+      )}
+
+      {/* Focused Exam View: Header + Inclusive Toolbar + Questions / Result */}
+      {isExamView && (
+        <>
+          <div className="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => router.push('/dashboard/evaluation')}
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>Kembali ke Pilihan Level</span>
+            </button>
+            <span className="text-xs font-bold text-blue-900">
+              {activeTopic.title} · {LEVEL_METADATA[selectedLevel].title}
+            </span>
+          </div>
 
       {/* Inclusive Accessibility Toolbar */}
       <section
@@ -372,33 +432,6 @@ export function EvaluasiAkhirPage({
             <span>{largeText ? 'Teks Besar: Aktif' : 'Perbesar Teks'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => setShowStepHints((v) => !v)}
-            aria-pressed={showStepHints}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
-              showStepHints
-                ? 'bg-violet-700 text-white border-violet-700'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            <HelpCircle className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{showStepHints ? 'Petunjuk Bertahap: Aktif' : 'Tampilkan Petunjuk'}</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={() => setSpokenMode((v) => !v)}
-            aria-pressed={spokenMode}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer ${
-              spokenMode
-                ? 'bg-teal-700 text-white border-teal-700'
-                : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'
-            }`}
-          >
-            <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-            <span>{spokenMode ? 'Mode Jawaban Lisan/Catatan: Aktif' : 'Alternatif Cara Jawab'}</span>
-          </button>
         </div>
 
         {audioStatus && (
@@ -409,7 +442,7 @@ export function EvaluasiAkhirPage({
       </section>
 
       {/* Active Evaluation View OR Level Result View */}
-      {isReviewingResult && savedLevelResult ? (
+      {savedLevelResult ? (
         <section aria-label="Hasil Evaluasi Level" className="space-y-5">
           <div className="rounded-2xl bg-white border border-slate-200 p-6 sm:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div className="flex items-start gap-4">
@@ -433,15 +466,6 @@ export function EvaluasiAkhirPage({
             </div>
 
             <div className="flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                onClick={handleRetryLevel}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-800 cursor-pointer"
-              >
-                <RotateCcw className="w-4 h-4" aria-hidden="true" />
-                <span>Ulangi Level Ini</span>
-              </button>
-
               {selectedLevel < 3 ? (
                 <button
                   type="button"
@@ -569,7 +593,7 @@ export function EvaluasiAkhirPage({
                     className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-sky-50 hover:bg-sky-100 text-[11px] font-semibold text-blue-900 cursor-pointer"
                   >
                     <Volume2 className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Bacakan Soal</span>
+                    <span>{speakingQuestionId === q.id ? 'Hentikan Suara' : 'Bacakan Soal'}</span>
                   </button>
                 </div>
 
@@ -590,12 +614,6 @@ export function EvaluasiAkhirPage({
                 >
                   {q.prompt}
                 </h3>
-
-                {showStepHints && (
-                  <div className="rounded-xl bg-violet-50 border border-violet-200 px-3.5 py-2.5 text-xs text-violet-900">
-                    <strong>Petunjuk Langkah:</strong> {q.stepHint}
-                  </div>
-                )}
 
                 {/* Question Type Rendering */}
                 {q.kind === 'image-match' && q.matchItems ? (
@@ -712,20 +730,6 @@ export function EvaluasiAkhirPage({
                   </div>
                 )}
 
-                {/* Level 1 Instant Feedback */}
-                {selectedLevel === 1 && (instantShown || (q.kind === 'image-match' && isQuestionAnswered(q))) && (
-                  <div
-                    role="status"
-                    className={`rounded-xl px-4 py-3 text-xs sm:text-sm ${
-                      instantCorrect
-                        ? 'bg-teal-50 border border-teal-200 text-teal-900'
-                        : 'bg-amber-50 border border-amber-200 text-amber-900'
-                    }`}
-                  >
-                    <strong>{instantCorrect ? 'Umpan Balik Langsung (Tepat!): ' : 'Umpan Balik Langsung (Coba Tinjau): '}</strong>
-                    {q.explanation}
-                  </div>
-                )}
               </div>
             );
           })}
@@ -757,6 +761,8 @@ export function EvaluasiAkhirPage({
             </button>
           </div>
         </form>
+      )}
+        </>
       )}
     </div>
   );

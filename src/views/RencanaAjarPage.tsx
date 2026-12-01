@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Dialog, DialogBackdrop, DialogPanel } from '@headlessui/react';
 import {
   Check,
   Copy,
@@ -6,6 +7,7 @@ import {
   PlusCircle,
   Save,
   Trash2,
+  X,
 } from 'lucide-react';
 import type { GeneratedLessonPlan, LearningDimension, LessonPlanInput } from '../types/diferensa';
 import { generateLessonPlan } from '../utils/diferensaEngine';
@@ -48,6 +50,7 @@ export function RencanaAjarPage({
   onSavePlan,
   onDeletePlan,
 }: RencanaAjarPageProps) {
+  const [isFormModalOpen, setIsFormModalOpen] = useState(false);
   const [form, setForm] = useState<LessonPlanInput>(INITIAL_FORM);
   const [errorMsg, setErrorMsg] = useState<string>('');
   const [activePlan, setActivePlan] = useState<GeneratedLessonPlan | null>(
@@ -155,27 +158,58 @@ export function RencanaAjarPage({
               untuk menghasilkan rancangan ajar yang dapat disunting langsung.
             </p>
           </div>
-          <button
-            type="button"
-            onClick={handleFillSample}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-blue-900 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <PlusCircle className="w-4 h-4" aria-hidden="true" />
-            <span>Isi Contoh Cepat</span>
-          </button>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <button
+              type="button"
+              onClick={() => setIsFormModalOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-xs font-semibold text-white whitespace-nowrap cursor-pointer shadow-xs"
+            >
+              <PlusCircle className="w-4 h-4" aria-hidden="true" />
+              <span>Buat Rancangan Kelas</span>
+            </button>
+          </div>
         </div>
       </header>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-        <section className="lg:col-span-5 space-y-5">
-          <form
-            onSubmit={handleGenerate}
-            className="rounded-2xl bg-white border border-slate-200 p-6 space-y-4"
-            noValidate
+      {/* Modal Formulir Rancangan Kelas (@headlessui/react) */}
+      <Dialog
+        open={isFormModalOpen}
+        onClose={() => setIsFormModalOpen(false)}
+        className="relative z-50"
+      >
+        <DialogBackdrop
+          transition
+          className="fixed inset-0 bg-slate-900/50 backdrop-blur-xs transition-opacity duration-200 ease-out data-closed:opacity-0"
+        />
+        <div className="fixed inset-0 flex w-screen items-center justify-center p-4 overflow-y-auto">
+          <DialogPanel
+            transition
+            className="w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-2xl bg-white border border-slate-200 p-6 shadow-xl transition duration-200 ease-out data-closed:scale-95 data-closed:opacity-0"
           >
-            <h2 className="font-display text-lg font-bold text-slate-900">
-              Formulir Rancangan Kelas
-            </h2>
+            <form onSubmit={(e) => { handleGenerate(e); setIsFormModalOpen(false); }} className="space-y-4" noValidate>
+              <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-100">
+                <h2 id="modal-formulir-rpp" className="font-display text-lg font-bold text-slate-900">
+                  Formulir Rancangan Kelas
+                </h2>
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={handleFillSample}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 hover:bg-sky-100 border border-sky-200 text-xs font-semibold text-blue-900 cursor-pointer"
+                  >
+                    <PlusCircle className="w-3.5 h-3.5" aria-hidden="true" />
+                    <span>Isi Contoh</span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setIsFormModalOpen(false)}
+                    aria-label="Tutup formulir"
+                    className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
@@ -316,7 +350,12 @@ export function RencanaAjarPage({
               Buat Rencana Ajar
             </button>
           </form>
+          </DialogPanel>
+        </div>
+      </Dialog>
 
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <section className="lg:col-span-5 space-y-5">
           <div className="rounded-2xl bg-white border border-slate-200 p-5 space-y-3">
             <h3 className="font-display text-sm font-bold text-slate-900">
               Daftar Rancangan Tersimpan ({savedPlans.length})

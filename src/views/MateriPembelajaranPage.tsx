@@ -55,7 +55,7 @@ export function MateriPembelajaranPage({
       code: 'Kategori A',
       title: 'Diferensiasi Konten',
       description:
-        'Penyesuaian materi & sumber belajar (teks, gambar, video, audio, tingkat kompleksitas) dilengkapi formulir perancangan guru.',
+        'Penyesuaian materi & sumber belajar (teks, gambar, video, audio, tingkat kompleksitas) dilengkapi E-Modul Flipbook 3D.',
       savedCount: kontenCount,
       icon: Layers,
       iconBg: 'bg-sky-100 text-sky-800',
@@ -66,7 +66,7 @@ export function MateriPembelajaranPage({
       code: 'Kategori B',
       title: 'Diferensiasi Proses',
       description:
-        'Penyesuaian aktivitas belajar (individu, kelompok, diskusi, eksperimen, permainan edukatif, media interaktif) & formulir kelas.',
+        'Penyesuaian aktivitas belajar (individu, kelompok, diskusi, eksperimen, permainan edukatif, media interaktif) & E-Modul Flipbook 3D.',
       savedCount: prosesCount,
       icon: Route,
       iconBg: 'bg-violet-100 text-violet-800',
@@ -77,7 +77,7 @@ export function MateriPembelajaranPage({
       code: 'Kategori C',
       title: 'Diferensiasi Produk',
       description:
-        'Pilihan bentuk karya siswa (poster, presentasi, peta konsep, maket, laporan, video/audio) lengkap dengan rubrik penilaian.',
+        'Pilihan bentuk karya siswa (poster, presentasi, peta konsep, maket, laporan, video/audio) dilengkapi E-Modul Flipbook 3D.',
       savedCount: produkCount,
       icon: Palette,
       iconBg: 'bg-teal-100 text-teal-800',
@@ -99,7 +99,7 @@ export function MateriPembelajaranPage({
             </h1>
             <p className="text-sm text-slate-600 mt-1.5 max-w-2xl">
               Pilih salah satu dari tiga kategori utama di bawah untuk membuka halaman materi
-              khusus beserta formulir perancangannya, atau pelajari 5 fondasi konsep inti.
+              khusus dan membaca E-Modul Flipbook 3D interaktif, atau pelajari 5 fondasi konsep inti.
             </p>
           </div>
           <div className="text-sm font-semibold text-slate-700 bg-slate-50 border border-slate-200 rounded-xl px-4 py-2.5 shrink-0 tabular-nums">
