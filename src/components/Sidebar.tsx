@@ -53,14 +53,6 @@ export interface NavCategory {
 // 7. RESTRUKTURISASI MENU ALUR LINEAR (Anti-Overstimulation)
 export const NAV_CATEGORIES: NavCategory[] = [
   {
-    id: 'beranda-group',
-    label: 'Utama',
-    icon: Home,
-    items: [
-      { id: 'beranda', label: 'Beranda Portal', sublabel: 'Dashboard & Pengantar Belajar', icon: Home },
-    ],
-  },
-  {
     id: 'alur-5-tahap',
     label: '5 Tahap Alur Belajar',
     icon: ClipboardList,
@@ -89,7 +81,7 @@ export const NAV_CATEGORIES: NavCategory[] = [
 
 export function DiferensaLogo({ compact = false }: { compact?: boolean }) {
   return (
-    <div className="flex items-center gap-3 shrink-0">
+    <Link href="/" className="flex items-center gap-3 shrink-0 hover:opacity-90 transition-opacity">
       <div className="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-xs shrink-0">
         <Compass className="w-5 h-5 text-white" aria-hidden="true" />
       </div>
@@ -103,7 +95,7 @@ export function DiferensaLogo({ compact = false }: { compact?: boolean }) {
           </span>
         </div>
       )}
-    </div>
+    </Link>
   );
 }
 
@@ -160,7 +152,7 @@ export function Sidebar({
           <nav className="space-y-3">
             {NAV_CATEGORIES.map((cat) => {
               const isCatActive = cat.items.some((item) => item.id === activeRoute);
-              const isOpen = openDropdown === cat.id || (openDropdown === null && isCatActive) || cat.id === 'alur-5-tahap';
+              const isOpen = openDropdown === cat.id || (openDropdown === null && isCatActive);
 
               return (
                 <div key={cat.id} className="space-y-1">

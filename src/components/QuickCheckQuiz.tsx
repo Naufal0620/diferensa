@@ -1,5 +1,7 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { CheckCircle2, HelpCircle } from 'lucide-react';
+
+export type QuizAnswerStatus = 'unanswered' | 'correct' | 'wrong';
 
 interface QuickCheckQuizProps {
   moduleId: string;
@@ -10,6 +12,9 @@ interface QuickCheckQuizProps {
   explanation: string;
   isCompleted: boolean;
   onComplete: (moduleId: string) => void;
+  onAnswerChange?: (hasAnswered: boolean) => void;
+  onAnswerStatus?: (status: QuizAnswerStatus) => void;
+  resetSignal?: number;
 }
 
 export function QuickCheckQuiz({
@@ -21,11 +26,49 @@ export function QuickCheckQuiz({
   explanation,
   isCompleted,
   onComplete,
+  onAnswerChange,
+  onAnswerStatus,
+  resetSignal = 0,
 }: QuickCheckQuizProps) {
-  const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
+  const storageKey = `diferensa_quiz_answer_${moduleId}`;
+  const [selectedIdx, setSelectedIdx] = useState<number | null>(() => {
+    if (typeof window === 'undefined') return null;
+    try {
+      const saved = window.localStorage.getItem(storageKey);
+      if (saved !== null) {
+        const parsed = Number(saved);
+        if (!Number.isNaN(parsed) && parsed >= 0 && parsed < options.length) return parsed;
+      }
+    } catch {}
+    return null;
+  });
+
+  useEffect(() => {
+    if (resetSignal > 0) {
+      setSelectedIdx(null);
+      try {
+        window.localStorage.removeItem(storageKey);
+      } catch {}
+      onAnswerChange?.(false);
+      onAnswerStatus?.('unanswered');
+    }
+  }, [resetSignal, storageKey, onAnswerChange, onAnswerStatus]);
+
+  useEffect(() => {
+    if (selectedIdx === null) {
+      onAnswerStatus?.(isCompleted ? 'correct' : 'unanswered');
+    } else {
+      onAnswerStatus?.(selectedIdx === correctIndex ? 'correct' : 'wrong');
+    }
+  }, [selectedIdx, correctIndex, isCompleted, onAnswerStatus]);
 
   const handleSelect = (idx: number) => {
     setSelectedIdx(idx);
+    try {
+      window.localStorage.setItem(storageKey, String(idx));
+    } catch {}
+    onAnswerChange?.(true);
+    onAnswerStatus?.(idx === correctIndex ? 'correct' : 'wrong');
     if (idx === correctIndex && !isCompleted) {
       onComplete(moduleId);
     }

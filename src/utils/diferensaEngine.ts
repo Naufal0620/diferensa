@@ -393,15 +393,16 @@ export function calculateOverallProgress(
   const inclusiveBonus = progress.inclusivePlan !== null ? 0.25 : 0;
   const modulesRatio = Math.min(1, modulesBaseRatio * 0.75 + (subMateriBonus / 3) * 0.25 + inclusiveBonus * 0.2);
 
+  const simTarget = Math.min(3, totalSimulations || 3);
   const simRatio =
-    totalSimulations > 0
-      ? Math.min(1, Object.keys(progress.completedSimulations).length / totalSimulations)
+    simTarget > 0
+      ? Math.min(1, Object.keys(progress.completedSimulations).length / simTarget)
       : 0;
   const plannerDone = progress.savedLessonPlans.length > 0 ? 1 : 0;
 
   const tieredCount = Object.keys(progress.tieredEvaluations ?? {}).length;
   const evaluationDone =
-    progress.evaluationResult !== null || tieredCount >= 3 ? 1 : tieredCount > 0 ? Math.min(0.9, tieredCount / 3) : 0;
+    tieredCount >= 6 ? 1 : tieredCount > 0 ? Math.min(0.95, tieredCount / 6) : progress.evaluationResult !== null ? 1 : 0;
 
   const totalStages = 5;
   const completedStages =
