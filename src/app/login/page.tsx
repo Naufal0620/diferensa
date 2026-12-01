@@ -66,7 +66,7 @@ export default function LoginPage() {
       }
 
       setTimeout(() => {
-        router.push('/');
+        router.push('/dashboard/diagnostic');
         router.refresh();
       }, 600);
     } catch (err: any) {
@@ -98,12 +98,6 @@ export default function LoginPage() {
               Portal Pendidik &amp; Guru
             </span>
           </div>
-        </Link>
-        <Link
-          href="/admin/login"
-          className="text-xs font-semibold text-slate-500 hover:text-blue-900 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-900/40 bg-white transition-colors"
-        >
-          Masuk Administrator →
         </Link>
       </header>
 
@@ -238,37 +232,17 @@ export default function LoginPage() {
             </button>
           </form>
 
-          {/* Toggle Register / Login */}
+          {/* Link to Register */}
           <div className="mt-6 pt-5 border-t border-slate-100 text-center">
-            {isRegister ? (
-              <p className="text-xs text-slate-500">
-                Sudah memiliki akun?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRegister(false);
-                    setErrorMsg('');
-                  }}
-                  className="font-bold text-blue-900 hover:underline cursor-pointer"
-                >
-                  Masuk di sini
-                </button>
-              </p>
-            ) : (
-              <p className="text-xs text-slate-500">
-                Belum memiliki akun?{' '}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsRegister(true);
-                    setErrorMsg('');
-                  }}
-                  className="font-bold text-blue-900 hover:underline cursor-pointer"
-                >
-                  Daftar akun pendidik baru
-                </button>
-              </p>
-            )}
+            <p className="text-xs text-slate-500">
+              Belum ada akun?{' '}
+              <Link
+                href="/register"
+                className="font-bold text-blue-900 hover:underline"
+              >
+                Register di sini
+              </Link>
+            </p>
           </div>
         </div>
       </main>
