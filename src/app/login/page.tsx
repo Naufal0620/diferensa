@@ -76,12 +76,6 @@ export default function LoginPage() {
     }
   };
 
-  const handleQuickDemo = () => {
-    setIsRegister(false);
-    setEmail('guru@diferensa.id');
-    setPassword('guru123');
-  };
-
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col justify-between">
       {/* Top Header Bar */}
@@ -119,23 +113,6 @@ export default function LoginPage() {
                 : 'Akses 5 tahap pembelajaran berdiferensiasi dan lanjutkan progres Anda.'}
             </p>
           </div>
-
-          {/* Quick Demo Fill Button */}
-          {!isRegister && (
-            <div className="mb-5 p-3 rounded-2xl bg-amber-50/70 border border-amber-200 flex items-center justify-between text-xs">
-              <div className="space-y-0.5">
-                <span className="font-bold text-amber-900 block">Ingin coba akun demo?</span>
-                <span className="text-[11px] text-amber-700">guru@diferensa.id / guru123</span>
-              </div>
-              <button
-                type="button"
-                onClick={handleQuickDemo}
-                className="px-2.5 py-1.5 rounded-lg bg-amber-200 hover:bg-amber-300 text-amber-950 font-bold text-[11px] transition-colors cursor-pointer"
-              >
-                Gunakan Demo
-              </button>
-            </div>
-          )}
 
           {/* Alert Error / Success */}
           {errorMsg && (
