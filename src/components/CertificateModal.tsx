@@ -1,9 +1,14 @@
 'use client';
 
-import { useRef, useState } from 'react';
-import { Award, Download, CheckCircle2, ShieldCheck, X } from 'lucide-react';
-import jsPDF from 'jspdf';
-import html2canvas from 'html2canvas';
+import { useEffect, useRef, useState } from 'react';
+import { Award, Download, ShieldCheck, X } from 'lucide-react';
+import QRCode from 'qrcode';
+
+export interface CompetencyItem {
+  aspect: string;
+  score: number | string;
+  predicate: string;
+}
 
 interface CertificateModalProps {
   teacherName: string;
@@ -11,21 +16,58 @@ interface CertificateModalProps {
   score?: number;
   grade?: string;
   gradeLabel?: string;
+  competencies?: CompetencyItem[];
   isOpen: boolean;
   onClose: () => void;
+}
+
+export function getPredicateFromScore(score: number | string): string {
+  const num = Number(score);
+  if (Number.isNaN(num)) return String(score);
+  if (num >= 85) return 'Sangat Baik';
+  if (num >= 75) return 'Baik';
+  if (num >= 60) return 'Cukup';
+  return 'Butuh Bimbingan';
 }
 
 export function CertificateModal({
   teacherName,
   schoolName,
   score = 100,
-  grade = 'A+',
-  gradeLabel = 'Istimewa / Sangat Memuaskan',
+  competencies,
   isOpen,
   onClose,
 }: CertificateModalProps) {
   const certRef = useRef<HTMLDivElement>(null);
-  const [downloading, setDownloading] = useState(false);
+  const [dbCertNumber, setDbCertNumber] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string>('');
+
+  const fallbackCertNumber = `DIFERENSA/CERT/${new Date().getFullYear()}/${Math.floor(100000 + (teacherName.length * 77) % 900000)}`;
+  const certNumber = dbCertNumber || fallbackCertNumber;
+
+  useEffect(() => {
+    if (!isOpen) return;
+    fetch('/api/sync-progress')
+      .then((res) => res.json())
+      .then((data) => {
+        if (data?.certificateNumber) {
+          setDbCertNumber(data.certificateNumber);
+        }
+      })
+      .catch(() => {});
+  }, [isOpen]);
+
+  useEffect(() => {
+    if (!isOpen || typeof window === 'undefined') return;
+    const verifyUrl = `${window.location.origin}/verify?cert=${encodeURIComponent(certNumber)}`;
+    QRCode.toDataURL(verifyUrl, {
+      width: 180,
+      margin: 1,
+      color: { dark: '#0f294a', light: '#ffffff' },
+    })
+      .then(setQrDataUrl)
+      .catch(() => {});
+  }, [isOpen, certNumber]);
 
   if (!isOpen) return null;
 
@@ -33,45 +75,30 @@ export function CertificateModal({
     dateStyle: 'long',
   }).format(new Date());
 
-  const certNumber = `DIFERENSA/CERT/${new Date().getFullYear()}/${Math.floor(100000 + (teacherName.length * 77) % 900000)}`;
+  const defaultPredicate = getPredicateFromScore(score);
+  const rows: CompetencyItem[] = competencies ?? [
+    { aspect: 'Diferensiasi Konten', score, predicate: defaultPredicate },
+    { aspect: 'Diferensiasi Proses', score, predicate: defaultPredicate },
+    { aspect: 'Diferensiasi Produk', score, predicate: defaultPredicate },
+    { aspect: 'Pembelajaran Inklusif', score, predicate: defaultPredicate },
+  ];
 
-  const handleDownloadPdf = async () => {
-    if (!certRef.current) return;
-    setDownloading(true);
-    try {
-      const canvas = await html2canvas(certRef.current, {
-        scale: 2,
-        useCORS: true,
-        backgroundColor: '#ffffff',
-      });
-      const imgData = canvas.toDataURL('image/png');
-
-      // Landscape A4: 297mm x 210mm
-      const pdf = new jsPDF('landscape', 'mm', 'a4');
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = pdf.internal.pageSize.getHeight();
-
-      pdf.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
-      pdf.save(`Sertifikat-Diferensa-${teacherName.replace(/\s+/g, '_')}.pdf`);
-    } catch (err) {
-      console.error('Gagal mengunduh sertifikat PDF:', err);
-    } finally {
-      setDownloading(false);
-    }
+  const handleDownloadPdf = () => {
+    window.print();
   };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-xs overflow-y-auto">
-      <div className="relative w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 flex flex-col gap-6 my-auto">
+      <div className="relative w-full max-w-3xl bg-white rounded-2xl shadow-2xl p-6 sm:p-8 flex flex-col gap-6 my-auto">
         <div className="flex items-center justify-between border-b border-slate-100 pb-4">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
               <Award className="w-5 h-5" />
             </div>
             <div>
-              <h2 className="text-lg font-bold text-slate-900">Sertifikat Kelulusan Resmi</h2>
+              <h2 className="text-lg font-bold text-slate-900">Sertifikat Kompetensi Resmi</h2>
               <p className="text-xs text-slate-500">
-                Pencapaian Kompetensi Pembelajaran Berdiferensiasi
+                Pelatihan Pembelajaran Berdiferensiasi untuk Guru (Format Portrait A4)
               </p>
             </div>
           </div>
@@ -83,81 +110,123 @@ export function CertificateModal({
           </button>
         </div>
 
-        {/* Certificate Canvas Area */}
+        {/* Certificate Canvas Area (Portrait A4: 595x842) */}
         <div className="overflow-x-auto pb-2">
           <div
+            id="certificate-print-area"
             ref={certRef}
-            className="w-[842px] h-[595px] mx-auto bg-gradient-to-br from-slate-50 via-white to-sky-50/40 p-8 border-12 border-double border-blue-900 flex flex-col justify-between relative shadow-inner text-slate-800 shrink-0"
+            className="w-[595px] h-[842px] mx-auto bg-[#fdfcf8] p-7 relative shadow-inner text-slate-800 shrink-0 overflow-hidden flex flex-col justify-between"
           >
-            {/* Watermark Logo Accent */}
-            <div className="absolute inset-0 flex items-center justify-center opacity-[0.03] pointer-events-none">
-              <Award className="w-96 h-96 text-blue-950" />
-            </div>
+            {/* Corner Navy & Gold Ribbons */}
+            <div
+              className="absolute -top-12 -left-12 w-44 h-44 bg-[#0f294a] -rotate-45 pointer-events-none"
+              style={{ boxShadow: '0 6px 0 0 #c59b27' }}
+            />
+            <div
+              className="absolute -bottom-12 -right-12 w-44 h-44 bg-[#0f294a] -rotate-45 pointer-events-none"
+              style={{ boxShadow: '0 -6px 0 0 #c59b27' }}
+            />
 
-            {/* Header */}
-            <div className="text-center relative z-10">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100 text-blue-900 font-bold text-xs uppercase tracking-widest mb-3">
-                <ShieldCheck className="w-3.5 h-3.5" />
-                <span>Kementerian Pelatihan DIFERENSA Indonesia</span>
-              </div>
-              <h1 className="font-serif text-3xl font-extrabold tracking-wide text-blue-950 uppercase">
-                Sertifikat Kelulusan & Penguasaan
-              </h1>
-              <p className="text-xs font-medium text-slate-500 tracking-wider mt-1">
-                NOMOR DOKUMEN: {certNumber}
-              </p>
-            </div>
+            {/* Outer & Inner Gold Frame */}
+            <div className="w-full h-full border-2 border-[#c59b27] p-1.5 relative z-10 flex flex-col">
+              <div className="w-full h-full border border-[#c59b27]/70 px-8 py-7 flex flex-col justify-between">
+                {/* Header & Logo */}
+                <div className="text-center space-y-1.5">
+                  <div className="inline-flex flex-col items-center justify-center mb-1">
+                    <img
+                      src="/diferensa-with-title.png"
+                      alt="Logo Diferensa"
+                      className="h-14 w-auto object-contain"
+                    />
+                  </div>
 
-            {/* Body */}
-            <div className="text-center space-y-3 relative z-10 my-auto">
-              <p className="text-sm text-slate-600 italic">Diberikan secara terhormat kepada:</p>
-              <h2 className="font-serif text-3xl font-bold text-slate-900 underline decoration-amber-500 decoration-2 underline-offset-8">
-                {teacherName || 'Nama Pendidik'}
-              </h2>
-              <p className="text-sm font-semibold text-slate-700">{schoolName || 'Sekolah / Satuan Pendidikan'}</p>
-
-              <div className="max-w-xl mx-auto pt-2">
-                <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                  Telah berhasil menyelesaikan secara tuntas seluruh tahapan pelatihan kompetensi{' '}
-                  <strong className="text-blue-950 font-bold">
-                    Pembelajaran Berdiferensiasi (Konten, Proses, Produk &amp; Kelas Inklusif)
-                  </strong>{' '}
-                  pada tingkat Pendidikan Dasar & Menengah dengan predikat kelulusan{' '}
-                  <span className="font-extrabold text-blue-900 bg-blue-50 px-2 py-0.5 rounded-md border border-blue-200">
-                    Grade {grade} ({score}/100)
-                  </span>{' '}
-                  — <em>{gradeLabel}</em>.
-                </p>
-              </div>
-            </div>
-
-            {/* Footer / Signatures */}
-            <div className="flex items-end justify-between border-t border-slate-200 pt-4 relative z-10 px-6">
-              <div className="text-left text-xs space-y-1">
-                <p className="text-slate-500">Diterbitkan pada:</p>
-                <p className="font-semibold text-slate-800">{todayStr}</p>
-                <span className="inline-flex items-center gap-1 text-[11px] text-teal-700 font-medium">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Terverifikasi Digital
-                </span>
-              </div>
-
-              <div className="flex flex-col items-center">
-                <div className="w-16 h-16 rounded-full border-4 border-double border-amber-600/40 bg-amber-50/50 flex items-center justify-center text-amber-700 shadow-xs mb-1">
-                  <Award className="w-8 h-8" />
+                  <h1 className="text-[26px] font-extrabold tracking-wide text-slate-900 uppercase leading-tight">
+                    Sertifikat Kompetensi
+                  </h1>
+                  <p className="text-sm font-serif text-slate-700">
+                    Pelatihan Pembelajaran Berdiferensiasi untuk Guru
+                  </p>
                 </div>
-                <span className="text-[10px] font-bold text-slate-400 tracking-widest uppercase">
-                  SEAL OF EXCELLENCE
-                </span>
-              </div>
 
-              <div className="text-right text-xs space-y-1">
-                <p className="text-slate-500">Koordinator Tim Pengembang</p>
-                <div className="h-8 flex items-center justify-end">
-                  <span className="font-serif italic font-bold text-blue-900 text-sm">
-                    Tim Pengembang DIFERENSA
-                  </span>
+                {/* Recipient */}
+                <div className="text-center space-y-1 my-2">
+                  <p className="text-xs font-serif text-slate-600">Diberikan kepada:</p>
+                  <h2
+                    className="text-[#0f294a] px-4 py-1"
+                    style={{
+                      fontFamily: 'var(--font-italianno), cursive',
+                      fontSize: '40pt',
+                      lineHeight: 1.05,
+                    }}
+                  >
+                    {teacherName || 'Nama Pendidik'}
+                  </h2>
+                  <p className="text-xs font-semibold text-slate-600">
+                    {schoolName || 'Sekolah / Satuan Pendidikan'}
+                  </p>
                 </div>
-                <p className="font-semibold text-slate-800">Platform DIFERENSA SBM</p>
+
+                {/* Body & Competency Table */}
+                <div className="space-y-4">
+                  <p className="text-xs font-serif text-center text-slate-700 leading-relaxed px-2">
+                    Telah berhasil menyelesaikan 5 Tahap Pembelajaran Mandiri pada Platform
+                    Pembelajaran Berdiferensiasi dengan rincian capaian kompetensi sebagai berikut:
+                  </p>
+
+                  <table className="w-full border-collapse text-xs">
+                    <thead>
+                      <tr className="bg-[#0f294a] text-white">
+                        <th className="border border-slate-400 py-2 px-2.5 text-center w-10">No.</th>
+                        <th className="border border-slate-400 py-2 px-3 text-left">
+                          Aspek Kompetensi
+                        </th>
+                        <th className="border border-slate-400 py-2 px-3 text-center w-20">Skor</th>
+                        <th className="border border-slate-400 py-2 px-3 text-center w-24">
+                          Predikat
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {rows.map((row, idx) => (
+                        <tr key={row.aspect} className="bg-white/80">
+                          <td className="border border-slate-400 py-2 px-2.5 text-center font-medium">
+                            {idx + 1}.
+                          </td>
+                          <td className="border border-slate-400 py-2 px-3 font-medium text-slate-800">
+                            {row.aspect}
+                          </td>
+                          <td className="border border-slate-400 py-2 px-3 text-center font-semibold text-slate-900">
+                            {row.score}
+                          </td>
+                          <td className="border border-slate-400 py-2 px-3 text-center font-bold text-[#0f294a]">
+                            {row.predicate}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+
+                {/* Verification Box */}
+                <div className="flex flex-col items-center justify-center pt-2">
+                  <div className="w-24 h-24 border border-slate-700 bg-white flex flex-col items-center justify-center p-1">
+                    {qrDataUrl ? (
+                      <img
+                        src={qrDataUrl}
+                        alt="QR Verifikasi Sertifikat"
+                        className="w-full h-full object-contain"
+                      />
+                    ) : (
+                      <ShieldCheck className="w-10 h-10 text-[#0f294a]" />
+                    )}
+                  </div>
+                  <p className="text-xs font-serif italic text-slate-700 mt-1.5">
+                    Verifikasi Sertifikat
+                  </p>
+                  <p className="text-[9px] font-mono text-slate-500 mt-0.5">
+                    {certNumber} · {todayStr}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -166,7 +235,7 @@ export function CertificateModal({
         {/* Action Controls */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
           <p className="text-xs text-slate-500">
-            Sertifikat dicetak dalam format resmi <strong>Landscape A4</strong> beresolusi tinggi.
+            Sertifikat dicetak dalam format resmi <strong>Portrait A4</strong> beresolusi tinggi.
           </p>
           <div className="flex items-center gap-3 w-full sm:w-auto">
             <button
@@ -178,16 +247,43 @@ export function CertificateModal({
             </button>
             <button
               type="button"
-              disabled={downloading}
               onClick={handleDownloadPdf}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition-all cursor-pointer disabled:opacity-50"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold shadow-sm transition-all cursor-pointer"
             >
               <Download className="w-4 h-4" />
-              <span>{downloading ? 'Memproses PDF...' : 'Download Sertifikat (PDF)'}</span>
+              <span>Download (PDF)</span>
             </button>
           </div>
         </div>
       </div>
+
+      <style jsx global>{`
+        @media print {
+          @page {
+            size: A4 portrait;
+            margin: 0;
+          }
+          body * {
+            visibility: hidden;
+          }
+          #certificate-print-area,
+          #certificate-print-area * {
+            visibility: visible;
+          }
+          #certificate-print-area {
+            position: fixed;
+            left: 0;
+            top: 0;
+            width: 595px !important;
+            height: 842px !important;
+            zoom: 1.334;
+            margin: 0 !important;
+            box-shadow: none !important;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+          }
+        }
+      `}</style>
     </div>
   );
 }
