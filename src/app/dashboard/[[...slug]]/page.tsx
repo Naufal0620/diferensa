@@ -287,15 +287,17 @@ export default function DiferensaDashboard() {
       .catch(() => {});
   }, []);
 
-  const handleLogout = () => {
+  const handleLogout = async () => {
+    setHasHydrated(false);
     setCurrentUser(null);
     setProfile(DEFAULT_TEACHER_PROFILE);
     setProgress(EMPTY_PROGRESS);
     try {
       window.localStorage.removeItem(STORAGE_KEYS.PROGRESS);
       window.localStorage.removeItem(STORAGE_KEYS.PROFILE);
+      await fetch('/api/auth/logout', { method: 'POST' });
     } catch {
-      // ignore storage errors
+      // ignore storage/network errors
     }
     router.push('/login');
   };
