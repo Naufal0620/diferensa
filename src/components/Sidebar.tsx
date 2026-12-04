@@ -82,9 +82,11 @@ export const NAV_CATEGORIES: NavCategory[] = [
 export function DiferensaLogo({ compact = false }: { compact?: boolean }) {
   return (
     <Link href="/" className="flex items-center gap-3 shrink-0 hover:opacity-90 transition-opacity">
-      <div className="w-10 h-10 rounded-xl bg-blue-900 text-white flex items-center justify-center shadow-xs shrink-0">
-        <Compass className="w-5 h-5 text-white" aria-hidden="true" />
-      </div>
+      <img
+        src="/logo.png"
+        alt="Logo Diferensa"
+        className="w-10 h-10 rounded-xl object-contain shrink-0"
+      />
       {!compact && (
         <div className="min-w-0">
           <span className="font-display text-lg font-extrabold tracking-tight text-slate-900 block leading-none">

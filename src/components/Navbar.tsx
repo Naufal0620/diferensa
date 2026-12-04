@@ -22,6 +22,11 @@ export function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* Brand Logo - Clean, authoritative, no quirky pills */}
           <Link href="/" className="flex items-center gap-3">
+            <img
+              src="/logo.png"
+              alt="Logo Diferensa"
+              className="w-8 h-8 rounded-lg object-contain shrink-0"
+            />
             <span className="font-extrabold text-lg tracking-tight text-slate-900 hover:text-blue-700 transition-colors">
               DIFERENSA
             </span>
