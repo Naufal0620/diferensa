@@ -85,6 +85,21 @@ export function ProfilSayaPage({
   const totalMateriPlans =
     progress.kontenPlans.length + progress.prosesPlans.length + progress.produkPlans.length;
 
+  const nextMateriRoute: NavRoute =
+    progress.kontenPlans.length === 0
+      ? 'diferensiasi-konten'
+      : progress.prosesPlans.length === 0
+        ? 'diferensiasi-proses'
+        : progress.produkPlans.length === 0
+          ? 'diferensiasi-produk'
+          : progress.inclusivePlan === null
+            ? 'pembelajaran-inklusif'
+            : 'materi-pembelajaran';
+
+  const isMateriDone =
+    (progress.completedModules.length >= LEARNING_MODULES.length || totalMateriPlans >= 3) &&
+    progress.inclusivePlan !== null;
+
   const activityItems: {
     label: string;
     detail: string;
@@ -102,25 +117,20 @@ export function ProfilSayaPage({
       icon: ClipboardList,
     },
     {
-      label: 'Materi Pembelajaran (Konten, Proses, Produk)',
-      detail: `${progress.completedModules.length}/${LEARNING_MODULES.length} modul konsep · ${totalMateriPlans} rancangan kategori`,
-      done: progress.completedModules.length >= LEARNING_MODULES.length || totalMateriPlans >= 3,
-      route: 'materi-pembelajaran',
+      label: 'Materi Pembelajaran & Kelas Inklusif',
+      detail: `${progress.completedModules.length}/${LEARNING_MODULES.length} modul konsep · ${totalMateriPlans} rancangan kategori · ${
+        progress.inclusivePlan
+          ? `${progress.inclusivePlan.enabledAccommodations.length} akomodasi inklusif`
+          : 'Inklusif belum diatur'
+      }`,
+      done: isMateriDone,
+      route: nextMateriRoute,
       icon: BookOpen,
     },
     {
-      label: 'Pembelajaran Inklusif',
-      detail: progress.inclusivePlan
-        ? `${progress.inclusivePlan.enabledAccommodations.length} akomodasi inklusif diaktifkan`
-        : 'Belum menyusun pengaturan kelas inklusif',
-      done: progress.inclusivePlan !== null,
-      route: 'pembelajaran-inklusif',
-      icon: HeartHandshake,
-    },
-    {
       label: 'Simulasi Ruang Kelas',
-      detail: `${Object.keys(progress.completedSimulations).length} dari ${CLASSROOM_SCENARIOS.length} kasus diselesaikan`,
-      done: Object.keys(progress.completedSimulations).length >= CLASSROOM_SCENARIOS.length,
+      detail: `${Object.keys(progress.completedSimulations).length} dari ${Math.max(10, CLASSROOM_SCENARIOS.length)} kasus diselesaikan`,
+      done: Object.keys(progress.completedSimulations).length >= Math.max(10, CLASSROOM_SCENARIOS.length),
       route: 'simulasi-kelas',
       icon: MonitorPlay,
     },

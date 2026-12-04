@@ -102,43 +102,6 @@ export async function POST(req: Request) {
       .limit(1);
 
     if (userList.length === 0) {
-      // Jika akun demo guru@diferensa.id belum punya password, auto-create
-      if (cleanEmail === 'guru@diferensa.id' && password === 'guru123') {
-        const hashedPassword = hashPassword('guru123');
-        const inserted = await db
-          .insert(users)
-          .values({
-            name: 'Budi Santoso, S.Pd.',
-            email: 'guru@diferensa.id',
-            school: 'Sekolah / Satuan Pendidikan Sukamaju 01',
-            role: 'teacher',
-            passwordHash: hashedPassword,
-          })
-          .returning();
-        const demoUser = inserted[0];
-        const sessionUser = {
-          id: demoUser.id,
-          name: demoUser.name,
-          email: demoUser.email,
-          school: demoUser.school || 'Sekolah / Satuan Pendidikan',
-          role: 'teacher' as const,
-        };
-        const token = signSessionToken(sessionUser);
-        const res = NextResponse.json({
-          success: true,
-          user: sessionUser,
-          message: 'Berhasil masuk sebagai Pengajar.',
-        });
-        res.cookies.set(AUTH_COOKIE_NAME, token, {
-          httpOnly: true,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          path: '/',
-          maxAge: 60 * 60 * 24 * 7,
-        });
-        return res;
-      }
-
       return NextResponse.json(
         { error: 'Email atau kata sandi tidak sesuai.' },
         { status: 401 }
