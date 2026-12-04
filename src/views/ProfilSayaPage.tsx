@@ -104,8 +104,8 @@ export function ProfilSayaPage({
   const completedMateriParts =
     Math.max(
       subMateriPlansCount,
-      progress.completedModules.length >= LEARNING_MODULES.length ? 3 : 0
-    ) + (progress.inclusivePlan !== null ? 1 : 0);
+      progress.completedModules.length >= 4 ? 3 : 0
+    ) + (progress.inclusivePlan !== null || progress.completedModules.includes('mod-inklusif') ? 1 : 0);
 
   const isMateriDone = completedMateriParts === 4;
 

@@ -86,12 +86,28 @@ export async function POST(req: Request) {
     }
 
     // 2. Upsert Progres Belajar
+    const tieredValues = Object.values(progress.tieredEvaluations ?? {}) as Array<{ score?: number }>;
+    const hasTieredEval = tieredValues.length >= 6;
+    const isEvalDone = progress.evaluationResult !== null || hasTieredEval;
+    const tieredAvgScore =
+      tieredValues.length > 0
+        ? Math.round(
+            tieredValues.reduce((acc, item) => acc + Number(item?.score ?? 0), 0) /
+              tieredValues.length
+          )
+        : 0;
+    const finalEvalScore = progress.evaluationResult
+      ? String(progress.evaluationResult.score)
+      : hasTieredEval
+        ? String(tieredAvgScore)
+        : null;
+
     const isCompleted =
       progress.diagnosticResult !== null &&
       progress.completedModules?.length >= 3 &&
       Object.keys(progress.completedSimulations ?? {}).length >= 1 &&
       progress.savedLessonPlans?.length >= 1 &&
-      progress.evaluationResult !== null;
+      isEvalDone;
 
     const existingProgress = await db.select().from(teacherProgress).where(eq(teacherProgress.userId, userId)).limit(1);
 
@@ -104,8 +120,8 @@ export async function POST(req: Request) {
       completedModuleIds: progress.completedModules ?? [],
       completedSimulationIds: Object.keys(progress.completedSimulations ?? {}),
       savedLessonPlansCount: progress.savedLessonPlans?.length ?? 0,
-      evaluationCompleted: progress.evaluationResult !== null,
-      evaluationFinalScore: progress.evaluationResult ? String(progress.evaluationResult.score) : null,
+      evaluationCompleted: isEvalDone,
+      evaluationFinalScore: finalEvalScore,
       isEligibleForCertificate: isCompleted,
       updatedAt: new Date(),
     };
@@ -126,7 +142,7 @@ export async function POST(req: Request) {
           userId,
           recipientName: teacherName,
           schoolName: schoolName ?? 'Sekolah / Satuan Pendidikan',
-          finalScore: progress.evaluationResult ? String(progress.evaluationResult.score) : '100.00',
+          finalScore: finalEvalScore ?? '100.00',
         });
       }
     }
