@@ -96,11 +96,16 @@ export function ProfilSayaPage({
             ? 'pembelajaran-inklusif'
             : 'materi-pembelajaran';
 
-  const completedMateriParts =
+  const subMateriPlansCount =
     (progress.kontenPlans.length > 0 ? 1 : 0) +
     (progress.prosesPlans.length > 0 ? 1 : 0) +
-    (progress.produkPlans.length > 0 ? 1 : 0) +
-    (progress.inclusivePlan !== null ? 1 : 0);
+    (progress.produkPlans.length > 0 ? 1 : 0);
+
+  const completedMateriParts =
+    Math.max(
+      subMateriPlansCount,
+      progress.completedModules.length >= LEARNING_MODULES.length ? 3 : 0
+    ) + (progress.inclusivePlan !== null ? 1 : 0);
 
   const isMateriDone = completedMateriParts === 4;
 
