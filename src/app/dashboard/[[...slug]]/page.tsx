@@ -159,6 +159,7 @@ export default function DiferensaDashboard() {
   } | null>(null);
 
   const [progress, setProgress] = useState<LearningProgress>(EMPTY_PROGRESS);
+  const [hasHydrated, setHasHydrated] = useState(false);
   const [posts, setPosts] = useState<CommunityPost[]>(INITIAL_COMMUNITY_POSTS);
   const [profile, setProfile] = useState<TeacherProfile>(DEFAULT_TEACHER_PROFILE);
 
@@ -167,6 +168,7 @@ export default function DiferensaDashboard() {
     setProgress(loadProgressFromStorage());
     setPosts(loadFromStorage<CommunityPost[]>(STORAGE_KEYS.POSTS, INITIAL_COMMUNITY_POSTS));
     setProfile(loadFromStorage<TeacherProfile>(STORAGE_KEYS.PROFILE, DEFAULT_TEACHER_PROFILE));
+    setHasHydrated(true);
   }, []);
 
   // Ambil data session saat pertama kali mount
@@ -181,6 +183,112 @@ export default function DiferensaDashboard() {
             name: data.user.name,
             school: data.user.school || prev.school,
           }));
+
+          // Hydrate progres dari database jika ada
+          fetch('/api/sync-progress')
+            .then((res) => res.json())
+            .then((syncData) => {
+              const dbProg = syncData?.progress;
+              if (!dbProg) return;
+
+              setProgress((prev) => {
+                // Jangan timpa jika localStorage sudah punya progres lebih lengkap
+                const hasLocal =
+                  prev.diagnosticResult !== null ||
+                  prev.completedModules.length > 0 ||
+                  prev.evaluationResult !== null;
+                if (hasLocal) return prev;
+
+                const completedModules = Array.isArray(dbProg.completedModuleIds)
+                  ? dbProg.completedModuleIds
+                  : [];
+                const simIds = Array.isArray(dbProg.completedSimulationIds)
+                  ? dbProg.completedSimulationIds
+                  : [];
+                const completedSimulations: Record<string, string> = {};
+                simIds.forEach((id: string) => {
+                  completedSimulations[id] = 'completed';
+                });
+
+                const readinessAvg = Number(dbProg.diagnosticReadinessIndex ?? 2.5);
+                const evalScore = Number(dbProg.evaluationFinalScore ?? 0);
+
+                return {
+                  ...prev,
+                  diagnosticResult: dbProg.diagnosticCompleted
+                    ? {
+                        readinessAverage: readinessAvg,
+                        readinessCategory: dbProg.diagnosticCategory || 'Siap Menerapkan',
+                        dominantStyle: 'Visual',
+                        styleBreakdown: { Visual: 40, Auditori: 30, Kinestetik: 30 },
+                        recommendedContent: 'Modul Konten',
+                        recommendedProcess: 'Kelompok Fleksibel',
+                        recommendedProduct: 'Pilihan Karya',
+                        completedAt: new Date().toISOString(),
+                      }
+                    : prev.diagnosticResult,
+                  completedModules,
+                  completedSimulations,
+                  savedLessonPlans:
+                    dbProg.savedLessonPlansCount > 0 && prev.savedLessonPlans.length === 0
+                      ? ([
+                          {
+                            id: 'db-plan-1',
+                            title: 'Rencana Ajar Berdiferensiasi',
+                            subject: 'Umum',
+                            grade: 'Semua Jenjang',
+                            topic: 'Pembelajaran Berdiferensiasi',
+                            learningObjective: 'Memenuhi kebutuhan belajar murid secara beragam.',
+                            createdAt: new Date().toISOString(),
+                          },
+                        ] as unknown as GeneratedLessonPlan[])
+                      : prev.savedLessonPlans,
+                  evaluationResult: dbProg.evaluationCompleted
+                    ? {
+                        score: evalScore,
+                        totalQuestions: 10,
+                        correctCount: Math.round((evalScore / 100) * 10),
+                        passed: evalScore >= 70,
+                        predicate: evalScore >= 90 ? 'Sangat Mahir' : evalScore >= 75 ? 'Mahir' : 'Berkembang',
+                        answers: {},
+                        completedAt: new Date().toISOString(),
+                      }
+                    : prev.evaluationResult,
+                  inclusivePlan:
+                    dbProg.isEligibleForCertificate && !prev.inclusivePlan
+                      ? ({
+                          enabledAccommodations: ['audio-support', 'visual-aid', 'extra-time'],
+                          notes: 'Akomodasi kelas inklusif aktif.',
+                          updatedAt: new Date().toISOString(),
+                        } as unknown as SavedInclusivePlan)
+                      : prev.inclusivePlan,
+                  kontenPlans:
+                    dbProg.isEligibleForCertificate && prev.kontenPlans.length === 0
+                      ? ([{ id: 'db-konten-1', materi: 'Diferensiasi Konten' }] as unknown as SavedKontenPlan[])
+                      : prev.kontenPlans,
+                  prosesPlans:
+                    dbProg.isEligibleForCertificate && prev.prosesPlans.length === 0
+                      ? ([{ id: 'db-proses-1', materi: 'Diferensiasi Proses' }] as unknown as SavedProsesPlan[])
+                      : prev.prosesPlans,
+                  produkPlans:
+                    dbProg.isEligibleForCertificate && prev.produkPlans.length === 0
+                      ? ([{ id: 'db-produk-1', materi: 'Diferensiasi Produk' }] as unknown as SavedProdukPlan[])
+                      : prev.produkPlans,
+                  tieredEvaluations:
+                    dbProg.evaluationCompleted && Object.keys(prev.tieredEvaluations ?? {}).length === 0
+                      ? ({
+                          '1': { level: 1, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                          '2': { level: 2, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                          '3': { level: 3, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                          '4': { level: 1, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                          '5': { level: 2, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                          '6': { level: 3, score: evalScore, passed: true, totalQuestions: 5, correctCount: 5, answers: {}, completedAt: new Date().toISOString() },
+                        } as unknown as Record<string, TieredLevelResult>)
+                      : prev.tieredEvaluations,
+                };
+              });
+            })
+            .catch(() => {});
         }
       })
       .catch(() => {});
@@ -190,10 +298,17 @@ export default function DiferensaDashboard() {
     setCurrentUser(null);
     setProfile(DEFAULT_TEACHER_PROFILE);
     setProgress(EMPTY_PROGRESS);
+    try {
+      window.localStorage.removeItem(STORAGE_KEYS.PROGRESS);
+      window.localStorage.removeItem(STORAGE_KEYS.PROFILE);
+    } catch {
+      // ignore storage errors
+    }
     router.push('/login');
   };
 
   useEffect(() => {
+    if (!hasHydrated) return;
     try {
       window.localStorage.setItem(STORAGE_KEYS.PROGRESS, JSON.stringify(progress));
 

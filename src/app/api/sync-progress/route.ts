@@ -1,7 +1,48 @@
 import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
 import { db } from '@/db';
 import { users, teacherProgress, certificates } from '@/db/schema';
 import { eq } from 'drizzle-orm';
+import { AUTH_COOKIE_NAME, verifySessionToken } from '@/lib/auth';
+
+export async function GET() {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+    if (!token) {
+      return NextResponse.json({ progress: null });
+    }
+
+    const sessionUser = verifySessionToken(token);
+    if (!sessionUser) {
+      return NextResponse.json({ progress: null });
+    }
+
+    const rows = await db
+      .select()
+      .from(teacherProgress)
+      .where(eq(teacherProgress.userId, sessionUser.id))
+      .limit(1);
+
+    if (rows.length === 0) {
+      return NextResponse.json({ progress: null });
+    }
+
+    const certRows = await db
+      .select({ certificateNumber: certificates.certificateNumber })
+      .from(certificates)
+      .where(eq(certificates.userId, sessionUser.id))
+      .limit(1);
+
+    return NextResponse.json({
+      progress: rows[0],
+      certificateNumber: certRows[0]?.certificateNumber ?? null,
+    });
+  } catch (error) {
+    console.error('Error fetching progress:', error);
+    return NextResponse.json({ progress: null }, { status: 500 });
+  }
+}
 
 export async function POST(req: Request) {
   try {
@@ -12,30 +53,36 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: 'Nama pengajar diperlukan' }, { status: 400 });
     }
 
-    // Buat email virtual atau unik berdasarkan nama
-    const sanitizedEmail = `${teacherName.toLowerCase().replace(/[^a-z0-9]/g, '')}@diferensa.local`;
+    // 1. Identifikasi Guru: prioritaskan session cookie yang aktif
+    const cookieStore = await cookies();
+    const token = cookieStore.get(AUTH_COOKIE_NAME)?.value;
+    const sessionUser = token ? verifySessionToken(token) : null;
 
-    // 1. Upsert Guru
-    const existingUsers = await db.select().from(users).where(eq(users.email, sanitizedEmail)).limit(1);
     let userId: string;
-
-    if (existingUsers.length > 0) {
-      userId = existingUsers[0].id;
-      await db
-        .update(users)
-        .set({ name: teacherName, school: schoolName ?? 'Sekolah / Satuan Pendidikan', updatedAt: new Date() })
-        .where(eq(users.id, userId));
+    if (sessionUser?.id) {
+      userId = sessionUser.id;
     } else {
-      const newUsers = await db
-        .insert(users)
-        .values({
-          name: teacherName,
-          email: sanitizedEmail,
-          school: schoolName ?? 'Sekolah / Satuan Pendidikan',
-          role: 'teacher',
-        })
-        .returning({ id: users.id });
-      userId = newUsers[0].id;
+      const sanitizedEmail = `${teacherName.toLowerCase().replace(/[^a-z0-9]/g, '')}@diferensa.local`;
+      const existingUsers = await db.select().from(users).where(eq(users.email, sanitizedEmail)).limit(1);
+
+      if (existingUsers.length > 0) {
+        userId = existingUsers[0].id;
+        await db
+          .update(users)
+          .set({ name: teacherName, school: schoolName ?? 'Sekolah / Satuan Pendidikan', updatedAt: new Date() })
+          .where(eq(users.id, userId));
+      } else {
+        const newUsers = await db
+          .insert(users)
+          .values({
+            name: teacherName,
+            email: sanitizedEmail,
+            school: schoolName ?? 'Sekolah / Satuan Pendidikan',
+            role: 'teacher',
+          })
+          .returning({ id: users.id });
+        userId = newUsers[0].id;
+      }
     }
 
     // 2. Upsert Progres Belajar
