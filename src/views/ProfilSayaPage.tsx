@@ -96,9 +96,13 @@ export function ProfilSayaPage({
             ? 'pembelajaran-inklusif'
             : 'materi-pembelajaran';
 
-  const isMateriDone =
-    (progress.completedModules.length >= LEARNING_MODULES.length || totalMateriPlans >= 3) &&
-    progress.inclusivePlan !== null;
+  const completedMateriParts =
+    (progress.kontenPlans.length > 0 ? 1 : 0) +
+    (progress.prosesPlans.length > 0 ? 1 : 0) +
+    (progress.produkPlans.length > 0 ? 1 : 0) +
+    (progress.inclusivePlan !== null ? 1 : 0);
+
+  const isMateriDone = completedMateriParts === 4;
 
   const activityItems: {
     label: string;
@@ -118,11 +122,7 @@ export function ProfilSayaPage({
     },
     {
       label: 'Materi Pembelajaran & Kelas Inklusif',
-      detail: `${progress.completedModules.length}/${LEARNING_MODULES.length} modul konsep · ${totalMateriPlans} rancangan kategori · ${
-        progress.inclusivePlan
-          ? `${progress.inclusivePlan.enabledAccommodations.length} akomodasi inklusif`
-          : 'Inklusif belum diatur'
-      }`,
+      detail: `${completedMateriParts}/4 bagian selesai (Konten, Proses, Produk, Inklusif)`,
       done: isMateriDone,
       route: nextMateriRoute,
       icon: BookOpen,
