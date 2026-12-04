@@ -393,7 +393,7 @@ export function calculateOverallProgress(
   const inclusiveBonus = progress.inclusivePlan !== null ? 0.25 : 0;
   const modulesRatio = Math.min(1, modulesBaseRatio * 0.75 + (subMateriBonus / 3) * 0.25 + inclusiveBonus * 0.2);
 
-  const simTarget = Math.min(3, totalSimulations || 3);
+  const simTarget = Math.max(10, totalSimulations || 10);
   const simRatio =
     simTarget > 0
       ? Math.min(1, Object.keys(progress.completedSimulations).length / simTarget)
