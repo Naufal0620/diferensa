@@ -192,13 +192,6 @@ export default function DiferensaDashboard() {
               if (!dbProg) return;
 
               setProgress((prev) => {
-                // Jangan timpa jika localStorage sudah punya progres lebih lengkap
-                const hasLocal =
-                  prev.diagnosticResult !== null ||
-                  prev.completedModules.length > 0 ||
-                  prev.evaluationResult !== null;
-                if (hasLocal) return prev;
-
                 const completedModules = Array.isArray(dbProg.completedModuleIds)
                   ? dbProg.completedModuleIds
                   : [];
